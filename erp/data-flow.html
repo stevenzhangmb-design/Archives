@@ -1694,7 +1694,7 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <defs><marker id="fl11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
 <g class="x" transform="translate(20,20)"><rect width="250" height="62" rx="6"/><text class="t1" x="125" y="19">平台结算账单</text><text x="125" y="35">美客多、Shopee、亚马逊巴西定时拉取</text><text class="tg" x="125" y="51">〔其余平台导入平台原文件〕</text></g>
 <path class="l" d="M272,51H416" marker-end="url(#fl11)"/><text class="lb sm" x="344" y="45">定时拉取 /【同步平台账单】</text><text class="lb sm" x="344" y="66">或点【导入账单】</text>
-<g class="m" transform="translate(420,20)"><rect width="300" height="62" rx="6"/><text class="t1" x="150" y="27">【平台账单导入】</text><text x="150" y="45">账单批次 IMP “已匹配”</text></g>
+<g class="m" transform="translate(420,20)"><rect width="300" height="62" rx="6"/><text class="t1" x="150" y="27">【平台账单导入】</text><text x="150" y="45">账单批次 IMP（状态见下方批次状态图）</text></g>
 <path class="l" d="M866,51H724" marker-end="url(#fl11)"/><text class="lb sm" x="796" y="45">按列对应、费项</text><text class="lb sm" x="796" y="66">对应解析账单</text>
 <g class="m" transform="translate(870,20)"><rect width="210" height="62" rx="6"/><text class="t1" x="105" y="27">【平台对账模板】</text><text x="105" y="45">每个平台一套</text></g>
 <path class="l" d="M570,82V147" marker-end="url(#fl11)"/>
@@ -1738,6 +1738,45 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <g class="m" transform="translate(420,860)"><rect width="300" height="62" rx="6"/><text class="t1" x="150" y="27">【平台结算对账】</text><text x="150" y="45">结算单 对账结果“已封存”</text></g>
 </svg></div>
 <p class="howto">怎么读这张图：左边是应收的来源。平台结算账单：美客多、Shopee、亚马逊巴西由系统每天定时通过接口自动拉取（要马上拉取点【同步平台账单】）；其余平台在【平台账单导入】点【导入账单】，上传从平台直接导出的原文件，不用修改，系统按平台和文件表头自动识别【平台对账模板】，按模板的列对应、费项对应解析 → ① 逐条按平台订单号匹配销售出库单（来自订单系统），全部匹配为“已匹配”（平台订单的销售出库单来自订单系统；有找不到的为“有差异”，可点【重新匹配】；取数失败为“导入失败”，接口拉取失败的点【重新拉取】，导入文件失败的点【重新导入】），匹配完成进【平台结算对账】，结算单对账结果为“未对账”；企业客户（B2B）的销售出库单在【销售对账】点【新增】→【选择销售出库单】，【保存】为“待对账”；内部组织之间的交易（清关转移所有权、内部分销销售、跨组织调拨、内部服务费 / 代垫）按系统的【内部商品价格管理】取价，形成内部交易结算单“待确认”，在【内部交易对账】的“内部交易结算单”页签处理 → ② 【平台结算对账】对账结果为“未对账 / 部分对账”的点【结算确认】，对账结果变为“已对账”，按订单毛额生成平台货款应收单，平台费用按【平台费用明细】归到系统费用字典，直接冲减应收、不另立应付；【销售对账】点【对账】（或新增时直接【保存并对账】），对账通过后生成应收单；内部交易结算单由调入方点【确认】，成对生成调出方应收单和调入方应付单（应付单进【财务管理 › 应付管理 › 应付单】）；应收单均为“未收款”，按【推送设置】推送到财务系统（平台货款按天、店铺 + 币种汇总，延迟 T+7 推送） → ③ 款到账后，出纳在【收款单】点【登记收款】并关联应收单，应收单收款状态更新为“部分收款”或“已收款” → ④ 平台打款登记后，回到【平台结算对账】点【自动匹配到账】（按“店铺 + 收款账号后四位 + 金额”），没匹配上的点【关联收款单】，到账状态变为“已到账” → ⑤ 对账完成后封存，对账结果变为“已封存”；需要修改时点【反对账】并填原因，对账结果回到“已对账”。另外：收款用途为“预收款”的收款单计入【预收款】余额，生成应收后点【冲应收】生成预收冲应收单冲抵应收，退给客户的点【退回】登记；【平台应收报表】按店铺按月统计期初、本期增加、本期到账、期末应收；【内部交易对账】点【自动对账】标出“对符”或“有差异”，差异线下处理后点【手工对账】标记对符；物流理赔：【头程管理 › 跟踪分析 › 理赔单】【登记赔付】后生成其他应收单（业务类型“索赔”），赔款到账后在【收款单】【登记收款】。</p>
+<h4>平台账单批次状态图（【平台账单导入】列表的“待匹配 / 已匹配 / 有差异 / 导入失败”）</h4>
+<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 440" width="1100">
+<defs><marker id="fl11s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="x" transform="translate(20,20)"><rect width="300" height="62" rx="6"/><text class="t1" x="150" y="30">取到平台账单</text><text x="150" y="48">系统定时拉取 /【同步平台账单】/【导入账单】</text></g>
+<path class="l" d="M322,51H426" marker-end="url(#fl11s)"/>
+<text class="lb sm" x="374" y="45">生成</text>
+<g class="m" transform="translate(430,20)"><rect width="300" height="62" rx="6"/><text class="t1" x="150" y="30">【平台账单导入】</text><text x="150" y="48">账单批次 IMP，按平台订单号逐条匹配</text></g>
+<path class="l" d="M580,82V122H135V176" marker-end="url(#fl11s)"/>
+<path class="l" d="M580,122H410V176" marker-end="url(#fl11s)"/>
+<path class="l" d="M580,122H685V176" marker-end="url(#fl11s)"/>
+<path class="l" d="M580,122H965V176" marker-end="url(#fl11s)"/>
+<text class="lb sm" x="135" y="150">取数失败</text>
+<text class="lb sm" x="410" y="150">平台这期还没结算</text>
+<text class="lb sm" x="685" y="150">有对不上的</text>
+<text class="lb sm" x="965" y="150">全部对上</text>
+<g class="r" transform="translate(20,180)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">“导入失败”</text><text x="115" y="40">授权过期、接口限流或超时</text><text class="tg" x="115" y="58">文件缺列、格式不对、空文件等</text></g>
+<g class="r" transform="translate(295,180)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">“待匹配”</text><text x="115" y="40">平台结算单还是“待结算”</text><text class="tg" x="115" y="58">订单没出全，先不匹配，成功 0 条</text></g>
+<g class="r" transform="translate(570,180)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">“有差异”</text><text x="115" y="40">有订单找不到销售出库单</text><text class="tg" x="115" y="58">或费用名在模板里没有对应</text></g>
+<g class="r" transform="translate(850,180)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">“已匹配”</text><text x="115" y="40">每条订单都找到销售出库单</text><text class="tg" x="115" y="58">费用也全部按模板对上</text></g>
+<path class="l" d="M135,252V326" marker-end="url(#fl11s)"/>
+<path class="l" d="M410,252V326" marker-end="url(#fl11s)"/>
+<path class="l" d="M685,252V326" marker-end="url(#fl11s)"/>
+<path class="l" d="M965,252V326" marker-end="url(#fl11s)"/>
+<text class="lb sm" x="135" y="292">处理</text>
+<text class="lb sm" x="410" y="292">平台结算后</text>
+<text class="lb sm" x="685" y="292">处理</text>
+<text class="lb sm" x="965" y="292">进入对账</text>
+<g class="x" transform="translate(20,330)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">点【重新拉取】/【重新导入】</text><text x="115" y="40">接口的重新拉取，文件的重新上传</text><text class="tg" x="115" y="58">成功后按上面规则重新判断</text></g>
+<g class="x" transform="translate(295,330)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">点【重新匹配】</text><text x="115" y="40">按平台订单号逐条匹配</text><text class="tg" x="115" y="58">结果变“已匹配”或“有差异”</text></g>
+<g class="x" transform="translate(570,330)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">补齐后点【重新匹配】</text><text x="115" y="40">订单系统补出库单，或模板补费项</text><text class="tg" x="115" y="58">全部对上后变“已匹配”</text></g>
+<g class="m" transform="translate(850,330)"><rect width="230" height="72" rx="6"/><text class="t1" x="115" y="22">【平台结算对账】</text><text x="115" y="40">结算单 对账结果“未对账”</text><text class="tg" x="115" y="58">等财务点【结算确认】</text></g>
+</svg></div>
+<p class="howto">怎么读这张图：账单取到后，系统在【平台账单导入】生成一个账单批次，按平台订单号把账单里的每条订单和本系统的销售出库单（来自订单系统）对一遍，费用按【平台对账模板】的费项对应归类。对的结果分四种：① 取数就失败了，是“导入失败”，状态下方写着原因，接口拉取的点【重新拉取】，上传文件的点【重新导入】重新上传；② 平台这一期还没结算（结算单“待结算”），订单还没出全，系统先不匹配，是“待匹配”，“匹配成功”为 0 条，平台结算后点【重新匹配】；③ 有订单找不到销售出库单，或者费用名在模板里没有对应，是“有差异”，“匹配失败”列显示对不上的条数，在订单系统补上出库单或在模板【费项对应】里补上后点【重新匹配】；④ 每条都对上了，是“已匹配”，结算单进入【平台结算对账】，对账结果“未对账”，等财务点【结算确认】。</p>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>批次状态</th><th>什么时候出现</th><th>列表里看到什么</th><th>怎么处理</th></tr></thead><tbody>
+<tr><td>“待匹配”</td><td>取到账单时，平台这一期还没结算（结算单“待结算”），订单还没出全</td><td>“匹配成功”为 0 条</td><td>平台结算后点【重新匹配】，结果变“已匹配”或“有差异”</td></tr>
+<tr><td>“已匹配”</td><td>账单里每条订单都按平台订单号找到本系统的销售出库单，费用全部按模板对上</td><td>“匹配失败”为 0 条</td><td>不用处理；结算单进【平台结算对账】“未对账”，等【结算确认】</td></tr>
+<tr><td>“有差异”</td><td>有订单找不到销售出库单，或有费用名在【平台对账模板】里没有对应</td><td>“匹配失败”列显示对不上的条数</td><td>在订单系统补上出库单，或在模板【费项对应】里补上，再点【重新匹配】</td></tr>
+<tr><td>“导入失败”</td><td>接口拉取失败（店铺授权过期、平台接口限流或超时），或文件读不了（缺列、格式不支持、文件为空、周期和已导入批次重叠、币种列为空）</td><td>状态下方显示失败原因，记录数为 0</td><td>接口拉取的点【重新拉取】；上传文件的点【重新导入】，重新上传从平台直接导出的原文件</td></tr>
+</tbody></table></div>
 <h4>③ 系统模块说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能（菜单）</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
 <tr><td>【平台账单导入】</td><td>接收各平台结算账单，按订单匹配销售出库单</td><td>财务</td><td>美客多、Shopee、亚马逊巴西由系统每天定时通过接口拉取；其余平台导入从平台直接导出的原文件，系统自动识别【平台对账模板】</td><td>匹配结果为“已匹配”、“有差异”或“导入失败”；可以【重新匹配】、【重新拉取】或【重新导入】；查看批次打开对应结算单</td></tr>

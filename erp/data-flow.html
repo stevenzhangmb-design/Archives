@@ -1777,6 +1777,204 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <tr><td>“有差异”</td><td>有订单找不到销售出库单，或有费用名在【平台对账模板】里没有对应</td><td>“匹配失败”列显示对不上的条数</td><td>在订单系统补上出库单，或在模板【费项对应】里补上，再点【重新匹配】</td></tr>
 <tr><td>“导入失败”</td><td>接口拉取失败（店铺授权过期、平台接口限流或超时），或文件读不了（缺列、格式不支持、文件为空、周期和已导入批次重叠、币种列为空）</td><td>状态下方显示失败原因，记录数为 0</td><td>接口拉取的点【重新拉取】；上传文件的点【重新导入】，重新上传从平台直接导出的原文件</td></tr>
 </tbody></table></div>
+<h4>平台结算对账流程图（【平台结算对账】的“未对账 / 部分对账 / 已对账 / 已封存”和到账）</h4>
+<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 860" width="1100">
+<defs><marker id="fl11r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="x" transform="translate(20,20)"><rect width="300" height="62" rx="6"/><text class="t1" x="150" y="30">【平台账单导入】批次“已匹配”</text><text x="150" y="48">结算单进入【平台结算对账】</text></g>
+<path class="l" d="M322,51H426" marker-end="url(#fl11r)"/>
+<text class="lb sm" x="374" y="45">生成</text>
+<g class="m" transform="translate(430,20)"><rect width="300" height="62" rx="6"/><text class="t1" x="150" y="30">【平台结算对账】结算单</text><text x="150" y="48">到账状态“未到账”</text></g>
+<path class="l" d="M580,82V120H370V166" marker-end="url(#fl11r)"/>
+<path class="l" d="M580,120H790V166" marker-end="url(#fl11r)"/>
+<g class="r" transform="translate(240,170)"><rect width="260" height="72" rx="6"/><text class="t1" x="130" y="22">“未对账”</text><text x="130" y="40">结算单里的订单都还没确认</text><text class="tg" x="130" y="58">平台这一期可能还是“待结算”</text></g>
+<g class="r" transform="translate(660,170)"><rect width="260" height="72" rx="6"/><text class="t1" x="130" y="22">“部分对账”</text><text x="130" y="40">一部分订单已确认</text><text class="tg" x="130" y="58">其余订单还没确认</text></g>
+<path class="l" d="M370,242V290H560V316" marker-end="url(#fl11r)"/>
+<path class="l" d="M790,242V290H600V316" marker-end="url(#fl11r)"/>
+<text class="lb sm" x="580" y="282">点【结算确认】</text>
+<g class="m" transform="translate(430,320)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“已对账” · “未到账”</text><text x="150" y="40">按订单毛额生成平台货款应收单 AR</text><text class="tg" x="150" y="58">平台费用按费用字典直接冲减，不另立应付</text></g>
+<path class="l" d="M580,392V466" marker-end="url(#fl11r)"/>
+<text class="lb sm s" x="588" y="432">平台打款到账，出纳登记收款后</text>
+<g class="x" transform="translate(20,470)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">平台打款到账</text><text x="150" y="40">出纳在【收款单】点【登记收款】</text><text class="tg" x="150" y="58">生成收款单 RC</text></g>
+<path class="l" d="M322,506H426" marker-end="url(#fl11r)"/>
+<text class="lb sm" x="374" y="500">收款单</text>
+<g class="m" transform="translate(430,470)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">点【自动匹配到账】</text><text x="150" y="40">按“店铺 + 收款账号后四位 + 金额”</text><text class="tg" x="150" y="58">把“已对账、未到账”的结算单和收款单配对</text></g>
+<path class="l" d="M732,506H796" marker-end="url(#fl11r)"/>
+<text class="lb sm" x="764" y="500">没配上</text>
+<g class="x" transform="translate(800,470)"><rect width="280" height="72" rx="6"/><text class="t1" x="140" y="22">点【关联收款单】</text><text x="140" y="40">手工选收款单，填差额原因</text><text class="tg" x="140" y="58">到账匹配方式记“手工”</text></g>
+<path class="l" d="M580,542V616" marker-end="url(#fl11r)"/>
+<text class="lb sm s" x="588" y="584">配上了，到账匹配方式记“自动”</text>
+<path class="l" d="M940,542V656H734" marker-end="url(#fl11r)"/>
+<g class="r" transform="translate(430,620)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“已对账” · “已到账”</text><text x="150" y="40">应收单收款状态跟着更新</text><text class="tg" x="150" y="58">“部分收款” / “已收款”</text></g>
+<path class="l" d="M580,692V766" marker-end="url(#fl11r)"/>
+<text class="lb sm s" x="588" y="734">对账完成后封存</text>
+<g class="m" transform="translate(430,770)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“已封存”</text><text x="150" y="40">封存后不能修改</text><text class="tg" x="150" y="58">【平台应收报表】按店铺按月统计</text></g>
+<path class="l" d="M732,806H796" marker-end="url(#fl11r)"/>
+<text class="lb sm" x="764" y="800">要修改</text>
+<g class="x" transform="translate(800,770)"><rect width="280" height="72" rx="6"/><text class="t1" x="140" y="22">点【反对账】</text><text x="140" y="40">必须填写原因，记入操作日志</text><text class="tg" x="140" y="58">解除封存</text></g>
+<path class="l dash" d="M1080,806H1092V356H734" marker-end="url(#fl11r)"/>
+<text class="lb sm" x="912" y="348">反对账后回到“已对账”</text>
+</svg></div>
+<p class="howto">怎么读这张图：【平台账单导入】里“已匹配”的批次，结算单进入【平台结算对账】。结算单有两个状态：“对账结果”（未对账 / 部分对账 / 已对账 / 已封存）和“到账状态”（未到账 / 已到账）。① 结算单里的订单都还没确认是“未对账”，确认了一部分是“部分对账”，这两种都可以点【结算确认】；② 确认后对账结果变“已对账”，系统按订单毛额生成平台货款应收单，平台费用按系统费用字典直接冲减应收、不另立应付，这时到账状态还是“未到账”；③ 平台把钱打到账后，出纳先在【收款单】点【登记收款】；④ 回到【平台结算对账】点【自动匹配到账】，系统按“店铺 + 收款账号后四位 + 金额”把“已对账、未到账”的结算单和还没关联的收款单配对，配上的确定后自动关联，到账匹配方式记“自动”；没配上的在行上点【关联收款单】手工选收款单、填差额原因（如汇率差异、未匹配订单），到账匹配方式记“手工”；⑤ 关联后到账状态变“已到账”，应收单收款状态跟着更新；⑥ 对账完成后结算单“已封存”，不能再修改；要修改时点【反对账】并填写原因，解除封存，对账结果回到“已对账”，可以重新核对和关联收款单。</p>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>对账结果 · 到账状态</th><th>什么时候出现</th><th>能做什么</th></tr></thead><tbody>
+<tr><td>“未对账” · “未到账”</td><td>结算单进入【平台结算对账】后，订单都还没确认（平台这一期可能还是“待结算”）</td><td>【结算确认】</td></tr>
+<tr><td>“部分对账” · “未到账”</td><td>结算单里一部分订单已确认，其余还没确认</td><td>【结算确认】</td></tr>
+<tr><td>“已对账” · “未到账”</td><td>点过【结算确认】，已生成平台货款应收单，平台的钱还没到或还没关联收款单</td><td>【自动匹配到账】（列表上方）；没配上的点【关联收款单】</td></tr>
+<tr><td>“已对账” · “已到账”</td><td>已关联收款单，钱到了</td><td>对账完成后封存</td></tr>
+<tr><td>“已封存” · “已到账”</td><td>对账全部完成</td><td>只能查看；要修改点【反对账】并填写原因，回到“已对账”</td></tr>
+</tbody></table></div>
+<h4>销售对账流程图（【销售对账】的“待对账 / 已对账”）</h4>
+<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 560" width="1100">
+<defs><marker id="fl11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="x" transform="translate(20,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">点【新增】</text><text x="150" y="40">点【选择销售出库单】加入单据明细</text><text class="tg" x="150" y="58">业务类型：销售出库 / 退货入库</text></g>
+<path class="l" d="M322,56H426" marker-end="url(#fl11a)"/>
+<text class="lb sm" x="374" y="50">加入</text>
+<g class="m" transform="translate(430,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">新增销售对账单</text><text x="150" y="40">选择客户，核对单据明细</text><text class="tg" x="150" y="58">底部按钮【保存】【保存并对账】</text></g>
+<path class="l" d="M580,92V125H370V166" marker-end="url(#fl11a)"/>
+<path class="l" d="M580,125H790V290H600V316" marker-end="url(#fl11a)"/>
+<text class="lb sm s" x="378" y="150">点【保存】</text>
+<text class="lb sm s" x="798" y="210">点【保存并对账】</text>
+<g class="r" transform="translate(240,170)"><rect width="260" height="72" rx="6"/><text class="t1" x="130" y="22">“待对账”</text><text x="130" y="40">已保存，还没对账</text><text class="tg" x="130" y="58">列表上点【对账】</text></g>
+<path class="l" d="M260,242V316" marker-end="url(#fl11a)"/>
+<text class="lb sm s" x="268" y="280">【更多】›【删除】</text>
+<g class="x" transform="translate(20,320)"><rect width="260" height="72" rx="6"/><text class="t1" x="130" y="22">【删除】</text><text x="130" y="40">确定删除选中销售对账单？</text><text class="tg" x="130" y="58">删除后不可恢复</text></g>
+<path class="l" d="M440,242V290H560V316" marker-end="url(#fl11a)"/>
+<text class="lb sm" x="500" y="282">点【对账】，确认对账通过</text>
+<g class="m" transform="translate(430,320)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“已对账”</text><text x="150" y="40">按对账单生成应收单</text><text class="tg" x="150" y="58">列表上只能【查看】</text></g>
+<path class="l" d="M580,392V466" marker-end="url(#fl11a)"/>
+<text class="lb sm s" x="588" y="434">对外销售应收</text>
+<g class="r" transform="translate(430,470)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">【应收单】</text><text x="150" y="40">业务类型：对外销售</text><text class="tg" x="150" y="58">收款在【收款单】登记</text></g>
+</svg></div>
+<p class="howto">怎么读这张图：【销售对账】是对外销售 B2B 的对账，对象是客户，不做供应商确认。① 点【新增】，在单据明细里点【选择销售出库单】，按业务类型（销售出库 / 退货入库）选单据加入明细；② 点【保存】，对账单状态为“待对账”；点【保存并对账】，保存后直接“已对账”；③ “待对账”的对账单在列表上点【对账】，确认对账通过后变“已对账”；也可以在【更多】里点【删除】，删除后不可恢复；④ “已对账”后生成对外销售应收单，进入【应收单】，收款在【收款单】登记。</p>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>状态</th><th>什么时候出现</th><th>能做什么</th></tr></thead><tbody>
+<tr><td>“待对账”</td><td>新增后点【保存】</td><td>【对账】；【更多】里【查看】、【删除】（删除后不可恢复）</td></tr>
+<tr><td>“已对账”</td><td>“待对账”的点过【对账】，或新增时点【保存并对账】</td><td>【查看】；已生成对外销售应收单</td></tr>
+</tbody></table></div>
+<h4>内部交易对账流程图（【内部交易对账】的内部交易结算单“待确认 / 已确认”和“对符 / 有差异”）</h4>
+<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 860" width="1100">
+<defs><marker id="fl11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="x" transform="translate(20,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">内部交易来源 4 种</text><text x="150" y="40">清关转移所有权 · 内部分销销售</text><text class="tg" x="150" y="58">跨组织调拨 · 内部服务费 / 代垫</text></g>
+<path class="l" d="M322,56H426" marker-end="url(#fl11b)"/>
+<text class="lb sm" x="374" y="50">结算单</text>
+<g class="r" transform="translate(430,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">内部交易结算单“待确认”</text><text x="150" y="40">“内部交易结算单”页签</text><text class="tg" x="150" y="58">结算价取自【内部商品价格管理】</text></g>
+<path class="l" d="M580,92V166" marker-end="url(#fl11b)"/>
+<text class="lb sm s" x="588" y="134">调入方点【确认】</text>
+<g class="m" transform="translate(430,170)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“已确认”</text><text x="150" y="40">结算单不能再修改</text><text class="tg" x="150" y="58">金额、币种与结算单一致</text></g>
+<path class="l" d="M580,242V280H300V316" marker-end="url(#fl11b)"/>
+<path class="l" d="M580,280H800V316" marker-end="url(#fl11b)"/>
+<text class="lb sm" x="580" y="272">成对生成</text>
+<g class="m" transform="translate(150,320)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">调出方应收单</text><text x="150" y="40">进入【应收单】</text><text class="tg" x="150" y="58">业务类型：内部交易</text></g>
+<g class="m" transform="translate(650,320)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">调入方应付单</text><text x="150" y="40">进入【应付单】</text><text class="tg" x="150" y="58">和应收单金额、币种一致</text></g>
+<path class="l" d="M300,392V430H540V466" marker-end="url(#fl11b)"/>
+<path class="l" d="M800,392V430H620V466" marker-end="url(#fl11b)"/>
+<text class="lb sm" x="580" y="422">勾选后点【自动对账】</text>
+<g class="m" transform="translate(380,470)"><rect width="400" height="72" rx="6"/><text class="t1" x="200" y="22">【自动对账】三方核对</text><text x="200" y="40">结算单 × 双方出入库 × 双方应收应付</text><text class="tg" x="200" y="58">内部服务费 / 代垫只核对结算单和应收应付</text></g>
+<path class="l" d="M540,542V580H300V616" marker-end="url(#fl11b)"/>
+<path class="l" d="M620,542V580H800V616" marker-end="url(#fl11b)"/>
+<text class="lb sm" x="420" y="572">都一致</text>
+<text class="lb sm" x="720" y="572">任一不一致</text>
+<g class="r" transform="translate(150,620)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“对符”</text><text x="150" y="40">三方核对一致</text><text class="tg" x="150" y="58">对账完成</text></g>
+<g class="r" transform="translate(650,620)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“有差异”</text><text x="150" y="40">“差异”列写明哪一方差多少</text><text class="tg" x="150" y="58">点【查看差异】看差异明细</text></g>
+<path class="l" d="M800,692V766" marker-end="url(#fl11b)"/>
+<text class="lb sm s" x="808" y="734">差异线下处理后</text>
+<g class="x" transform="translate(650,770)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">点【手工对账】</text><text x="150" y="40">将这条记录标记为对符</text><text class="tg" x="150" y="58">差异已线下处理</text></g>
+<path class="l dash" d="M648,806H300V696" marker-end="url(#fl11b)"/>
+<text class="lb sm" x="474" y="798">标记为“对符”</text>
+</svg></div>
+<p class="howto">怎么读这张图：内部交易结算单来源 4 种：清关转移所有权、内部分销销售、跨组织调拨（调出仓、调入仓属于不同组织）、内部服务费 / 代垫，结算价取自系统的【内部商品价格管理】（成本加成比例或价目表）。① 结算单在【内部交易对账】的“内部交易结算单”页签，状态“待确认”；② 调入方点【确认】后结算单“已确认”，不能再修改，同时成对生成调出方应收单和调入方应付单，金额、币种与结算单一致；内部关联方的应收、应付只由这里生成，不在【新增应收单】【新增应付单】手工建；③ 勾选记录点【自动对账】，按结算单号核对结算单、双方出入库（本方出库、对方入库）、双方应收应付（本方应收、对方应付），内部服务费 / 代垫没有出入库，只核对结算单和应收应付；④ 都一致的标“对符”，任一不一致的标“有差异”，“差异”列写明哪一方差多少，点【查看差异】看差异明细；⑤ 差异线下处理后点【手工对账】，这条记录标记为“对符”。</p>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>单据 · 状态</th><th>什么时候出现</th><th>能做什么</th></tr></thead><tbody>
+<tr><td>内部交易结算单 · “待确认”</td><td>结算单生成后，调入方还没确认</td><td>【查看】、【确认】</td></tr>
+<tr><td>内部交易结算单 · “已确认”</td><td>调入方点过【确认】，已成对生成调出方应收单和调入方应付单</td><td>【查看】；结算单不能再修改</td></tr>
+<tr><td>内部交易结算单 · “已作废”</td><td>已作废的结算单（如重复生成）</td><td>【查看】</td></tr>
+<tr><td>对账记录 · “对符”</td><td>【自动对账】三方核对一致，或“有差异”的点过【手工对账】</td><td>只能查看</td></tr>
+<tr><td>对账记录 · “有差异”</td><td>【自动对账】时结算单、双方出入库、双方应收应付任一不一致</td><td>【查看差异】；差异线下处理后点【手工对账】标记为“对符”</td></tr>
+</tbody></table></div>
+<h4>应收单状态流转图（【应收单】的“未收款 / 部分收款 / 已收款 / 已作废”）</h4>
+<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 740" width="1100">
+<defs><marker id="fl11c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="x" transform="translate(20,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">对账来源自动生成</text><text x="150" y="40">平台货款 · 对外销售 · 内部交易</text><text class="tg" x="150" y="58">以及出口退税、物流理赔（索赔）</text></g>
+<g class="x" transform="translate(780,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">点【新增应收单】</text><text x="150" y="40">只用于没有对账来源的应收</text><text class="tg" x="150" y="58">手工新增</text></g>
+<path class="l" d="M170,92V130H560V166" marker-end="url(#fl11c)"/>
+<path class="l" d="M930,92V130H600V166" marker-end="url(#fl11c)"/>
+<g class="r" transform="translate(430,170)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“未收款”</text><text x="150" y="40">推送状态“未推送”</text><text class="tg" x="150" y="58">按【推送设置】推送到财务系统</text></g>
+<path class="l" d="M428,206H170V316" marker-end="url(#fl11c)"/>
+<text class="lb sm" x="300" y="200">手工新增且未推送</text>
+<g class="x" transform="translate(20,320)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">可以【编辑】【作废】</text><text x="150" y="40">手工新增 + “未收款” + “未推送”</text><text class="tg" x="150" y="58">作废时必须填写作废原因</text></g>
+<path class="l" d="M170,392V466" marker-end="url(#fl11c)"/>
+<text class="lb sm s" x="178" y="434">点【作废】</text>
+<g class="r" transform="translate(20,470)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“已作废”</text><text x="150" y="40">不能再登记收款</text><text class="tg" x="150" y="58">作废原因显示在“来源单据”下方</text></g>
+<path class="l" d="M580,242V316" marker-end="url(#fl11c)"/>
+<g class="m" transform="translate(430,320)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">登记收款 / 预收冲应收</text><text x="150" y="40">收款状态随之自动更新</text><text class="tg" x="150" y="58">【收款单】关联 ·【预收款】【冲应收】</text></g>
+<path class="l" d="M580,392V466" marker-end="url(#fl11c)"/>
+<text class="lb sm s" x="588" y="434">收了一部分</text>
+<path class="l" d="M732,356H940V466" marker-end="url(#fl11c)"/>
+<text class="lb sm" x="836" y="350">收清</text>
+<g class="r" transform="translate(430,470)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“部分收款”</text><text x="150" y="40">收了一部分</text><text class="tg" x="150" y="58">还可以继续登记收款</text></g>
+<path class="l" d="M732,506H796" marker-end="url(#fl11c)"/>
+<text class="lb sm" x="764" y="500">收清</text>
+<g class="r" transform="translate(800,470)"><rect width="280" height="72" rx="6"/><text class="t1" x="140" y="22">“已收款”</text><text x="140" y="40">全部收清</text><text class="tg" x="140" y="58">不能编辑、作废</text></g>
+<path class="l dash" d="M580,542V616" marker-end="url(#fl11c)"/>
+<path class="l dash" d="M732,206H1090V656H734" marker-end="url(#fl11c)"/>
+<text class="lb sm" x="1000" y="200">到期日已过</text>
+<g class="x" transform="translate(430,620)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">“已逾期”页签</text><text x="150" y="40">到期日已过、还没收完的应收单</text><text class="tg" x="150" y="58">只做提醒，账龄在财务系统看</text></g>
+</svg></div>
+<p class="howto">怎么读这张图：应收单有两个状态：收款状态（未收款 / 部分收款 / 已收款 / 已作废）和推送状态（未推送 / 已推送 / 推送失败）。① 应收来源：平台货款（平台结算对账确认后生成）、对外销售（销售对账已对账后生成）、内部交易（内部交易结算单确认时与对方应付成对生成）、出口退税、其他应收（如物流理赔登记赔付后自动生成的索赔应收）；【新增应收单】只用于没有对账来源的应收；② 新生成的应收单“未收款”，按【推送设置】推送到财务系统；③ 款到账后在【收款单】点【登记收款】并关联应收单，或在【预收款】点【冲应收】生成预收冲应收单，应收单的收款状态随之自动更新为“部分收款”或“已收款”；④ 到期日已过、还没收完的应收单列入“已逾期”页签，只做提醒，账龄在财务系统看；⑤ 手工新增、还没收款、还没推送的应收单可以【编辑】【作废】，作废时必须填写作废原因，作废后不能再登记收款；已有收款或已推送到财务系统的不能编辑、作废，需要更正时在财务系统里处理。</p>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>收款状态 / 页签</th><th>什么时候出现</th><th>能做什么</th></tr></thead><tbody>
+<tr><td>“未收款”</td><td>应收单生成或手工新增后，还没收款</td><td>【查看】；手工新增且“未推送”的可以【编辑】【作废】</td></tr>
+<tr><td>“部分收款”</td><td>关联的收款单或预收冲应收单只冲了一部分</td><td>【查看】</td></tr>
+<tr><td>“已收款”</td><td>应收金额全部收清</td><td>【查看】</td></tr>
+<tr><td>“已作废”</td><td>手工新增、“未收款”、“未推送”的应收单点过【作废】并填写作废原因</td><td>【查看】；不能再登记收款，作废原因显示在“来源单据”下方，并记入操作日志</td></tr>
+<tr><td>“已逾期”（页签）</td><td>到期日已过、还没收完</td><td>只做提醒，账龄在财务系统看</td></tr>
+<tr><td>推送状态“未推送” / “已推送” / “推送失败”</td><td>按【推送设置】推送到财务系统（平台货款按天、店铺 + 币种汇总，延迟 T+7 推送）</td><td>已推送的不能编辑、作废，核销、账龄、坏账在财务系统里做</td></tr>
+</tbody></table></div>
+<h4>预收款流转图（【预收款】的冲应收和退回）</h4>
+<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 580" width="1100">
+<defs><marker id="fl11d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="x" transform="translate(20,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">【收款单】点【登记收款】</text><text x="150" y="40">收款用途选“预收款”</text><text class="tg" x="150" y="58">B2B 客户定金，可以不关联应收单</text></g>
+<g class="x" transform="translate(780,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">多收转预收</text><text x="150" y="40">客户多付的款转入预收</text><text class="tg" x="150" y="58">预收款流水里记“多收转预收”</text></g>
+<path class="l" d="M170,92V130H560V166" marker-end="url(#fl11d)"/>
+<path class="l" d="M930,92V130H600V166" marker-end="url(#fl11d)"/>
+<text class="lb sm" x="580" y="122">计入预收总额</text>
+<g class="m" transform="translate(400,170)"><rect width="360" height="72" rx="6"/><text class="t1" x="180" y="22">【预收款】“预收余额”页签</text><text x="180" y="40">按“客户 + 币种”汇总</text><text class="tg" x="180" y="58">剩余可用 = 预收总额 − 已冲应收 − 已退回</text></g>
+<path class="l" d="M580,242V290H170V336" marker-end="url(#fl11d)"/>
+<path class="l" d="M580,290H930V336" marker-end="url(#fl11d)"/>
+<text class="lb sm" x="370" y="282">发货对账生成应收后</text>
+<text class="lb sm" x="760" y="282">退给客户</text>
+<g class="x" transform="translate(20,340)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">点【冲应收】</text><text x="150" y="40">选该客户、同币种、未收清的应收单</text><text class="tg" x="150" y="58">填冲销金额、冲销日期</text></g>
+<g class="x" transform="translate(780,340)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">点【退回】</text><text x="150" y="40">填退回金额、退回日期、付款账户</text><text class="tg" x="150" y="58">退回原因必填</text></g>
+<path class="l" d="M170,412V486" marker-end="url(#fl11d)"/>
+<path class="l" d="M930,412V486" marker-end="url(#fl11d)"/>
+<g class="r" transform="translate(20,490)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">生成预收冲应收单</text><text x="150" y="40">已冲应收增加，剩余可用减少</text><text class="tg" x="150" y="58">应收单收款状态随之更新；不推送</text></g>
+<g class="r" transform="translate(780,490)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">已登记预收款退回</text><text x="150" y="40">已退回增加，剩余可用减少</text><text class="tg" x="150" y="58">记入预收款流水</text></g>
+</svg></div>
+<p class="howto">怎么读这张图：预收款按“客户 + 币种”汇总，来源是 B2B 客户定金（在【收款单】点【登记收款】，收款用途选“预收款”，可以不关联应收单）和多收转预收；剩余可用 = 预收总额 − 已冲应收 − 已退回。① 发货对账生成应收后，在“预收余额”页签点【冲应收】，选该客户、同币种、未收清的应收单，填冲销金额和冲销日期，生成一张预收冲应收单，记入“预收冲应收记录”页签，应收单的收款状态随之更新；② 退给客户的点【退回】，填退回金额、退回日期、付款账户和退回原因登记；③ 预收款收款单按【推送设置】推送到财务系统；预收冲应收单不推送，核销和凭证在财务系统做。</p>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>操作</th><th>做完产生什么</th><th>金额变化</th></tr></thead><tbody>
+<tr><td>【收款单】【登记收款】（收款用途“预收款”） / 多收转预收</td><td>计入【预收款】</td><td>预收总额增加，剩余可用增加</td></tr>
+<tr><td>【冲应收】</td><td>生成预收冲应收单，记入“预收冲应收记录”页签；应收单收款状态随之更新；不推送</td><td>已冲应收增加，剩余可用减少</td></tr>
+<tr><td>【退回】</td><td>登记预收款退回</td><td>已退回增加，剩余可用减少</td></tr>
+</tbody></table></div>
+<h4>收款单流转图（【收款单】的登记收款和推送）</h4>
+<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 460" width="1100">
+<defs><marker id="fl11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="x" transform="translate(20,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">款到账</text><text x="150" y="40">出纳在【收款单】点【登记收款】</text><text class="tg" x="150" y="58">收款单只有一种</text></g>
+<path class="l" d="M322,56H396" marker-end="url(#fl11e)"/>
+<g class="m" transform="translate(400,20)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">填写收款信息</text><text x="150" y="40">选择往来单位、收款用途、收款账户</text><text class="tg" x="150" y="58">汇率按收款日期从【汇率管理】带出</text></g>
+<path class="l" d="M550,92V130H170V166" marker-end="url(#fl11e)"/>
+<path class="l" d="M550,92V166" marker-end="url(#fl11e)"/>
+<path class="l" d="M550,130H930V166" marker-end="url(#fl11e)"/>
+<g class="m" transform="translate(20,170)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">选择关联应收单</text><text x="150" y="40">应收单收款状态随之更新</text><text class="tg" x="150" y="58">“部分收款” / “已收款”</text></g>
+<g class="m" transform="translate(400,170)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">收款用途“预收款”</text><text x="150" y="40">可以不关联应收单</text><text class="tg" x="150" y="58">计入【预收款】</text></g>
+<g class="x" transform="translate(780,170)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">平台打款</text><text x="150" y="40">登记后在【平台结算对账】</text><text class="tg" x="150" y="58">点【关联收款单】完成到账</text></g>
+<path class="l" d="M170,242V366H396" marker-end="url(#fl11e)"/>
+<path class="l" d="M550,242V326" marker-end="url(#fl11e)"/>
+<path class="l" d="M930,242V366H704" marker-end="url(#fl11e)"/>
+<g class="r" transform="translate(400,330)"><rect width="300" height="72" rx="6"/><text class="t1" x="150" y="22">推送状态</text><text x="150" y="40">按【推送设置】推送到财务系统</text><text class="tg" x="150" y="58">“未推送” / “已推送” / “推送失败”</text></g>
+</svg></div>
+<p class="howto">怎么读这张图：收款单只有一种，用“收款用途”区分：预收款 / 销售收款 / 押金保证金退回 / 退税款 / 其他收款。① 款到账后在【收款单】点【登记收款】，选择往来单位、收款用途、收款账户，填写收款金额、收款日期，汇率按收款日期从【汇率管理】带出、可修改，上传水单；② 关联应收单的，应收单的收款状态随之更新；收款用途“预收款”的可以不关联应收单，计入【预收款】；③ 平台打款登记后，在【平台结算对账】点【关联收款单】完成到账；④ 收款单按【推送设置】推送到财务系统，财务单号回读后显示；核销在财务系统里做。</p>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>推送状态</th><th>什么时候出现</th><th>说明</th></tr></thead><tbody>
+<tr><td>“未推送”</td><td>收款单登记后还没推送</td><td>按【推送设置】推送到财务系统</td></tr>
+<tr><td>“已推送”</td><td>已推送到财务系统</td><td>财务单号回读后显示；核销在财务系统里做</td></tr>
+<tr><td>“推送失败”</td><td>推送到财务系统没有成功</td><td>—</td></tr>
+</tbody></table></div>
 <h4>③ 系统模块说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能（菜单）</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
 <tr><td>【平台账单导入】</td><td>接收各平台结算账单，按订单匹配销售出库单</td><td>财务</td><td>美客多、Shopee、亚马逊巴西由系统每天定时通过接口拉取；其余平台导入从平台直接导出的原文件，系统自动识别【平台对账模板】</td><td>匹配结果为“已匹配”、“有差异”或“导入失败”；可以【重新匹配】、【重新拉取】或【重新导入】；查看批次打开对应结算单</td></tr>

@@ -140,13 +140,78 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 @media (max-width:1099px){#side-toc{display:none}}
 @media print{#side-toc{display:none}body.has-side-toc{padding-left:0}}
 </style>
+<style>
+#m18{--sea:#12343b;--line:#dce6e9;--teal:#11675d;--muted:#536577;--blue:#224fc2;scroll-margin-top:16px}
+#m18 :is(h4,article,div[id]){scroll-margin-top:16px}
+#m18 .cover18{padding:22px 24px;background:#12343b;color:#fff;border-radius:10px}
+#m18 .eyebrow{letter-spacing:.05em;font-size:12px;color:#abe2d3}
+#m18 .cover18 h3{margin:4px 0 8px;color:#fff;font-size:23px;line-height:1.4}
+#m18 .cover18 p{color:#dae8e9;font-size:13px;margin:0}
+#m18 .links18{display:flex;flex-wrap:wrap;gap:6px 18px;margin:13px 0}
+#m18 a{color:var(--blue);text-underline-offset:3px}
+#m18 h4{color:var(--sea);font-size:17px;line-height:1.45;margin:24px 0 10px}
+#m18 .metrics18{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#m18 .metrics18 div{padding:12px 14px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+#m18 .metrics18 b{display:block;color:var(--sea);font-size:21px;font-variant-numeric:tabular-nums}
+#m18 .note18{margin:10px 0;padding:10px 14px;border-left:3px solid #bb5824;background:#fff6ea;color:#773716}
+#m18 .rail18{padding:0;list-style:none;margin:12px 0;line-height:1.5}
+#m18 .rail18 li{position:relative;display:grid;grid-template-columns:minmax(194px,27%) 1fr 123px 122px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:7px 10px;break-inside:avoid}
+#m18 .rail18 li a,#m18 .rail18 li strong{position:relative;background:#e9f1ff;color:#1c469b;font-size:13px;padding:7px 10px;border-radius:6px;text-decoration:none;font-weight:600}
+#m18 .rail18 li a:hover,#m18 .rail18 li a:focus-visible{outline:2px solid #3363ff}
+#m18 .rail18 li:not(:last-child):not(.rhead) :is(a,strong)::after{content:'↓';position:absolute;bottom:-17px;left:48%;line-height:16px;color:var(--teal);font-size:16px;z-index:1}
+#m18 .rail18 li strong{color:var(--teal);background:#e1f2ef}
+#m18 .rail18 li span{color:var(--muted);font-size:13px}
+#m18 .rail18 li em,#m18 .rail18 li b{text-align:right;font-style:normal;font-variant-numeric:tabular-nums;color:var(--sea)}
+#m18 .rail18 li em{color:#39578e}
+#m18 .rail18 li .pending18{color:#974316}
+#m18 .rail18 li.rhead{background:#f1f5f8;font-size:12px;font-weight:600;color:var(--muted)}
+#m18 .rail18 li.end18{grid-template-columns:minmax(194px,27%) 1fr}
+#m18 .grid18{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+#m18 article{border:1px solid var(--line);border-radius:9px;padding:14px 16px;break-inside:avoid;line-height:1.65}
+#m18 article:target{border-color:#3363ff;box-shadow:0 0 0 2px #e7efff}
+#m18 article h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:16px;gap:8px;flex-wrap:wrap}
+#m18 article h4 a{font-size:12px;font-weight:400}
+#m18 .formula18{padding:8px 11px;background:#edf7f5;color:#13594f;border-radius:5px;font-weight:600;font-variant-numeric:tabular-nums}
+#m18 .meta18{font-size:13px;color:var(--muted)}
+#m18 .table18{overflow:auto;margin:10px 0;border-radius:6px;border:1px solid var(--line)}
+#m18 table{width:100%;border-collapse:collapse;line-height:1.6;font-size:13px;font-variant-numeric:tabular-nums}
+#m18 :is(th,td){padding:8px 11px;border:0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#m18 th{background:#eaf0f4;color:var(--sea);white-space:nowrap}
+#m18 tbody tr:nth-child(even){background:#f8fafc}
+#m18 .numeric18 :is(td,th):not(:first-child){text-align:right;white-space:nowrap}
+#m18 tr:last-child td{border-bottom:none}
+#m18 :is(td:first-child,.nowrap18){white-space:nowrap}
+#m18 .calc18{background:#f5f8fc;border:1px solid #d5e0ee;padding:16px;border-radius:8px;margin:12px 0}
+#m18 .calc18 label{font-weight:bold;color:var(--sea);display:inline-block;margin-right:14px}
+#m18 .calc18 input{font:inherit;border:1px solid #a9bdcf;border-radius:4px;padding:5px 10px;width:130px;color:#12343b}
+#m18 .calc18 output{display:block;color:#11574d;margin:9px 0;font-weight:600}
+#m18 .calc18 button{border:1px solid #bfcde4;color:#234fae;background:white;padding:6px 12px;border-radius:5px;cursor:pointer;font:inherit}
+#m18 .sum18 td{background:#e9f5f1;color:#13594f;font-weight:700}
+#m18 .split18 :is(td,th):nth-last-child(-n+4){text-align:right;white-space:nowrap}
+#m18 .split18 :is(td,th):last-child{text-align:center}
+#m18 .split18 td:first-child{text-align:left}
+#m18 article p{margin:7px 0}
+#m18 article{min-width:0}
+#m18 .table18 table{min-width:0;margin:0}
+@media(max-width:840px){
+#m18 .metrics18,#m18 .grid18{grid-template-columns:minmax(0,1fr)}#m18 .split18 td:nth-child(2){min-width:160px}#m18 article{padding:10px}
+#m18 .rail18 li,#m18 .rail18 li.end18{grid-template-columns:1fr 1fr;gap:6px;padding:10px 4px}
+#m18 .rail18 li :is(a,strong,span){grid-column:1/-1}
+#m18 .rail18 li em,#m18 .rail18 li b{text-align:left;font-size:13px}
+#m18 .rail18 li.rhead,#m18 .rail18 li :is(a,strong)::after{display:none}
+#m18 .rail18 li em::before{content:'计入 ';}
+#m18 .rail18 li b::before{content:'累计 ';}
+#m18 .cover18{padding:15px}
+}
+@media print{#m18 .calc18{display:none}#m18 .cover18{background:#fff;color:#12343b;padding:0}#m18 .cover18 :is(h3,p,.eyebrow){color:#12343b}#m18 .grid18{display:block}#m18 article{margin:8px 0}#m18 .table18{overflow:visible}#m18 table{font-size:10px}#m18 :is(th,td){padding:3px 4px}#m18 a{text-decoration:none}#m18 h4{break-after:avoid}}
+</style>
 </head>
 <body id="top">
 <div class="page">
 
 <header class="cover">
 <h1>跨境头程 ERP · 各模块数据流转说明</h1>
-<div class="meta">版本日期：2026-12-15　｜　依据原型：原型-跨境头程ERP-offline.html（ERP + 供应商平台）</div>
+<div class="meta">2026-12-28　｜　ERP 与供应商平台　｜　头程成本分析与商品成本计算全流程</div>
 </header>
 
 <nav class="toc">
@@ -161,7 +226,7 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <li><a href="#s7">七、名词解释</a></li>
 </ol>
 <div class="sub">
-<a href="#m1">1. 供应商管理</a><a href="#m2">2. 采购管理</a><a href="#m3">3. 海外仓补货（二期）</a><a href="#m4">4. 中转仓作业</a><a href="#m5">5. 物流运输</a><a href="#m6">6. 报关清关</a><a href="#m7">7. 头程费用</a><a href="#m8">8. 跟踪分析</a><a href="#m9">9. 库存</a><a href="#m10">10. 应付管理</a><a href="#m11">11. 应收管理</a><a href="#m12">12. 存货核算</a><a href="#m13">13. 系统对接</a><a href="#m14">14. 系统管理</a><a href="#m15">15. 供应商平台</a><a href="#m16">16. 利润报表</a><a href="#m17">17. 汇率管理</a>
+<a href="#m1">1. 供应商管理</a><a href="#m2">2. 采购管理</a><a href="#m3">3. 海外仓补货（二期）</a><a href="#m4">4. 中转仓作业</a><a href="#m5">5. 物流运输</a><a href="#m6">6. 报关清关</a><a href="#m7">7. 头程费用</a><a href="#m8">8. 跟踪分析</a><a href="#m9">9. 库存</a><a href="#m10">10. 应付管理</a><a href="#m11">11. 应收管理</a><a href="#m12">12. 存货核算</a><a href="#m13">13. 系统对接</a><a href="#m14">14. 系统管理</a><a href="#m15">15. 供应商平台</a><a href="#m16">16. 利润报表</a><a href="#m17">17. 汇率管理</a><a href="#m18">18. 商品成本计算与核算全流程</a>
 </div>
 </nav>
 
@@ -1400,8 +1465,8 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
  <path class="l" d="M700,140H740V96H776" marker-end="url(#flCc7)"/><path class="l" d="M700,152H740V196H776" marker-end="url(#flCc7)"/>
 </svg></div>
 <p class="howto">怎么读这张图：【头程管理 › 头程费用 › 柜成本报表】不产生单据，全部从现有单据取数。① 柜号和本柜每个 SKU 的数量、件数、体积取自头程物流单的柜列表和装箱单；② 货款合计 = Σ(采购单价 × 本柜数量)，中国单价取供应商采购价（CNY）；一张采购单分到几个柜时，已付按数量占比分到每柜：本柜已付 = 采购单已付金额 × 本柜数量 ÷ 采购单总数量，未付 = 合计 − 已付；③ 头程费用（海运费、目的港杂费、清关代理费、滞港费、保险费）和计入成本的税费（II + Siscomex + AFRMM）与【头程分摊】同一口径，IPI / PIS / COFINS / ICMS 可抵扣，不计入；④ 每立方头程费 = 本柜头程费用合计 ÷ 总体积；单件到岸成本 = 采购成本（入库成本）+ (头程费用分摊 + 税费) ÷ 总数量；⑤ 【系统管理 › 系统设置】“参考价”开启后，详情商品明细多一列参考价 = 单件到岸成本 ÷ (1 − 预留比例)，预留比例默认 20%；默认关闭时不显示。空运没有柜号，不进这张表，在【头程分摊】按批次看。</p>
-<h4>全链条成本总览取数图（【全链条成本总览】从现有单据取数，不产生单据）</h4>
-<p class="howto">怎么读这张表：【头程管理 › 头程费用 › 全链条成本总览】把一行货从①采购、②中转仓、③出口报关、④国际运输、⑤到港清关到⑥海外仓入库的成本拉平，金额统一折成本位币 BRL，只查看、不生成单据。按柜页签一柜一行（含可隐藏的目的国列，共 27 列），六个环节各自的费用单独成列，再给成本合计 / 总数量 / 单件到岸成本 / 每立方头程费；另有按批次、按 SKU、按月份三个页签，按分组汇总成柜数 / 总数量 / 商品货款 / 头程费用 / 进口税费 / 成本合计 / 单件到岸成本，按 SKU 页签的第一列是“商品信息”（商品图 + 商品编号 / 商品名称 / SKU编号）。取数：①商品货款（采购单价 × 本柜数量 × CNY→BRL 汇率）、④海运费/空运费、④货运保险费、⑤目的港杂费、⑤目的港清关代理费、⑤滞港 / 滞箱费、⑤进口税费（计入成本，仅 II + Siscomex + AFRMM）与【柜成本报表】【头程分摊】同一口径；①采购端其他费用、②内陆拖车、②中转仓仓储费（FT17）、③出口报关代理费、⑤检验检测 / 认证办理 / 翻译费、⑥海外仓操作费为演示估算，接真实【费用单】后按“关联单据 + 费用类型”取数；IPI / PIS / COFINS / ICMS 可抵扣不计入。FT17 普通中转仓仓储费沿用【费用类型】的【计入货物成本】，默认选否。按体积估算的仓储费单列供经营分析，默认不进头程成本、货物成本合计或单件到岸成本。调整演示开关只重算未过账估算，既有存货和应付不变。混装柜按批次、SKU 的明细拆分，分币尾差放最后一行。FT09 海外仓仓储费“计入货物成本=否”，单列在“不计入成本（海外仓仓储费）”，不加进成本合计。⑥海外仓操作费按【系统管理 › 仓库管理】的“运营模式”显示：自营仓没有对外操作费，显示 -- 且不进成本合计，自用仓租进期间费用；第三方仓照常按数量摊。点蓝色【成本合计】下钻【费用单】，按“费用类型 + 关联单据”看明细；点【查看】进【柜成本详情】，那里也有“成本构成（按环节）”和【查看全链条总览】。表头每个金额 / 数量列后的“?”浮层写的是这一列的具体取数口径。</p>
+<h4>头程成本分析</h4>
+<p class="lead">打开【头程管理 › 头程费用 › 头程成本分析】。按柜查看 11 个业务节点的金额和依据，按节点比较各柜，也可以按批次、SKU 或月份查看汇总。<a href="#m18">进入第18章，跟随一柜货复算成本 →</a></p>
 <h4>③ 系统模块说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能（菜单）</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
 <tr><td>【费用单】</td><td>逐笔记录头程相关费用：类型、往来对象、关联单据、金额、是否计入成本、分摊方式、对账状态</td><td>物流专员 / 财务</td><td>头程物流单【录入费用】、到港提柜【滞港 / 滞箱费】、手工新增、导入；汇率按单据日期从【汇率管理】带出，可修改；来源分“接口自动取回”和“手工录入”，接口取回的金额也可修改</td><td>先记“预估”，账单回填后为“实际”；费用单本身不生成应付，要在【ERP › 财务管理 › 应付管理】对应的对账（头程物流 / 报关清关 / 海外仓费用 / 其他应付）通过后才生成应付单；作废后“已作废”，并冲回已分摊的成本；进口税费按缴税凭证立应交税费，不进对账</td></tr>
@@ -1409,9 +1474,9 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <tr><td>【固定头程费】</td><td>按 SKU × 仓库维护一个固定头程费（含运费、关税、附加费）</td><td>财务</td><td>手工编辑或导入</td><td>没有头程批次时用它作为头程成本；留空表示未维护，填 0 表示零费用</td></tr>
 <tr><td>【头程分摊】</td><td>按批次查看各项费用的分摊结果和单件头程成本；重新分摊、撤销分摊、期初头程费初始化；【查看明细】打开分摊明细（批次经过的全部单据和单件成本构成）</td><td>财务</td><td>费用单（计入成本的部分）、进口税费、海外仓入库签收数量</td><td>每次重算都生成成本调整单“待审核” → 流转到【ERP › 财务管理 › 存货核算 › 成本调整单】，审核后更新库存成本；撤销会冲回该入库单的全部分摊结果（含已出库部分）；期初初始化把头程费计入期初库存成本</td></tr>
 <tr><td>【柜成本报表】</td><td>一柜一行，把这一柜的货款、头程费用和计入成本的税费合在一起，算出每个商品的单件到岸成本；只统计已放行的海运柜</td><td>财务 / 老板</td><td>柜列表（头程物流单）、装箱单（数量、件数、体积）、采购单（采购单价、已付金额）、【头程分摊】（头程费用、计入成本的税费）、DUIMP 汇率；参考价的预留比例取【系统管理 › 系统设置】“参考价”</td><td>只查看，不生成单据；点【查看】打开柜成本详情，点【付款记录】看付款明细；【导出】按筛选导出</td></tr>
-<tr><td>【海外仓费用核对】</td><td>按入库单核对目的仓、费用类型及对账状态</td><td>财务</td><td>费用单、海外仓入库</td><td>圣保罗为第三方仓，10 笔费用待对账。维多利亚为自营仓，临时外包卸柜可按工时与单价试算，不生成应付、不回写成本。成本总览采用演示估算费率。</td></tr>
+<tr><td>【海外仓费用核对】</td><td>按入库单核对目的仓、费用类型及对账状态</td><td>财务</td><td>费用单、海外仓入库</td><td>圣保罗为第三方仓，10 笔费用待对账。维多利亚为自营仓，临时外包卸柜可按工时与单价试算，不生成应付、不回写成本。【头程成本分析】采用演示估算费率。</td></tr>
 <tr><td>【货柜商品图册】</td><td>按原表货号查看商品图，点击放大</td><td>采购、仓储</td><td>货柜原表图片</td><td>共用图片列出对应货号，无货号保留空值。图册独立于当前柜的商品数量和成本。</td></tr>
-<tr><td>【全链条成本总览】</td><td>把一柜（或按批次 / SKU / 月份分组）从①采购、②中转仓、③出口报关、④国际运输、⑤到港清关到⑥海外仓入库的成本拉平，四个页签看同一套数据；表头“?”浮层给每个金额 / 数量列的具体口径</td><td>财务 / 老板</td><td>【柜成本报表】同一套取数（柜列表、装箱单、采购单价、汇率、头程费用、计入成本的税费），加【费用单】的费用类型（FT17 中转仓仓储费默认不计入货物成本、FT16 翻译费、FT10 海外仓操作费、FT09 海外仓仓储费）与【仓库管理】的“运营模式”；演示层未接真实费用单的部分按柜量 / 体积估算</td><td>只查看，不生成单据；点蓝色【成本合计】下钻【费用单】按“费用类型 + 关联单据”筛，点【查看】进【柜成本详情】；自营仓柜的⑥海外仓操作费与不计入成本的海外仓仓储费显示 --</td></tr>
+<tr><td>【头程成本分析】</td><td>按柜、批次、SKU、月份和节点核对货物成本及费用</td><td>财务、物流</td><td>采购入库、装箱、物流单、税费、海外仓入库及演示估算</td><td>单列未计入的仓储费用。FT17 默认不计入，FT09 单列。派送缺账单时显示待核，待核金额不加入已列合计。</td></tr>
 </tbody></table></div>
 <h4>④ 功能说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
@@ -1426,7 +1491,7 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <tr><td>【导入】（固定头程费，下载模板 / 导入）</td><td>批量导入固定头程费</td><td>财务</td><td>导入文件</td><td>导入结果在任务中心查看</td></tr>
 <tr><td>【查看明细】</td><td>打开“分摊明细”：这个批次经过的全部单据和单件成本构成</td><td>财务</td><td>头程分摊的批次</td><td>不改单据</td></tr>
 <tr><td>【查看】（柜成本报表）</td><td>打开柜成本详情：基本信息（汇率、总件数、总体积、货款合计 / 已付 / 未付、头程费用、税费、每立方头程费）+ 商品明细（件数、装箱数、总数量、中国单价、货款、体积、头程费用分摊、税费、单件到岸成本，开启“参考价”后多一列参考价）</td><td>财务 / 老板</td><td>柜成本报表的柜</td><td>不改单据</td></tr>
-<tr><td>页签切换 /【导出】/【查看】（全链条成本总览）</td><td>在按柜 / 按批次 / 按 SKU / 按月份四个页签间切换；筛选目的国、物流商、运输方式、进口商、实际到港、费用类型后【导出】；【查看】进柜成本详情（含“成本构成（按环节）”与【查看全链条总览】）</td><td>财务 / 老板</td><td>全链条成本总览的柜 / 分组行</td><td>只查看与导出，不改单据；点蓝色【成本合计】下钻【费用单】按“费用类型 + 关联单据”筛</td></tr>
+<tr><td>【查看】头程成本分析</td><td>按柜查看各节点的业务状态、费用状态、计入金额、单列费用和依据。按节点查看相关货柜。</td><td>财务、物流</td><td>柜次、收货记录及成本明细</td><td>查看和核对费用不产生库存凭证。详见<a href="#cost-1">第18.1节流程图</a>。</td></tr>
 <tr><td>【付款记录】（柜成本详情）</td><td>查看这一柜货款的付款记录</td><td>财务</td><td>采购单、付款单</td><td>弹窗列出每张采购单的总数量、本柜数量、本柜货款、本柜已付、付款单号和付款时间；不改单据</td></tr>
 <tr><td>【查看成本调整单】</td><td>跳到分摊生成的成本调整单</td><td>财务</td><td>头程分摊的批次</td><td>打开【ERP › 财务管理 › 存货核算 › 成本调整单】，不改单据</td></tr>
 <tr><td>【重新分摊】</td><td>按当前费用重新分摊并留痕</td><td>财务</td><td>勾选的批次</td><td>生成成本调整单（“待审核”）→ 流转到【ERP › 财务管理 › 存货核算 › 成本调整单】</td></tr>
@@ -2491,11 +2556,11 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <g class="x" transform="translate(630,200)"><rect width="280" height="62" rx="6"/><text class="t1" x="140" y="19">【头程物流单】目的仓</text><text x="140" y="35">【海外仓派送】【海外仓入库】、销售出库</text><text class="tg" x="140" y="51">〔头程管理 / 订单系统〕</text></g>
 </svg></div>
 <p class="howto">怎么读这张图：① 在【仓库管理】点【新增】，填仓库类型（实体仓 / 虚拟仓）、仓库属性（中转仓 / 海外仓）、联系人、国家等后【提交】，仓库为“已启用” → ② 仓库属性是中转仓的，用于采购入库、集货装箱和头程发货 → ③ 仓库属性是海外仓的，是头程目的仓，用于海外仓派送、入库和销售出库。另外：勾选仓库点【停用】后变为“已停用”，业务单据里不能再选这个仓库，点【启用】恢复；勾选仓库点【删除】时，已有库存或单据的仓库不能删除；【编辑】修改仓库信息，【导出】生成导出任务，都不改业务单据。</p>
-<p class="howto">关于“运营模式”（12-28 新增）：仓库档案多一个字段“运营模式”，可选自营仓 / 第三方仓，列表、筛选、新增、编辑、详情和字段问号说明都带这一项。它决定⑥海外仓操作费和海外仓仓储费怎么记：自营仓没有对外操作费，不生成 FT10 海外仓操作费 / FT09 海外仓仓储费（【全链条成本总览】里这两列显示 --、不计入成本合计），自用仓租进期间费用；第三方仓照常按数量 / 体积摊，产生 FT10 / FT09 费用单。演示数据里巴西维多利亚海外仓是自营仓，圣保罗仓仍是第三方仓。</p>
+<p class="howto">关于“运营模式”（12-28 新增）：仓库档案多一个字段“运营模式”，可选自营仓 / 第三方仓，列表、筛选、新增、编辑、详情和字段问号说明都带这一项。它决定⑪海外仓操作费和海外仓仓储费怎么记：自营仓没有对外操作费，不生成 FT10 海外仓操作费 / FT09 海外仓仓储费（【头程成本分析】里这两列显示 --、不计入成本合计），自用仓租进期间费用；第三方仓照常按数量 / 体积摊，产生 FT10 / FT09 费用单。演示数据里巴西维多利亚海外仓是自营仓，圣保罗仓仍是第三方仓。</p>
 <h4>③ 系统模块说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能（菜单）</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
-<tr><td>【国家配置】与默认目的国</td><td>巴西启用，墨西哥和美国为停用模板。仅启用一个目的国时自动采用该国，隐藏默认目的国设置。启用多个国家时在系统设置里选择默认目的国，选定目的仓后以仓库国家为准</td><td>管理员</td><td>仓库国家、启用国家与历史单据</td><td>单一目的国且无跨国历史时隐藏目的国列和筛选。涉及集货装箱、头程物流单、进口清关、进口税费、柜成本、全链条成本总览和按柜号利润。停用国家保留历史记录，其他国家的清关和税费计算尚未实施。</td></tr>
-<tr><td>【仓库管理】</td><td>新增、编辑、查看仓库（仓库类型分实体仓 / 虚拟仓，属性分中转仓 / 海外仓，运营模式分自营仓 / 第三方仓），批量启用、停用、删除、导出</td><td>系统管理员</td><td>手工录入</td><td>决定各业务单据里能选哪些仓库：中转仓用于采购入库、集货装箱和头程发货，海外仓是头程目的仓，用于海外仓派送、入库和销售出库；运营模式决定⑥海外仓操作费 / 海外仓仓储费（自营仓不生成 FT10 / FT09，【全链条成本总览】显示 --）；停用后业务单据里不能再选；有库存或单据的仓库不能删除</td></tr>
+<tr><td>【国家配置】与默认目的国</td><td>巴西启用，墨西哥和美国为停用模板。仅启用一个目的国时自动采用该国，隐藏默认目的国设置。启用多个国家时在系统设置里选择默认目的国，选定目的仓后以仓库国家为准</td><td>管理员</td><td>仓库国家、启用国家与历史单据</td><td>单一目的国且无跨国历史时隐藏目的国列和筛选。涉及集货装箱、头程物流单、进口清关、进口税费、柜成本、头程成本分析和按柜号利润。停用国家保留历史记录，其他国家的清关和税费计算尚未实施。</td></tr>
+<tr><td>【仓库管理】</td><td>新增、编辑、查看仓库（仓库类型分实体仓 / 虚拟仓，属性分中转仓 / 海外仓，运营模式分自营仓 / 第三方仓），批量启用、停用、删除、导出</td><td>系统管理员</td><td>手工录入</td><td>决定各业务单据里能选哪些仓库：中转仓用于采购入库、集货装箱和头程发货，海外仓是头程目的仓，用于海外仓派送、入库和销售出库；运营模式决定⑪海外仓操作费 / 海外仓仓储费（自营仓不生成 FT10 / FT09，【头程成本分析】显示 --）；停用后业务单据里不能再选；有库存或单据的仓库不能删除</td></tr>
 </tbody></table></div>
 <h4>④ 功能说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
@@ -2505,7 +2570,7 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <tr><td>【删除】</td><td>批量删除仓库</td><td>系统管理员</td><td>勾选的仓库</td><td>有库存或单据的仓库不能删除</td></tr>
 <tr><td>【导出】</td><td>导出仓库清单</td><td>系统管理员</td><td>仓库档案</td><td>生成导出任务，不改单据</td></tr>
 <tr><td>【查看】</td><td>查看仓库详情</td><td>系统管理员</td><td>仓库档案</td><td>不改单据</td></tr>
-<tr><td>“运营模式”字段（列表 / 筛选 / 新增 / 编辑 / 详情 / 问号说明）</td><td>给海外仓标自营仓 / 第三方仓；字段后的“?”说明两个模式的区别</td><td>系统管理员</td><td>手工维护仓库档案</td><td>自营仓不生成 FT10 海外仓操作费 / FT09 海外仓仓储费，【全链条成本总览】对应列显示 -- 且不计入成本合计；第三方仓照常按数量 / 体积摊；不影响仓库启用 / 停用与删除规则</td></tr>
+<tr><td>“运营模式”字段（列表 / 筛选 / 新增 / 编辑 / 详情 / 问号说明）</td><td>给海外仓标自营仓 / 第三方仓；字段后的“?”说明两个模式的区别</td><td>系统管理员</td><td>手工维护仓库档案</td><td>自营仓不生成 FT10 海外仓操作费 / FT09 海外仓仓储费，【头程成本分析】对应列显示 -- 且不计入成本合计；第三方仓照常按数量 / 体积摊；不影响仓库启用 / 停用与删除规则</td></tr>
 </tbody></table></div>
 <h4>⑤ 关键状态</h4>
 <ul class="st"><li>仓库：“已启用” ⇄ “已停用”。</li></ul>
@@ -2950,6 +3015,96 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <ul class="st"><li>汇率来源：“接口” / “手工修改”。</li></ul>
 <div class="back"><a href="#s5">↑ 回到模块列表</a>　<a href="#top">↑ 回到顶部</a></div>
 </div>
+<div class="mod" id="m18">
+<div class="cover18"><div class="eyebrow">头程管理　/　头程费用　/　头程成本分析</div>
+<h3 id="guide18">18. 商品成本计算与核算全流程</h3>
+<p>跟一柜货从深圳中转仓到圣保罗海外仓，核对每一笔费用怎样分到商品，再看销售出库如何结转成本。</p></div>
+<div class="links18"><a href="#cost-1">11 个业务节点</a><a href="#cost-13">费用类型</a><a href="#cost-14">费用分摊</a><a href="#cost-15">混装与差异</a><a href="#cost-17">移动加权试算</a><a href="#cost-18">后补费用</a><a href="#cost-20">利润与对账</a></div>
+<h4 id="cost-1">18.1　全链条成本业务流程图</h4>
+<p>在【头程成本分析 › 按柜】找到 <b>CSNU5102384</b>，点【查看】。本柜物流单为 FL20260905-001，共 2 个 SKU，体积 12.30 m³。以下金额来自原型演示，统一折算为巴西雷亚尔（BRL）。例如本章的 21,789.00 对应原型中的 21.789,00。</p>
+<div class="metrics18"><div>已列货物成本，包含估算<b>105,434.02</b>按 1,200 件发运量计算</div><div>整柜平均每件<b>87.86</b>两种商品的入库单价各自计算</div><div>单列的仓储费用<b>1,512.90</b>中转仓 344.40 + 海外仓 1,168.50</div></div>
+<p class="note18">派送费待核。实收 1,202 件，比发运多 2 件。请先核对派送账单和收货差异，再确认最终入库成本。</p>
+<p class="meta18">沿箭头从上往下读，点击节点可查看单据来源、计算公式、两种商品各分多少，以及对库存、应付和利润的影响。各环节按【全程进度】排列，实际办理时间可交叉。待核金额不参与累计。</p>
+<ol class="rail18" aria-label="全链条成本业务流程图">
+<li class="rhead"><span>业务流程</span><span>本环节核对什么</span><span style="text-align:right">本节点计入</span><span style="text-align:right">累计已列成本</span></li>
+<li class="end18"><strong>供应商商品</strong><span>65W 充电器 900 件、充电宝 300 件</span></li>
+<li><a href="#cost-2">① 采购入库（国内中转仓）</a><span>商品货款和采购杂费</span><em>41,549.76</em><b>41,549.76</b></li>
+<li><a href="#cost-3">② 装箱</a><span>国内拖车计入，普通仓储费单列</span><em>1,660.50</em><b>43,210.26</b></li>
+<li><a href="#cost-4">③ 出口报关</a><span>出口报关代理费</span><em>2,880.00</em><b>46,090.26</b></li>
+<li><a href="#cost-5">④ 出运（头程物流单）</a><span>国际运费和货运保险</span><em>22,155.06</em><b>68,245.32</b></li>
+<li><a href="#cost-6">⑤ 认证</a><span>认证办理费</span><em>1,440.00</em><b>69,685.32</b></li>
+<li><a href="#cost-7">⑥ 到港</a><span>目的港杂费</span><em>3,497.00</em><b>73,182.32</b></li>
+<li><a href="#cost-8">⑦ 进口清关</a><span>代理费、检验检测费、翻译费</span><em>3,086.60</em><b>76,268.92</b></li>
+<li><a href="#cost-9">⑧ 缴税放行</a><span>本柜计入成本的进口税费</span><em>24,965.10</em><b>101,234.02</b></li>
+<li><a href="#cost-10">⑨ 提柜</a><span>滞港费、滞箱费及提柜相关费用</span><em>0.00</em><b>101,234.02</b></li>
+<li><a href="#cost-11">⑩ 派送</a><span>目的港至圣保罗海外仓的运输</span><em class="pending18">待核</em><b>101,234.02</b></li>
+<li><a href="#cost-12">⑪ 海外仓入库</a><span>到仓操作费和后续仓储费</span><em>4,200.00</em><b>105,434.02</b></li>
+<li class="end18"><a href="#cost-16">批次入库成本确认</a><span>核对充电器、充电宝各自金额和实收差异</span></li>
+<li class="end18"><a href="#cost-17">存货核算（移动加权平均法）</a><span>把确认的入库数量与金额并入原有库存</span></li>
+<li class="end18"><a href="#cost-19">销售出库</a><span>按出库当时的账面均价结转成本</span></li>
+<li class="end18"><a href="#cost-20">销售成本及利润核算</a><span>核对销售收入、出库成本、平台费用和剩余库存</span></li>
+</ol>
+<p class="lead">要看某一柜的所有费用，使用【按柜 › 查看】。要比较不同柜的海运费，使用【按节点 › 出运 › 查看】。按批次和按 SKU 用于查混装分配，按月份按实际到港月份汇总。不同页签展示同一笔费用，不能相加。</p>
+<p><b>本柜分摊用到的原始数据</b>　货款按采购价计算，保险按申报金额计算。两者用途不同，申报金额不再加进货款。</p><div class="table18"><table class="numeric18"><thead><tr><th>商品</th><th>发运数量</th><th>采购价与货款（CNY）</th><th>申报单价与金额（USD）</th><th>计费重</th><th>体积</th></tr></thead><tbody><tr><td>65W 充电器</td><td>900</td><td>38.40 × 900 = 34,560</td><td>20.60 × 900 = 18,540</td><td>1,269 kg</td><td>9.85 m³</td></tr><tr><td>充电宝</td><td>300</td><td>68.00 × 300 = 20,400</td><td>13.80 × 300 = 4,140</td><td>405 kg</td><td>2.45 m³</td></tr><tr class="sum18"><td>合计</td><td>1,200</td><td>54,960</td><td>22,680</td><td>1,674 kg</td><td>12.30 m³</td></tr></tbody></table></div>
+<p class="formula18">先算整柜费用，再把费用分到商品。计入货物成本的部分，以后随商品销售结转。单列费用仍需核对应付。下表中“是”表示计入本柜已列金额，“否”表示单列，“待核”表示还缺依据。报表本身不生成应付或库存凭证。</p><div class="grid18"><article id="cost-2"><h4>18.2　① 采购入库（国内中转仓）<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　采购单、采购入库单、采购费用单　·　含估算</p><p class="formula18">54,960 CNY × 0.75 = 41,220.00。采购杂费按货款的 0.8% 估算为 329.76。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT01 商品货款</td><td>(900 × 38.40 + 300 × 68.00) CNY × 0.75</td><td>41,220.00</td><td>25,920.00</td><td>15,300.00</td><td>是</td></tr><tr><td>采购端其他费用</td><td>41,220.00 × 0.8%</td><td>329.76</td><td>207.36</td><td>122.40</td><td>是</td></tr><tr class="sum18"><td colspan="2">① 采购入库计入成本合计</td><td>41,549.76</td><td>26,127.36</td><td>15,422.40</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　货款跟采购行走。充电器货款为 900 × 38.40 × 0.75 = 25,920.00，分到杂费 25,920.00 × 0.8% = 207.36。</p><p><b>后续业务影响</b>　两项均计入本例。核对供应商应付和实际采购杂费，收货增加国内仓库存。货款已支付多少不改变本批货值。</p><p class="meta18"><b>核对单据</b>　按实际分配到本柜的采购行数量取数。国内收货先记录批次、数量和采购金额。发往海外仓时沿用调拨货值，不能再加一笔采购货款。</p></article>
+<article id="cost-3"><h4>18.3　② 装箱<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　集货装箱、费用单、仓储账单　·　部分待核</p><p class="formula18">国内拖车按 12.30 m³ × 135 = 1,660.50 估算。FT17 仓储费按 12.30 m³ × 28 = 344.40 估算。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT04 内陆拖车</td><td>12.30 m³ × 135.00</td><td>1,660.50</td><td>1,329.75</td><td>330.75</td><td>是</td></tr><tr><td>FT17 中转仓仓储费</td><td>12.30 m³ × 28.00</td><td>344.40</td><td>275.80</td><td>68.60</td><td>否</td></tr><tr class="sum18"><td colspan="2">② 装箱计入成本合计</td><td>1,660.50</td><td>1,329.75</td><td>330.75</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　按箱子体积。充电器占 9.85 m³，充电宝占 2.45 m³。充电器分到拖车费 1,660.50 × 9.85 ÷ 12.30 = 1,329.75，另有仓储费 275.80。</p><p><b>后续业务影响</b>　拖车费计入，FT17 默认单列。分别核对拖车行和中转仓应付。仓储费仍是经营支出，不会抬高本例入库单价。</p><p class="meta18"><b>核对单据</b>　用装箱单 PK20260903-002 连接批次、箱和柜。FT17 默认不计入货物成本。包装材料费及装卸费尚无独立账单，需核对是否包含在服务报价中。</p></article>
+<article id="cost-4"><h4>18.4　③ 出口报关<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　出口报关单 CD20260904-001、报关行账单　·　估算</p><p class="formula18">本柜 1,200 件 × 2.40 = 2,880.00。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT05 报关代理费</td><td>1,200 件 × 2.40</td><td>2,880.00</td><td>2,160.00</td><td>720.00</td><td>是</td></tr><tr class="sum18"><td colspan="2">③ 出口报关计入成本合计</td><td>2,880.00</td><td>2,160.00</td><td>720.00</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　演示批次按件数拆分。充电器分到 2,880 × 900 ÷ 1,200 = 2,160.00。若实际单据采用默认的申报金额，则按 2,880 × 18,540 ÷ 22,680 ≈ 2,354.29 分给充电器。两种结果只选一种。</p><p><b>后续业务影响</b>　本柜计入 2,880.00。核对报关行应付。更换分摊依据会改变两个 SKU 各自的入库单价，整柜金额保持不变。</p><p class="meta18"><b>核对单据</b>　本例按发运件数估算整柜费用。将一张报关账单分给多个商品时，FT05 默认按申报金额分配。若报价已含查验或单证服务，拆明细时保留账单总额。</p></article>
+<article id="cost-5"><h4>18.5　④ 出运（头程物流单）<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　头程物流单 FL20260905-001、物流对账单、保险资料　·　单据取数</p><p class="formula18">海运费 USD 4,050 × 5.38 = 21,789.00。货运保险费 USD 68.04 × 5.38 ≈ 366.06。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT02 海运费</td><td>USD 4,050.00 × 5.38</td><td>21,789.00</td><td>16,517.47</td><td>5,271.53</td><td>是</td></tr><tr><td>FT14 货运保险费</td><td>USD 22,680.00 × 0.3% × 5.38</td><td>366.06</td><td>299.24</td><td>66.82</td><td>是</td></tr><tr class="sum18"><td colspan="2">④ 出运计入成本合计</td><td>22,155.06</td><td>16,816.71</td><td>5,338.35</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　商品分摊海运费 = 整柜海运费 × 商品计费重 ÷ 整柜计费重。充电器 900 × 1.41 = 1,269 kg，充电宝 300 × 1.35 = 405 kg。保险则按申报金额分，充电器为 USD 18,540 × 0.3% × 5.38 ≈ 299.24。</p><div class="table18"><table class="numeric18"><thead><tr><th>商品</th><th>数量</th><th>计费重</th><th>分摊过程</th><th>分摊海运费</th></tr></thead><tbody><tr><td>65W 充电器</td><td>900</td><td>1,269 kg</td><td>21,789 × 1,269 ÷ 1,674</td><td>16,517.47</td></tr><tr><td>充电宝</td><td>300</td><td>405 kg</td><td>21,789 × 405 ÷ 1,674</td><td>5,271.53</td></tr><tr class="sum18"><td>合计</td><td>1,200</td><td>1,674 kg</td><td>两行合计等于海运账单</td><td>21,789.00</td></tr></tbody></table></div><p><b>后续业务影响</b>　海运费和保险费均计入。分别核对物流商和保险账单，出运后追踪在途货物。若走空运，换用 FT03 空运费，按空运账单的计费重计算。</p><p class="meta18"><b>核对单据</b>　物流单连接装箱单与账单。海运账单 COSCO-INV-2610-0400 为 USD 4,050。运费按计费重分摊，保险按申报金额分摊。物流单 USD 4,700 已含目的港 USD 650，该部分只在第⑥节点计算。</p></article>
+<article id="cost-6"><h4>18.6　⑤ 认证<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　认证资料、认证代理账单、费用单　·　估算</p><p class="formula18">发运 1,200 件 × 1.20 = 1,440.00。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT13 认证办理费</td><td>1,200 件 × 1.20</td><td>1,440.00</td><td>1,080.00</td><td>360.00</td><td>是</td></tr><tr class="sum18"><td colspan="2">⑤ 认证计入成本合计</td><td>1,440.00</td><td>1,080.00</td><td>360.00</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　本例两种商品都使用这份认证，按数量分摊。充电器为 1,440 × 900 ÷ 1,200 = 1,080.00。若只有一款商品使用证书，费用只分给那一款。</p><p><b>后续业务影响</b>　本例将 1,440.00 计入。核对认证代理应付及证书适用范围，避免同一张证书每柜都计全额。</p><p class="meta18"><b>核对单据</b>　本例用发运量估算。实际以证书对应的商品范围核对。跨多个批次共用的证书应记录分配依据。该柜检测、翻译费用在第⑦节点列示。</p></article>
+<article id="cost-7"><h4>18.7　⑥ 到港<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　头程物流单、到港记录、目的港账单　·　单据取数</p><p class="formula18">物流单中的目的港费用 USD 650 × 5.38 = 3,497.00。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT07 目的港杂费</td><td>USD 650.00 × 5.38</td><td>3,497.00</td><td>2,650.95</td><td>846.05</td><td>是</td></tr><tr class="sum18"><td colspan="2">⑥ 到港计入成本合计</td><td>3,497.00</td><td>2,650.95</td><td>846.05</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　按计费重分。充电器为 3,497 × 1,269 ÷ 1,674 ≈ 2,650.95。核对运输报价时，4,050 + 650 = 4,700 美元。</p><p><b>后续业务影响</b>　本例计入 3,497.00。核对物流商应付。若出运已付整单 4,700 美元，此处只核对归属，不能再付款。</p><p class="meta18"><b>核对单据</b>　此处列示目的港服务费，按计费重拆到商品。核对海运报价已包含哪些码头服务，避免重复入账。到港只更新运输进度，可售库存以海外仓入库为准。</p></article>
+<article id="cost-8"><h4>18.8　⑦ 进口清关<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　进口清关资料、清关代理账单、检测及翻译费用单　·　含估算</p><p class="formula18">整柜清关代理费 1,850.00。检测费按 12.30 × 42 = 516.60 估算。翻译费按 1,200 × 0.60 = 720.00 估算。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT06 清关代理费</td><td>整柜代理费</td><td>1,850.00</td><td>1,402.42</td><td>447.58</td><td>是</td></tr><tr><td>FT12 检验检测费</td><td>12.30 m³ × 42.00</td><td>516.60</td><td>413.70</td><td>102.90</td><td>是</td></tr><tr><td>FT16 翻译费</td><td>1,200 件 × 0.60</td><td>720.00</td><td>540.00</td><td>180.00</td><td>是</td></tr><tr class="sum18"><td colspan="2">⑦ 进口清关计入成本合计</td><td>3,086.60</td><td>2,356.12</td><td>730.48</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　原型中，充电器的清关代理费按计费重分，1,850 × 1,269 ÷ 1,674 ≈ 1,402.42。检测费按体积分，9.85 × 42 = 413.70。翻译费按件数分，900 × 0.60 = 540.00。</p><p><b>后续业务影响</b>　三项均计入本例。分别核对清关代理、检测机构和翻译机构的应付。FT06、FT12 默认按数量，演示按批次拆分的依据见上表。</p><p class="meta18"><b>核对单据</b>　按服务明细逐项归属。检测费估算整柜金额时用体积，费用类型默认按数量分配。查看实际头程分摊行时，以该单保留的分摊依据为准。</p></article>
+<article id="cost-9"><h4>18.9　⑧ 缴税放行<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　进口税单 TX20261014-011、缴税记录、申报商品行　·　单据取数</p><p class="formula18">II 23,067.75 + Siscomex 154.23 + AFRMM 1,743.12 = 24,965.10。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT08 计入的进口税费</td><td>23,067.75 + 154.23 + 1,743.12</td><td>24,965.10</td><td>20,088.21</td><td>4,876.89</td><td>是</td></tr><tr><td>本例可抵扣税额</td><td>103,405.10 − 24,965.10</td><td>78,440.00</td><td colspan="2">按税单另列</td><td>否</td></tr><tr class="sum18"><td colspan="2">⑧ 缴税放行计入成本合计</td><td>24,965.10</td><td>20,088.21</td><td>4,876.89</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　先认领税单商品行，再分共用部分。充电器关税 II 取该商品的税单行，本例为 18,649.90，共用部分为 154.23 + 1,743.12 = 1,897.35。充电器合计 18,649.90 + 1,897.35 × 1,269 ÷ 1,674 ≈ 20,088.21。合并后取到分，逐项先四舍五入可能差 0.01。</p><p><b>后续业务影响</b>　本例仅计入 24,965.10。应交税额按税单全额核对，另列的可抵扣税款不增加商品入库成本。税款缴清或放行也不代表海外仓已收货。</p><p class="meta18"><b>核对单据</b>　税单总额 103,405.10，原型另列可抵扣税额 78,440.00，不能将整张税单再加一次。示例只说明本单的拆分。实际税种和可抵扣金额由财务按主体、商品和税单确认。</p></article>
+<article id="cost-10"><h4>18.10　⑨ 提柜<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　到港提柜、提柜和还柜时间、码头及船公司账单　·　部分待核</p><p class="formula18">本柜已登记滞港及滞箱费为 0.00。已确认费用为零和缺少账单的“待核”应分别查看。若超期，按各费项的超期天数和对应费率分段计算。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT11 滞港及滞箱费</td><td>本柜登记为零</td><td>0.00</td><td>0.00</td><td>0.00</td><td>是</td></tr><tr><td>其他提柜服务</td><td>等待服务明细</td><td>待核</td><td>待核</td><td>待核</td><td>待核</td></tr><tr class="sum18"><td colspan="2">⑨ 提柜计入成本合计</td><td>0.00</td><td>0.00</td><td>0.00</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　本柜已知费用为零。举例说明超期算法，若免费 5 天、实际占用 7 天、每天 100，则超期 2 天共 200.00。按体积可分给充电器 160.16、充电宝 39.84。这 200.00 仅作演算。</p><p><b>后续业务影响</b>　本柜已列金额增加 0.00。若发生超期，先核对承运人账单、责任方及是否计入货物成本，再确定应付与库存影响。</p><p class="meta18"><b>核对单据</b>　分别核对免费期、起止日期、还柜时间和账单。其他提柜服务费尚待核对。若与海外派送合并报价，应按服务范围只记录一次。</p></article>
+<article id="cost-11"><h4>18.11　⑩ 派送<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　海外仓派送单 DP20261017-011、运输账单、费用单　·　待核</p><p class="formula18">本柜尚无可单独核实的派送金额。运费按合同车次或里程计价，另加已确认的附加费，减去折扣。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>海外派送费</td><td>实际账单尚未取得</td><td>待核</td><td>待核</td><td>待核</td><td>待核</td></tr><tr class="sum18"><td colspan="2">⑩ 派送计入成本合计</td><td>待核</td><td>待核</td><td>待核</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　单独举例，假设 2 车 × 600 + 附加费 100 − 折扣 50 = 1,250.00。若合同约定按件分，充电器 1,250 × 900 ÷ 1,200 = 937.50，充电宝 312.50。</p><p><b>后续业务影响</b>　本柜派送金额待核。上面的 1,250.00 不进入本柜合计或应付。若核准后全额计入且其他金额不变，已列成本才会从 105,434.02 变成 106,684.02。</p><p class="meta18"><b>核对单据</b>　派送完成只能证明业务进度。金额缺失时保留待核标识。收到运输账单后先核对提柜、派送是否打包，再按费用类型确定计入金额。本例合计尚未包含该笔费用。</p></article>
+<article id="cost-12"><h4>18.12　⑪ 海外仓入库<a href="#cost-1">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　海外仓入库单 OW20261020-011、OW20261020-001、调拨入库及仓库账单　·　估算</p><p class="formula18">第三方仓操作费按 1,200 × 3.50 = 4,200.00 估算。FT09 仓储费按 12.30 × 95 = 1,168.50 估算并单列。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT10 海外仓操作费</td><td>1,200 件 × 3.50</td><td>4,200.00</td><td>3,150.00</td><td>1,050.00</td><td>是</td></tr><tr><td>FT09 海外仓仓储费</td><td>12.30 m³ × 95.00</td><td>1,168.50</td><td>935.75</td><td>232.75</td><td>否</td></tr><tr class="sum18"><td colspan="2">⑪ 海外仓入库计入成本合计</td><td>4,200.00</td><td>3,150.00</td><td>1,050.00</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　操作费按发运量估算，充电器分到 900 × 3.50 = 3,150.00。仓储费仅为经营分析按体积拆看，9.85 × 95 = 935.75。若操作费按实收 1,202 件计费，则为 4,207.00，相差 7.00，需核实合同。</p><p><b>后续业务影响</b>　本例只计入操作费。两项都要核对仓库账单和应付。验收后按确认入库量与成本更新库存，销售时再按移动加权平均法结转。</p><p class="meta18"><b>核对单据</b>　充电器实收 900 件，充电宝预报 300 件、实收 302 件。多收 2 件待核，需核对入库处理和结算依据。自营仓未发生的外部服务费显示为不适用。</p></article>
+</div>
+<h4 id="cost-13">18.13　费用类型如何决定计入金额</h4>
+<p>在【费用类型】查看【计入货物成本】。选“是”的金额进入相应商品的入库成本，选“否”的费用仍可核对账单、统计支出。标记“部分”的税费按税单行拆分。以下取自原型默认设置。</p>
+<div class="table18"><table><thead><tr><th>编码</th><th>费用类型</th><th>计入货物成本</th><th>默认分摊方式</th><th>核对环节</th></tr></thead><tbody><tr><td>FT01</td><td>商品货款</td><td>是</td><td>--</td><td>采购入库</td></tr><tr><td>FT02</td><td>海运费</td><td>是</td><td>计费重</td><td>出运</td></tr><tr><td>FT03</td><td>空运费</td><td>是</td><td>计费重</td><td>出运</td></tr><tr><td>FT04</td><td>内陆拖车短驳费</td><td>是</td><td>箱子体积</td><td>装箱及国内运输</td></tr><tr><td>FT05</td><td>出口报关代理费</td><td>是</td><td>申报金额</td><td>出口报关</td></tr><tr><td>FT06</td><td>目的港清关代理费</td><td>是</td><td>数量</td><td>进口清关</td></tr><tr><td>FT07</td><td>目的港杂费</td><td>是</td><td>计费重</td><td>到港</td></tr><tr><td>FT08</td><td>进口税费</td><td>部分</td><td>按 item 直接归行</td><td>缴税放行</td></tr><tr><td>FT09</td><td>海外仓仓储费</td><td>否</td><td>--</td><td>海外仓入库后</td></tr><tr><td>FT10</td><td>海外仓操作费</td><td>是</td><td>数量</td><td>海外仓入库</td></tr><tr><td>FT11</td><td>滞港 / 滞箱费</td><td>是</td><td>箱子体积</td><td>提柜</td></tr><tr><td>FT12</td><td>检验检测费</td><td>是</td><td>数量</td><td>按服务发生环节</td></tr><tr><td>FT13</td><td>认证办理费</td><td>是</td><td>数量</td><td>认证</td></tr><tr><td>FT14</td><td>货运保险费</td><td>是</td><td>申报金额</td><td>出运</td></tr><tr><td>FT15</td><td>内部关联方应付</td><td>否</td><td>--</td><td>内部往来（停用）</td></tr><tr><td>FT16</td><td>翻译费</td><td>是</td><td>数量</td><td>按服务发生环节</td></tr><tr><td>FT17</td><td>中转仓仓储费</td><td>否</td><td>箱子体积</td><td>国内中转仓</td></tr></tbody></table></div>
+<p class="meta18">FT15 为停用的内部关联方应付类型。FT17 在本例按体积追溯中转仓费用，默认不计入货物成本。切换该开关仅重算当前会话的未过账估算。采购端其他费用是合并展示项，需按原始服务内容逐行核实。普通仓储、可收回税费及存货计价的原则可查阅巴西 <a href="https://conteudo.cvm.gov.br/cvm_institucional/export/sites/cvm/menu/regulados/normascontabeis/cpc/CPC_16_R1_rev_12.pdf">CPC 16 第 10–16、25–27 段</a>。</p>
+<h4 id="cost-14">18.14　先算一笔账单，再分到商品</h4>
+<p>先确认费用属于哪个物流单、服务段、币种和期间，再确认应由哪些箱和商品承担。能够直接定位商品行的费用直接归行。共用费用按该单选定的计费重、体积、数量或申报金额分配。</p>
+<p class="formula18">本位币金额 = 原币金额 × 适用汇率<br>商品分摊金额 = 待分摊金额 × 本商品权重 ÷ 参与分摊的总权重</p>
+<p>例如一张 3,000.00 的账单覆盖两柜，分摊体积分别为 12 和 8 m³。第一柜分到 3,000 × 12 ÷ 20 = 1,800.00，第二柜分到 1,200.00。第一柜中某批次占 3 m³，分到 1,800 × 3 ÷ 12 = 450.00。该批次两个 SKU 各占 2 和 1 m³，就分到 300.00 和 150.00。此例只演示跨柜分摊。</p><p>回到 CSNU5102384。本柜海运费为 21,789.00 BRL。总计费重为 1,674 kg，充电器占 1,269 kg。充电器应分 21,789 × 1,269 ÷ 1,674 = 16,517.47，充电宝分得余下的 5,271.53。两行相加回到原账单金额。</p>
+<p>整柜费用的估算方式与商品分摊依据是两个步骤。例如报关代理费先按件估出全柜金额，费用类型的默认分摊依据为申报金额。当前演示的混装拆分对部分杂费按件数或体积简化计算。实际核对须看分摊单所用依据、适用汇率和金额尾差。涉及多个柜时，先分到柜，再分到箱及 SKU。总权重为零时应先核对数据。</p>
+<h4 id="cost-15">18.15　混装柜和分批到货怎么核对</h4>
+<p>在【头程成本分析 › 按批次】核对下面两行。整柜已列成本 = 货款及杂费 41,549.76 + 头程费用 34,719.16 + 计入成本的进口税费 24,965.10 + 到仓操作费 4,200.00 = 105,434.02。每个批次只承担本批货款和分得的费用。表中的头程费用尚未包含海外仓操作费，FT17 单列。</p>
+<div class="table18"><table class="numeric18"><thead><tr><th>商品及批次</th><th>发运量</th><th>货款及杂费</th><th>头程费用</th><th>进口税费</th><th>操作费</th><th>已列成本</th></tr></thead><tbody>
+<tr><td>充电器<br>B20260901-001</td><td>900</td><td>26,127.36</td><td>26,393.53</td><td>20,088.21</td><td>3,150.00</td><td>75,759.10</td></tr>
+<tr><td>充电宝<br>B20260901-002</td><td>300</td><td>15,422.40</td><td>8,325.63</td><td>4,876.89</td><td>1,050.00</td><td>29,674.92</td></tr>
+<tr><td>合计</td><td>1,200</td><td>41,549.76</td><td>34,719.16</td><td>24,965.10</td><td>4,200.00</td><td><b>105,434.02</b></td></tr></tbody></table></div>
+<p>例如 900 件充电器分两次验收 600 件和 300 件，在均匀分配的假设下，两次分别分得 75,759.10 × 600 ÷ 900 ≈ 50,506.07 和余下的 25,253.03。分批到仓要逐笔核对入库单、已验收数量、未到数量和异常数量。短少、破损、超收分别查验原因及责任方。尚未确认的差异单列，防止将同一笔整柜费用重复计入多次收货。</p>
+<h4 id="cost-16">18.16　整柜均摊与批次入库单价</h4>
+<p>按发运量分析时，整柜 105,434.02 ÷ 1,200 ≈ <b>87.86</b>。充电器 75,759.10 ÷ 900 ≈ <b>84.18</b>，充电宝 29,674.92 ÷ 300 ≈ <b>98.92</b>。整柜平均值不能代替两个商品各自的单价。金额按原始精度汇总，展示单价保留两位小数。</p>
+<p class="formula18">确认批次入库单价 = 本批确认入库金额 ÷ 本批确认入库数量</p>
+<p>确认入库金额需逐笔核对调拨货值、已分摊费用、应计税费与调整记录。本例仍有 2 件多收和待核派送费，页面上的批次单价供分析，财务取已过账入库凭证。</p>
+<h4 id="cost-17">18.17　存货核算采用移动加权平均法</h4>
+<p>同一仓库、同一 SKU、同一库存属性下，每次入库更新账面数量和金额。柜号与批次用于追溯商品来源。发出时使用当时的账面均价。</p>
+<p class="formula18">新移动平均单价 =（入库前结存金额 + 本次确认入库金额）÷（入库前结存数量 + 本次确认入库数量）</p>
+<p>以下接续充电器做教学演算。假设入库前已有 100 件、账面金额 8,000.00，本次 900 件最终确认入库金额恰为 75,759.10。入库后均价为 (8,000.00 + 75,759.10) ÷ (100 + 900) =  <b>83.7591 BRL</b>。后续示例数字仅供试算，不对应已发生的销售。</p>
+<div class="calc18"><label for="units704">试算销售数量（1 至 1,000 件）</label><input id="units704" type="number" min="1" max="1000" step="1" value="100"> <button type="button" id="reset704">恢复示例</button>
+<p class="meta18">假设销售单价 120.00 BRL，平台费率 10%，期间无其他出入库。</p>
+<output id="result704" for="units704" aria-live="polite"></output></div>
+<h4 id="cost-18">18.18　账单晚到、费用后补与成本调整</h4>
+<p>例如海运费原估 21,000.00，账单确认 21,789.00，差额为 +789.00，差异率约 +3.76%。核对物流单、账单和币种后，用确认金额替换估算。已记入成本的部分只处理差额。例如 789.00 全部分给同一 SKU、其中 60% 已售，若核准按数量调整，已售部分补 473.40，结存部分补 315.60。不在本柜示例上再加 789.00。</p>
+<p>依次检查【头程物流对账】、【头程分摊】、【成本调整单】与【收发存明细表】。确认对应应付时，核实原账单是否已入账。已售与结存分别核对调整凭证，已结期间按财务批准的调整期间处理，保留原凭证和差异记录。入库单已完结时应走调整流程。</p>
+<h4 id="cost-19">18.19　从销售出库到按柜利润</h4>
+<p class="formula18">本报表毛利 = 销售收入 − 已售成本 − 平台费用<br>毛利率 = 毛利 ÷ 销售收入 × 100%</p>
+<p>先取同仓同 SKU 在出库时的实际结转成本。沿用试算，100 件 × 83.7591 = 8,375.91。若其中本柜 60 件、另一柜 40 件，实际出库成本按比例归到两柜，分别为 5,025.55 和 3,350.36。优先取实际出库批次。若一笔出库来自多个柜，按各柜数量占比分配该出库行的过账成本、收入和费用。入库成本中已有的费用不再扣减。销售退回时先核对原出库行和实际退回凭证。</p>
+<p>没有拣货批次时，演示按同仓同 SKU 可售入库先后估算归属。缺出库凭证时，取出库日前最后可查账面均价估算。缺少历史均价的显示待核，未归属金额保留在合计。当前 1,375 件销售中，884 件可估算，491 件待核。详见<a href="#m16">第16章利润报表</a>。</p>
+<h4 id="cost-20">18.20　从采购到利润的核对清单</h4>
+<p>沿用第 18.17 节试算，售出 100 件，销售收入 12,000.00，出库成本 8,375.91，平台费用 1,200.00，报表毛利 <b>2,424.09</b>，毛利率 <b>20.20%</b>。剩余 900 件的账面金额为 75,383.19。若这 100 件均来自本批，批次售罄率为 100 ÷ 900 ≈ 11.11%。单列的仓储费在经营费用中核对，本报表按上述公式列示毛利。</p>
+<div class="table18"><table><thead><tr><th>核对对象</th><th>本例检查结果</th><th>出现差异时查哪里</th></tr></thead><tbody>
+<tr><td>货款与费用</td><td>11 个节点的计入金额合计 105,434.02，另列两项仓储费 1,512.90。</td><td>采购入库、费用单、物流商账单及税单。缺失账单继续待核。</td></tr>
+<tr><td>柜与批次</td><td>75,759.10 + 29,674.92 = 105,434.02。</td><td>装箱明细、批次、分摊权重和分币尾差。</td></tr>
+<tr><td>发运与实收</td><td>发运 1,200 件，实收 1,202 件，相差 +2 件。</td><td>海外仓入库单、差异处理和对应的调拨入库单。</td></tr>
+<tr><td>库存金额试算</td><td>8,000.00 + 75,759.10 − 8,375.91 = 75,383.19。</td><td>同仓同 SKU 的收发存明细和成本调整凭证。</td></tr>
+<tr><td>利润试算</td><td>12,000.00 − 8,375.91 − 1,200.00 = 2,424.09。</td><td>销售出库凭证、平台结算、平台费用明细及未归属行。</td></tr>
+</tbody></table></div>
+<p class="note18">结论　当前可以核对演示金额的分配。实际结清前仍需补齐账单、处理收货差异并匹配存货凭证。物流显示已完成时，费用仍可能待核。</p>
+<div class="back"><a href="#cost-1">↑ 回到流程图</a>　<a href="#m7">头程费用</a>　<a href="#top">回到顶部</a></div>
+</div><script>(function(){const input=document.getElementById('units704'),out=document.getElementById('result704'),fmt=c=>(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function update(){const q=input.valueAsNumber;if(!Number.isInteger(q)||q<1||q>1000){out.textContent='请输入 1 至 1,000 之间的整数。';return}const cost=Math.round(8375910*q/1000), revenue=12000*q,fee=1200*q,gp=revenue-cost-fee;out.textContent='销售收入 '+fmt(revenue)+' BRL　·　平台费用 '+fmt(fee)+' BRL　·　出库成本 '+fmt(cost)+' BRL　·　期末 '+(1000-q)+' 件 / '+fmt(8375910-cost)+' BRL　·　毛利 '+fmt(gp)+' BRL　·　毛利率 '+(100*gp/revenue).toFixed(2)+'%';}input.addEventListener('input',update);document.getElementById('reset704').addEventListener('click',()=>{input.value='100';update()});update()})();</script>
 </section>
 
 <!-- ======================= 六 ======================= -->
@@ -3001,7 +3156,7 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <tr><td>42</td><td>轨迹平台回传“还空箱”节点</td><td>头程物流单柜列表的“还空箱时间”自动填入；【到港提柜】【登记还箱】自动带出，可修改</td></tr>
 <tr><td>43</td><td>【异常规则设置】里开启的规则被触发</td><td>生成异常单“待处理”（来源：自动），同时按设置给“推送给”的人发站内消息和 / 或邮件</td></tr>
 <tr><td>44</td><td>【头程分摊】分摊结果变化（重新分摊、回填账单）、付款单登记付款</td><td>【柜成本报表】的头程费用、税费、单件到岸成本和已付 / 未付随之变化（报表实时取数，不生成单据）</td></tr>
-<tr><td>45</td><td>【费用单】录入 / 回填账单、【柜成本报表】与【头程分摊】取数变化</td><td>【全链条成本总览】按柜 / 按批次 / 按 SKU / 按月份四个页签的①～⑥各环节金额、成本合计和单件到岸成本随之变化（报表实时取数，不生成单据）；自营仓柜的⑥海外仓操作费与“不计入成本（海外仓仓储费）”显示 --</td></tr>
+<tr><td>45</td><td>核对采购、物流单、费用、税单及海外仓收货记录</td><td>【头程成本分析】展示 11 节点的已列成本。按柜和按节点可交叉核对。缺失费用待核，估算与实收差异需在最终确认前处理。</td></tr>
 </tbody></table></div>
 </section>
 
@@ -3025,13 +3180,13 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <tr><td>装箱单 / 头程物流单</td><td>装箱单记录一批货装了哪些箱；头程物流单对应一张提单，下面挂一个或多个柜，每个柜装一张或多张装箱单。提单分货代分单（HBL）和船公司主单（MBL）。</td></tr>
 <tr><td>入库预报</td><td>告诉海外仓“将有哪些箱、多少货要到”的预先通知，海外仓据此安排收货。</td></tr>
 <tr><td>供应商平台</td><td>给供应商登录使用的协同门户，与 ERP 实时互通采购单、送货单、退货、合同、对账和付款信息。</td></tr>
-<tr><td>自营仓 / 第三方仓</td><td>【系统管理 › 仓库管理】的“运营模式”：自营仓是自己经营的海外仓，没有对外的海外仓操作费和仓租（不生成 FT10 / FT09，【全链条成本总览】对应列显示 --）；第三方仓是租外部服务商的海外仓，按数量 / 体积摊操作费和仓储费，会产生 FT10 / FT09 费用单。</td></tr>
-<tr><td>全链条成本总览</td><td>【头程管理 › 头程费用】下的报表，把一柜（或按批次 / SKU / 月份分组）从①采购、②中转仓、③出口报关、④国际运输、⑤到港清关到⑥海外仓入库的成本拉平，统一折 BRL；只查看不产生单据，表头“?”浮层写的是每一列的取数口径。</td></tr>
-<tr><td>FT17 / FT09 / FT10</td><td>费用类型编号：FT17 是中转仓仓储费（计入货物成本默认否，在【全链条成本总览】②环节单列）；FT09 是海外仓仓储费（“计入货物成本=否”，属期间费用，单列不进成本合计）；FT10 是海外仓操作费（⑥环节，自营仓没有）。</td></tr>
+<tr><td>自营仓 / 第三方仓</td><td>【系统管理 › 仓库管理】的“运营模式”：自营仓是自己经营的海外仓，没有对外的海外仓操作费和仓租（不生成 FT10 / FT09，【头程成本分析】对应列显示 --）；第三方仓是租外部服务商的海外仓，按数量 / 体积摊操作费和仓储费，会产生 FT10 / FT09 费用单。</td></tr>
+<tr><td>头程成本分析</td><td>【头程管理 › 头程费用】下的成本报表，按柜、批次、SKU、月份或 11 个节点查阅。整柜单件到岸成本按总额除以发运量展示，财务销售出库成本取存货核算的移动加权结转金额。</td></tr>
+<tr><td>FT17 / FT09 / FT10</td><td>费用类型编号：FT17 是中转仓仓储费（计入货物成本默认否，在【头程成本分析】②环节单列）；FT09 是海外仓仓储费（“计入货物成本=否”，属期间费用，单列不进成本合计）；FT10 是海外仓操作费（⑪节点，自营仓没有）。</td></tr>
 </tbody></table></div>
 </section>
 
-<footer>跨境头程 ERP · 各模块数据流转说明　｜　2026-12-28（费用类型、利润报表与显示设置）　｜　依据原型 原型-跨境头程ERP-offline.html</footer>
+<footer>跨境头程 ERP · 各模块数据流转说明　｜　2026-12-28　｜　头程成本分析与商品成本计算全流程</footer>
 </div>
 <script id="side-toc-js">
 (function(){var page=document.querySelector('.page');if(!page)return;var nav=document.createElement('nav');nav.id='side-toc';nav.innerHTML='<div class="t">目录</div>';

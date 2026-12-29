@@ -12301,6 +12301,7 @@ function txForm(r,action){
  const edit=!!r
  step.title=view?txT('查看税种','View tax class','Ver classe'):edit?txT('编辑税种','Edit tax class','Editar classe'):txT('新增税种','New tax class','Nova classe')
  step.readonly=view
+ for(const sec of step.sections)for(const a of sec.fields||[])if(a.type==='select'&&a.value?.zh)a.value=K(a.value)
  step.okText=txT('保存','Save','Salvar')
  step.cpTax={p,i,action,id:r?.id,code:r?.code}
  const base=step.sections[0]
@@ -12353,7 +12354,7 @@ Vue.nextTick(()=>{
  for(const sec of d.sections.slice(1))for(const a of sec.fields||[])if(invText(a.label)==='场景'&&a.options?.length){
  a.txOriginal=a.txOriginal||a.options.slice()
  a.options=model===txModels[1]?a.txOriginal.filter(x=>invText(x)==='州内交易-出库'):a.txOriginal.slice()
- if(a.options.length===1)a.value=a.options[0]
+ if(a.options.length===1)a.value=K(a.options[0])
  }
  },{flush:'post'})
 })

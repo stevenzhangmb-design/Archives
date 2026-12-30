@@ -12608,7 +12608,7 @@ function initAnnotationLayer() {   /* ← 在宿主 onMounted 里调用一次 */
         /* §v6.9 <span data-go="页id" data-go-detail="detailViews的键"> → 跳过去【直接打开那一行的详情页】，
          不是只跳到列表（采购单据访问码下的「采购单 PO-…」要直接进采购单详情）。2026-10-13 */
       const goId=el.getAttribute('data-go');
-if(el.dataset.recon){statements.detail(el);return;}if(goId==='tl_duimp_view'&&!erp.declarationLink(el))return;
+if(el.dataset.a724&&receipts.jump724(el))return;if(el.dataset.recon){statements.detail(el);return;}if(goId==='tl_duimp_view'&&!erp.declarationLink(el))return;
 
       /* §v6.11 data-go-tab="状态页签key" → 跳过去并落在那个页签（采购退回单「1 张提交失败 ›」直达 退回单据›提交失败）。2026-10-16 */
       /* §v6.24 目标页在别的顶栏系统里（【怎么改】「去哪儿改 › 商品库」）→ 先切到那个系统，否则顶栏/左栏还停在原系统 */
@@ -15914,7 +15914,7 @@ function erpSession({PC,FLAGS,Vue,cfg,currentPage,dialogName,dlgRow,selRows,dlgC
 const erp=erpSession({PC,FLAGS,Vue,cfg,currentPage,dialogName,dlgRow,selRows,dlgClose,L});
 
 // Receipt, allocation and valuation share the same in-memory posting log for this prototype.
-function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
+function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose,dlgOpenSub}){
  const ow=PC.tl_putaway,al=PC.tl_alloc,op=PC.tl_ow_in_op.pageForm,bill=PC.tl_bill,seed=ow.basis708;
  const T=(zh,en,pt)=>({zh,en,pt}),tr=(...a)=>L(T(...a));
  const key=x=>{x=x?.label??x?.t??x;return x?.zh??x??''};
@@ -15955,13 +15955,9 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
    const rs=lotRows(b),total=Math.max(+a[2],rs.reduce((q,r)=>q+plan(r),0)),sku=a[1]?.productCode||raw(a[1]).split(/\s/)[0];
    const start=rs.reduce((q,r)=>q+received(r),0),base=+a[2]||total;
    // In a backfilled row the second line is the difference already included in the first.
-   const weights=a.slice(5,13).map(x=>parse(key(x).split(/<br/i)[0])),original=parse(a[13]),old=raw(a[15]);
-   // An existing partial line can show a fee only for its received quantity.
-   const f={b,sku,base,total,original,start,added:0,delta:0,weights,old,oldCell:a[15],newValue:0,
+   const f={b,sku,base,total,original:parse(a[13]),start,added:0,old:raw(a[15]),oldCell:a[15],newValue:0,
     fixed:raw(a[18])==='待核'?0:parse(a[18]),parts:[],fl:rs[0]&&ship(rs[0]),kg:parse(a[3])};
-   const air=PC.tl_ship.rows.some(r=>r[0]===f.fl&&key(r[1])==='空运');
-   f.codes=[air?'FT03':'FT02','FT07','FT06','FT08','FT08','FT08','FT11','FT14'];
-   f.assigned=portions(f,f.start,false);
+   migrate(f,a,rs);
    byLot.set(b,f);return f;
  }
  // Source amounts remain immutable. Track the amount already assigned, including pending approvals.
@@ -15970,38 +15966,12 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
    const t=PC.tl_fee_type.rows.find(r=>r[0]===code);
    return !!t&&key(t[6])!=='停用'&&['是','部分'].includes(key(t[4]));
  };
- function portions(f,q,filter=true){
-   // Receipt discrepancies cannot increase a fixed bill.
-   q=Math.min(q,f.total);
-   const values=f.weights.map((n,i)=>filter&&!eligible(f.codes[i])?0:n);
-   let sum=0,prior=0;
-   return values.map((v,i)=>{
-     sum+=v;
-     const next=Math.round(sum*q/f.base);
-     const amt=next-prior;prior=next;
-     return i||filter&&!eligible(f.codes[0])?amt:amt+Math.round(f.delta*q/f.total);
-   });
- }
+ function portions(f,q,filter=true){return amounts(f,q,filter)}
  const amount=(f,q)=>totalCents(portions(f,q));
  function previewLots(){
-   const lots=[...new Set(selRows.value.map(row=>row[0]))].map(basis).filter(Boolean);
-   if(!lots.length)return warn('请先勾选需要预览的批次','Select lots to preview','Selecione os lotes');
-   const pv=al.dialogs.alloc_preview,summary=[],details=[];
-   for(const f of lots){
-     const q=f.start+f.added,n=q||f.base,values=portions(f,n),src=portions(f,n,false);
-     const cost=totalCents(values),old=totalCents(f.assigned),draft=!q;
-     const desc=q?tr('实收 ','Received ','Recebido '):lotRows(f.b).length?tr('预报 ','Planned ','Previsto '):tr('待核 ','Pending ','Pendente ');
-     summary.push([f.b,f.sku,desc+n,draft?'--':fmt(old),fmt(cost),fmt(Math.round(cost/n)),draft?'--':fmt(cost-old)]);
-     f.codes.forEach((code,i)=>{
-       const yes=eligible(code),name=i===0&&code==='FT03'?PC.tl_fee_type.rows.find(r=>r[0]===code)[1]:al.columns[i+5];
-       details.push([f.b,name?.label||name,fmt(src[i]),yes?T('是','Yes','Sim'):T('否，单列','No, separate','Não, separado'),fmt(values[i])]);
-     });
-   }
-   pv.sections[0].table.rows=summary;pv.sections[1].table.rows=details;
-   pv.alert=T('已选 '+lots.length+' 个批次。已实收按收货量核对，未实收仅试算。预览不制单、不改均价。首次分摊由【海外仓入库 › 确认入库】触发。','Selected lots: '+lots.length+'. Unreceived lots are estimates. Receipt confirmation triggers allocation. No posting here.','Lotes selecionados: '+lots.length+'. Sem recebimento, valores estimados. Rateio ao confirmar recebimento. Sem lançamento aqui.');
-   return false;
+  const lot=selRows.value[0];if(!lot)return warn('请先选择批次','Select a lot','Selecione o lote');
+  details724(basis(lot[0]));dlgOpenSub('details724',null);return true;
  }
-
  const kOf=(w,sku,attr)=>[w,sku,attr].join('/');
  const balance=k=>bal[k]||(bal[k]={q:0,c:0});
  const approved=d=>d.status===2;
@@ -16060,17 +16030,17 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
    a[2]=String(visible);a[3]=fmt(Math.round(f.kg*visible/f.base),1);
    const parts=q?f.assigned:portions(f,visible),full=totalCents(parts);
 
-   parts.forEach((n,i)=>a[5+i]=fmt(n));
+   // Summary cells stay separate from the variable number of invoice lines.
    a[13]=fmt(full);a[14]=fmt(Math.round(full/visible));
    if(related.length){
      const ref=related.slice().reverse().map(d=>link(d.no)+' '+L(approved(d)?posted:pending));
      if(f.old!=='--')ref.push(key(f.oldCell));
      a[15]=ref.join('<br>');
    }else if(f.added&&f.old==='--')a[15]='--';
-   a[16]=hasBill?T('已回填','Back-filled','Atualizado'):q?T('实际','Actual','Real'):T('预估','Estimated','Estimado');
+   a[16]=hasBill?T('已回填','Back-filled','Atualizado'):f.lines.some(l=>!l.skip&&l.ref&&key(feeCache.get(l.ref)?.r[7])==='预估')?T('预估','Estimated','Estimado'):q||f.lines.some(l=>!l.skip&&l.ref)?T('实际','Actual','Real'):T('预估','Estimated','Estimado');
    if(f.added&&(!f.start||f.fixed))a[18]=fmt(f.fixed+f.newValue);
    if(a[20]?.__hidden&&f.added)a[20].value=lotRows(f.b).map(r=>raw(r[10])).join(' ');
-   move(al,a,hasBill?'diff':q?'act':'est');
+   const rows=list(al);rows.splice(rows.indexOf(a),1);rows.unshift(a);rebuild724();
    for(const r of lotRows(f.b))if(received(r)){
      const status=staged.length?feeLabel:related.length?posted:sourceRows(r[0]).some(x=>x.bookedFee)?T('已分摊·已入账','Allocated · posted','Rateado · lançado'):T('无新增费用','No new charge','Sem novo custo');
      for(const v of [ow,...ow.statusTabs])for(const x of v.rows||[])if(x[0]===r[0])x[8]=status;
@@ -16104,7 +16074,7 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
    for(const x of op.sections[0].fields)x.value='';
    const u=unitBasis(f,wh);
    fields[8].value=u?.q?fmt(u.c/u.q,5)+' BRL · '+(u.ref||tr('国内仓均价试算','Domestic average simulation','Simulação pela média nacional')):tr('待核','Pending','Pendente');
-   fields[9].value=fmt(amount(f,f.base))+' BRL / '+f.base;
+   fields[9].value=fmt(amount(f,f.total))+' BRL / '+f.total;
    preview();
    return false;
  }
@@ -16172,8 +16142,10 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
  }
  function adjust(f,increment,reason,undo=false){
    const before=totalCents(f.assigned);
-   f.delta+=increment;
-   f.assigned=undo?f.weights.map(()=>0):portions(f,f.start+f.added);
+   if(increment){
+     f.lines.push({code:f.air?'FT03':'FT02',name:feeType(f.air?'FT03':'FT02')[1],value:increment,base:f.total,bill:f.latestBill||f.fl,method:savedDefaults[1]});f.assigned.push(0)
+   }
+   f.assigned=undo?f.lines.map(()=>0):portions(f,f.start+f.added);
    const change=totalCents(f.assigned)-before;
    f.cancel=undo;
 
@@ -16191,7 +16163,8 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
    for(const g of groups.values()){
      count+=g.q;
      const next=Math.round(change*count/(f.start+f.added));
-     const d=create(f,f.fl||f.b,g.w,g.attr,next-done,reason);if(d)d.coverQty=g.q;done=next;
+     const d=create(f,f.trigger724||f.fl||f.b,g.w,g.attr,next-done,reason);
+     if(d){d.coverQty=g.q;d.before724=Math.round(before*count/(f.start+f.added))-Math.round(before*(count-g.q)/(f.start+f.added));d.after724=d.before724+d.change}done=next;
    }
    refresh(f);
  }
@@ -16213,7 +16186,7 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
    let sum=0,last=0;
    for(const f of lots){
      sum+=share(f);const next=Math.round(delta*sum/weight);
-     if(next!==last){f.billed=true;adjust(f,next-last,tr('账单补差','Bill difference','Diferença de fatura'))}
+     if(next!==last){f.billed=true;f.latestBill=ref;adjust(f,next-last,tr('账单补差','Bill difference','Diferença de fatura'))}
      last=next;
    }
    for(const p of [bill,...bill.statusTabs])for(const r of p.rows||[])if(r[1]===fl){
@@ -16304,6 +16277,11 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
    if(b.opens==='alloc_setting')settingFields(PC[id]).forEach((f,i)=>f.value=clone(savedDefaults[i]));
    if(id==='tl_alloc'&&b.opens==='alloc_preview')return previewLots();
    if(id==='tl_alloc'&&b.opens==='alloc_init')loadOpening();
+   if(b.doc724)return jump724({dataset:{a724:b.doc724},getAttribute:()=>b.goto});
+   if(b.opens==='history724')al.dialogs.history724.sections=[{title:initialTab.label,table:{columns:initialTab.columns,rows:initialTab.rows}}];
+   if(id==='tl_alloc'&&r&&b.opens==='details724')details724(basis(r[0]));
+   if(id==='tl_fee'&&r&&b.goto==='tl_alloc'){trace724(r);dlgOpenSub('trace724',null);return true}
+   if(id==='tl_fee'&&feeAction724(b,r))return true;
    if(id==='tl_alloc'&&r&&b.goto==='tl_alloc_init_view')showOpening(r);
    if(id==='tl_putaway'&&r){
      if(b.goto==='tl_ow_in_op')return open(r);
@@ -16329,7 +16307,7 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
      if(!chosen.length)return warn('请勾选批次','Select a lot','Selecione um lote');
      if(closeBlocked())return block();
      const items=[...new Set(chosen.map(x=>x[0]))].map(basis).filter(Boolean);
-     if(!items.length||items.some(f=>!f.start&&!f.added||undo&&(f.cancel||unapproved(f.b).length)))return warn('请先完成收货并核对待审核单据','Check receipts and pending adjustments','Confira entradas e ajustes pendentes');
+     if(!items.length||items.some(f=>!f.start&&!f.added||undo&&(f.cancel||f.legacyPending||unapproved(f.b).length)))return warn('请先完成收货并核对待审核单据','Check receipts and pending adjustments','Confira entradas e ajustes pendentes');
      ElementPlus.ElMessageBox.confirm(L(b.confirm),L(b.label)).then(()=>{
        const n=docs.length;
        for(const f of items)if(!undo||!f.cancel)adjust(f,0,L(b.label),undo);
@@ -16340,17 +16318,429 @@ function receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose}){
  }
  function bulk(tb,i){if(currentPage.value==='tl_ow_in_op'&&i===9){lineRow()[9].value=lineRow()[7];return true}return false}
  function submit(d){
+   if(currentPage.value==='tl_fee'&&['fee_new','fee_import'].includes(dialogName.value))return save724(d);
    if(dialogName.value==='alloc_setting')return saveDefaults();
    if(dialogName.value==='alloc_init')return submitOpening();
    return currentPage.value==='tl_bill'&&dialogName.value==='bill_fill'?fill(d):false;
  }
- window.__receipt708={attach,audit};
+ // The historic data set contains allocated subtotals. Import those once; live charges are keyed by source line.
+ const fees=PC.tl_fee,feeType=code=>PC.tl_fee_type.rows.find(r=>r[0]===code),allLots=()=>Array.from(byLot.values());
+ const originalCols=al.columns.slice(),fallbackNames=['FT02','FT07','FT06','FT08','FT08','FT08','FT11','FT14'];
+ const dash='--',wait724=T('待核','Review','Conferir'),yes724=T('是','Yes','Sim');
+ const sign=n=>n>0?'+'+fmt(n):fmt(n);
+ const feeCache=new Map();
+ const address=(r,c)=>raw(r[c]?.value??r[c]);
+ function migrate(f,a,rs){
+   const id=f.fl||address(a,21).match(/FL[\d-]+/)?.[0];
+   f.fl=id;f.missing=!rs.length;f.dest=a[19]?.value||rs[0]?.[2]||dash;
+   f.refs=new Set([f.b,id,...rs.flatMap(r=>[r[0],raw(r[1]).split(/\s/)[0]])].filter(Boolean));
+   for(const d of PC.tl_duimp.rows)if(id&&raw(d[1])===id&&raw(d[0])!==dash)f.refs.add(raw(d[0]));
+   const sh=PC.tl_ship.rows.find(r=>r[0]===id);
+   for(const pk of raw(sh?.[6]).match(/PK[\d-]+/g)||[])f.refs.add(pk);
+   f.air=key(sh?.[1])==='空运';
+   f.lines=fallbackNames.map((code,i)=>{
+     const type=i===0&&f.air?'FT03':code;
+     return {code:type,name:i===0&&f.air?feeType(type)[1]:originalCols[i+5],value:parse(key(a[i+5]).split(/<br/i)[0]),base:f.base,method:feeType(type)?.[5]||dash,old:true};
+   });
+   f.legacyPending=f.old.includes('待审核')?parse(key(a[5]).split(/<br/i)[1]||''):0;
+   
+   f.historical=al.val705.sectionsFor[f.b]?.slice(1)||[];
+   f.assigned=portions(f,f.start,false);
+ }
+ const lotFor=ref=>allLots().filter(f=>f.refs.has(ref));
+ const chargeCode=row=>PC.tl_fee_type.rows.find(t=>key(t[1])===key(row[1]))?.[0];
+ const countIn=f=>f.start+f.added;
+ function amounts(f,q,filter){
+   const result=[];
+   let cum=0,prev=0;
+   for(const row of f.lines){
+     const ok=!row.skip&&(!filter||eligible(row.code));
+     cum+=ok?row.value*Math.min(q,f.total)/row.base:0;
+     const next=Math.round(cum+1e-7);result.push(next-prev);prev=next;
+   }
+   return result;
+ }
+ function proportion(f,method){
+   if(method==='数量')return f.total;
+   if(method==='计费重')return f.kg*f.total/f.base/100;
+   if(method==='申报金额'){
+     const ship=PC['tl_ship_v_'+f.fl?.replace(/\D/g,'')]?.pageForm;
+     const row=ship?.sections[1]?.table?.rows?.find(r=>raw(r[0])===f.b||raw(r[1]).split(/\s/)[0]===f.sku);
+     if(row&&parse(row[4]))return parse(row[4])*f.total/100;
+     if(f.fl==='FL20260905-001')return ({'B20260901-001':18540,'B20260901-002':4140})[f.b]||0;
+   }
+   return 0;
+ }
+ function planFee(r,tax,custom){
+   const ref=raw(r[3]),lots=lotFor(ref),code=chargeCode(r),method=key(r[9]),data={r,code,ref,lots,entries:[],tax,custom};
+   if(!lots.length)return {...data,msg:'未匹配到批次，待核对关联单据'};
+   if(!code)return {...data,msg:'未找到费用类型'};
+   if(key(r[7])==='已作废')return {...data,msg:'费用已作废'};
+   const net=key(r[8])==='部分'?tax:parse(r[6]);
+   if(!eligible(code)||key(r[8])==='否')return {...data,msg:'单独记录，不计入货物成本'};
+   if(net==null||code==='FT08'&&lots.length!==1)return {...data,msg:'按税单行核对可计入金额，需关联具体批次'};
+   if(!net)return {...data,msg:'本次计入金额为零'};
+   const weights=lots.map(f=>lots.length===1?1:(custom?.[f.b]||proportion(f,method))),sum=weights.reduce((a,b)=>a+b,0);
+   if(weights.some(w=>!Number.isFinite(w)||w<=0))return {...data,msg:'缺少分摊依据，请核对各批次数据'};
+   let accum=0,prior=0;
+   lots.forEach((f,i)=>{
+     accum+=weights[i];const next=Math.round(net*accum/sum);
+     data.entries.push({f,code,name:r[1],method:r[9],ref:r[0],value:next-prior,base:f.total,orig:r[4]+' '+key(r[5]),rate:address(r,15),net,weight:weights[i],den:sum});
+     prior=next;
+   });
+   return data;
+ }
+ function remember(batch){
+   const {r,entries}=batch;
+   feeCache.set(r[0],batch);
+   for(const {f,...line} of entries){
+     const idx=f.lines.findIndex(x=>x.ref===r[0]);
+     if(idx<0){f.lines.push(line);f.assigned.push(0)}else f.lines[idx]=line;
+     f.refs.add(r[0]);
+   }
+ }
+ function importHistoric(){
+   for(const a of list(al))basis(a[0]);
+   for(const r of list(fees)){
+     const data=planFee(r),code=data.code;
+     feeCache.set(r[0],data);
+     if(!data.lots.length||key(r[7])==='已作废')continue;
+     const matched=data.lots.flatMap(f=>f.lines.filter(x=>x.code===code&&x.old&&x.value&&!x.ref).map(x=>({f,x})));
+     if(matched.length){
+       const net=matched.reduce((v,{f,x})=>v+Math.round(x.value*f.total/x.base),0);
+       data.entries=[];
+       if(code!=='FT08'&&Math.abs(net-parse(r[6]))>1){data.msg='历史分摊与账单金额不一致，待核对。未重复计入';continue}
+       if(code==='FT08'&&net>parse(r[6])){data.msg='税额与明细不一致，待核对';continue}
+       for(const {f,x} of matched){
+         Object.assign(x,{ref:r[0],orig:r[4]+' '+key(r[5]),rate:address(r,15),net});
+         data.entries.push({f,...x});
+       }
+       data.msg=null;
+     }else if(data.entries.length&&data.lots.every(f=>!countIn(f)))remember(data);
+     else if(!data.msg)data.msg='历史入库缺少对应分摊凭证，需核对';
+   }
+ }
+ function report724(f){
+   const n=countIn(f),total=f.cancel?0:amount(f,f.total),due=f.cancel?0:amount(f,n);
+   const historic=f.legacyPending,scheduled=totalCents(unapproved(f.b).map(d=>d.change))+historic;
+   const booked=totalCents(f.assigned)-scheduled,inTransit=total-due,unposted=due-booked;
+   const unresolved=Array.from(feeCache.values()).some(d=>d.lots.includes(f)&&d.msg&&d.msg.includes('待核对'));
+   const check=!!(f.missing||unresolved||f.cancel||unposted||scheduled||unapproved(f.b).length||n>f.total);
+   const stage=f.missing?'missing':!n?'wait':n<f.total?'ing':'done';
+   return {total,due,n,scheduled,booked,inTransit,unposted,check,stage};
+ }
+ const states={missing:wait724,wait:T('待入库','Awaiting receipt','A receber'),ing:T('部分入库','Partially received','Recebido em parte'),done:T('已入库','Received','Recebido')};
+ function doc724(no,pg){
+   if(!no||no===dash)return dash;
+   const id=String(no).replace(/[^A-Za-z0-9_-]/g,'');
+   return '<a class="cell-link" style="color:#315df5;cursor:pointer;white-space:nowrap" role="link" tabindex="0" data-go="'+pg+'" data-a724="'+id+'">'+id+'</a>';
+ }
+ const shipment=f=>doc724(f.fl,PC['tl_ship_v_'+f.fl?.replace(/\D/g,'')]?'tl_ship_v_'+f.fl.replace(/\D/g,''):'tl_ship');
+ function rebuild724(){
+   const all=list(al);
+   for(const t of al.statusTabs.slice(1))t.rows=[];
+   for(const a of all){
+     const f=basis(a[0]),{total,n,booked,inTransit,unposted,stage,check}=report724(f);
+     const fixed=(v)=>f.missing?wait724:fmt(v);
+     // Keep legacy indexes for the ledger drill-down and receipt integrations.
+     a.splice(22,a.length-22,shipment(f),f.dest,String(f.total),f.missing?wait724:String(n),f.missing?wait724:String(Math.max(0,f.total-n)),fmt(total),fixed(booked),fixed(inTransit),fixed(unposted),fmt(total/f.total,5),states[stage],check?T('待核对','Review','Conferir'):T('正常','OK','Normal'),{__hidden:true,value:f.lines.map(x=>x.ref).filter(Boolean).join(' ')});
+     for(const t of al.statusTabs.slice(1))if(t.key===stage||t.key==='diff'&&check)t.rows.push(a);
+   }
+   for(const t of al.statusTabs)tabCount(t);
+   al.rows=all;
+ }
+ function layout724(){
+   const tabs=al.statusTabs,buttons=tabs[0].selectActions,btn=s=>buttons.find(b=>key(b)===s);
+   const setting=btn('分摊设置'),init=btn('期初头程费初始化'),retry=btn('重新分摊'),example=btn('移动加权示例');
+   const more={label:T('更多','More','Mais'),needSel:false,menu:[retry,{...al.actions.find(b=>key(b)==='撤销分摊'),needSel:true,confirm:T('只冲回已收部分的费用。请先核对已售和在库商品。确认提交冲回差额？','Reverse received fees? Review sold stock first.','Estornar taxas recebidas? Confira vendidos e estoque.')},init,{label:T('期初记录','Opening history','Histórico inicial'),opens:'history724'},{...example,divided:true,label:T('帮助 · 移动加权示例','Help · Moving average','Ajuda · Média móvel')}]};
+   const acts=[{...setting,needSel:false},more];
+   al.selectActions=acts;
+   al.statusTabs=[['all','全部','All','Todos'],['wait','待入库','Awaiting receipt','A receber'],['ing','部分入库','Partial','Parcial'],['done','已入库','Received','Recebido'],['diff','待处理差异','Review','Conferir']].map(([k,...names],i)=>({key:k,label:T(...names.map(s=>s+' (0)')),rows:i?[]:tabs[0].rows,selectActions:acts}));
+   const col=(at,width,...args)=>({at,width,label:args.length?T(...args):(originalCols[at]?.label||originalCols[at])});
+   al.columns=[
+     col(22,148,'物流单号','Shipment','Remessa'),col(0,145),col(1,250),col(23,134,'目的仓','Warehouse','Depósito'),
+     col(24,80,'发运数量','Sent','Enviado'),col(25,86,'已入库数量','Received','Recebido'),col(26,80,'在途数量','In transit','Em trânsito'),
+     col(27,122,'应分摊头程费（BRL）','Freight (BRL)','Frete (BRL)'),col(28,118,'已计入库存成本','Posted','Lançado'),col(29,118,'在途待计入费用','Unreceived','Pendente em trânsito'),
+     col(30,112,'待处理差额','Difference','Diferença'),col(31,120,'单件头程费','Freight / unit','Frete / un.'),col(32,100,'入库状态','Receipt','Entrada'),col(33,100,'核对状态','Review','Conferência')];
+   al.columns[7].help=T('本批商品全部应承担的头程费用，金额均为 BRL。','Total lot share in BRL.','Total do lote em BRL.');
+   al.columns[10].help=T('已收应分费用减已入账费用，包含待审核净额。待处理差异页也列出凭证不全的记录。','Received share less posted charges, including pending items.','Parcela recebida menos valor lançado, incluindo pendências.');
+   al.actions=[{label:T('查看分摊明细','Allocation details','Detalhes do rateio'),opens:'details724',needSel:false},al.actions.find(b=>b.opens==='moving_detail')].filter(Boolean);
+   al.listHelp=T('金额单位 BRL。录费预分摊，确认入库按实收计入。待处理差异可包含部分入库或已入库的批次。更多中可查期初记录与移动加权示例。','BRL. Preview on charge, post on receipt. Review can overlap receipt tabs. See More for examples.','BRL. Prévia ao registrar e lançamento ao receber. Pendências podem repetir lotes. Exemplos em Mais.');
+   al.dialogs.history724={title:T('期初记录','Opening history','Histórico inicial'),width:'1100px',sections:[],noOk:true,cancelText:T('关闭','Close','Fechar')};
+   al.dialogs.details724={...al.dialogs.moving_detail,width:'1100px',title:T('分摊明细','Allocation details','Detalhes do rateio'),sections:[]};
+   fees.dialogs.trace724={...al.dialogs.details724,title:T('费用分摊去向','Charge allocation','Destino da despesa')};
+   rebuild724();
+ }
+
+
+
+ const H=(zh,en,pt)=>zh.split('/').map((s,i)=>T(s,en.split('/')[i],pt.split('/')[i]));
+ const cell724=v=>{
+   if(v?.links)return v.links.map(cell724).join('<br>');
+   if(v?.doc724)return doc724(v.doc724,v.goto);
+   return String(L(v)??dash).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ };
+ const section=(title,columns,rows)=>{
+   const row=(r,tag)=>'<tr>'+r.map((c,i)=>'<'+tag+' style="padding:8px;border:1px solid #e0e6f0;overflow-wrap:normal;word-break:normal;text-align:left;'+(tag==='th'?'background:#f5f7fa;color:#536079;':'')+'">'+cell724(c)+'</'+tag+'>').join('')+'</tr>';
+   const html='<table style="min-width:840px;width:100%;font-size:13px;color:#263650;border-collapse:collapse;line-height:1.6"><thead>'+row(columns,'th')+'</thead><tbody>'+rows.map(r=>row(r,'td')).join('')+'</tbody></table>';
+   return {title,cols:1,fields:[{type:'html',span:2,card:true,value:'<div style="overflow:auto;width:100%;min-width:min(1024px,75vw)">'+html+'</div>'}]};
+ };
+ const blue724=(text,goto)=>text&&text!==dash?{ctrl:'link',text,goto,doc724:text}:dash;
+ const chargeLink=no=>blue724(no,'tl_fee');
+ function receiptLink(no){
+   const pg='stk_tfi_v_'+no?.replace(/\D/g,'');
+   return blue724(no,PC[pg]?pg:'stk_tfi');
+ }
+ function details724(f){
+   const s=report724(f),parts=portions(f,f.cancel?0:f.total),due=portions(f,f.cancel?0:s.n),q=s.n;
+   const basic=section(T('1　基本信息','1  Lot','1  Lote'),H('物流单号/批次号/商品信息/目的仓/发运数量/已入库数量/在途数量/入库状态','Shipment/Lot/Product/Warehouse/Sent/Received/In transit/Receipt','Remessa/Lote/Produto/Depósito/Enviado/Recebido/Em trânsito/Entrada'),[[blue724(f.fl,PC['tl_ship_v_'+f.fl?.replace(/\D/g,'')]?'tl_ship_v_'+f.fl.replace(/\D/g,''):'tl_ship'),f.b,f.sku,f.dest,''+f.total,f.missing?wait724:''+q,f.missing?wait724:''+Math.max(0,f.total-q),states[s.stage]]]);
+   const shownTax=new Set();
+   const feesRows=f.lines.map((x,i)=>{
+     const name=x.name?.label||x.name;
+     let formula=x.weight?fmt(x.net)+' × '+Number(x.weight.toFixed(4))+' ÷ '+Number(x.den.toFixed(4)):fmt(x.value)+' × '+f.total+' ÷ '+x.base;
+     if(x.weight===1&&x.den===1)formula=x.code==='FT08'?tr('税单应计明细','Tax item','Item fiscal'):tr('本批承担全部','Entire lot','Lote integral');
+     if(x.old&&x.base===f.total)formula=x.code==='FT08'?tr('税单应计明细','Tax item','Item fiscal'):x.ref&&x.net===x.value?x.orig.split(' ')[0]+' × '+x.rate:tr('原分摊金额','Original share','Valor original');
+     if(f.cancel)formula=tr('已撤销','Cancelled','Cancelado');else if(!eligible(x.code)||x.skip)formula=tr('单独记录','Excluded','Separado');
+     const taxRepeat=x.ref&&x.code==='FT08'&&shownTax.has(x.ref);
+     if(x.ref&&x.code==='FT08')shownTax.add(x.ref);
+     return [x.ref?chargeLink(x.ref):x.bill||T('历史分摊','Historical','Histórico'),name,taxRepeat?tr('同一税单','Same tax bill','Mesma guia'):x.orig||fmt(x.value)+' BRL',x.rate||dash,x.method,formula,fmt(parts[i]),f.missing?wait724:fmt(due[i]),f.missing?wait724:fmt(parts[i]-due[i])];
+   });
+   for(const d of feeCache.values())if(d.lots.includes(f)&&d.msg&&key(d.r[7])!=='已作废')feesRows.push([chargeLink(d.r[0]),d.r[1],d.r[4]+' '+key(d.r[5]),address(d.r,15),d.r[9],d.msg,dash,dash,dash]);
+   feesRows.push([T('合计','Total','Total'),dash,dash,dash,dash,dash,fmt(s.total),f.missing?wait724:fmt(s.due),f.missing?wait724:fmt(s.inTransit)]);
+   const feeSec=section(T('2　费用分摊明细 · 含预览（BRL）','2  Allocation preview (BRL)','2  Prévia de rateio (BRL)'),H('来源单据/费用类型/原币金额/汇率/分摊方式/整批应分计算式/应分金额/已收应分/在途待计入','Source/Type/Original/Rate/Basis/Formula/Total/Received/In transit','Origem/Tipo/Original/Câmbio/Base/Fórmula/Total/Recebido/Em trânsito'),feesRows);
+   const lines=[];
+   for(const r of lotRows(f.b)){
+     const old=seed.refs[r[0]],n=received(r)-sourceRows(r[0]).reduce((s,x)=>s+x.q,0);
+     if(n>0){
+       const entry=f.historical.flatMap(t=>t.table?.rows||[]).find(x=>old&&raw(x[1]).includes(old));
+       const original=entry?raw(entry[3]).split('/').at(-1).trim():wait724;
+       lines.push([r[0],old?receiptLink(old):wait724,''+n,wait724,T('查历史凭证','History','Histórico'),original,entry?.[5]||wait724]);
+     }
+   }
+   for(const x of f.parts){
+     const rec=log.find(r=>r.no===x.tr);
+     lines.push([x.ow,receiptLink(x.tr),String(x.q),fmt(x.value),fmt(x.bookedFee),fmt(x.value+x.bookedFee),rec?.bq?fmt(rec.ba*100/rec.bq,5):wait724]);
+   }
+   const inSec=section(T('3　入库成本明细 · 本次调拨货值 + 随实收计入的头程费','3  Receipt value = transfer + freight','3  Entrada = transferência + frete'),H('海外仓入库单/调拨入库单/实收数量/调拨货值/随入库计入/入库总成本/入库后均价','Receipt/Transfer/Units/Goods/Freight/Receipt value/Average','Entrada/Transferência/Unidades/Mercadoria/Frete/Total/Média'),lines.length?lines:[[lotRows(f.b)[0]?.[0]||dash,dash,'0',dash,dash,dash,dash]]);
+   const diff=docs.filter(d=>!d.opening&&d.lot===f.b).map(d=>[d.source,d.before724==null?dash:fmt(d.before724),d.after724==null?dash:fmt(d.after724),sign(d.change),blue724(d.no,'inv_adj_view'),approved(d)?posted:pending]);
+   if(f.old!==dash)diff.unshift([T('历史凭证','Historical','Histórico'),f.legacyPending?fmt(f.original-f.legacyPending):dash,fmt(f.original),f.legacyPending?sign(f.legacyPending):dash,{ctrl:'link',links:(f.old.match(/CAW[0-9-]+/g)||[]).map(n=>blue724(n,'inv_adj_view'))},f.legacyPending?pending:T('历史记录','History','Histórico')]);
+   const adj=section(T('4　后续差额记录 · 在库与已售部分由财务分别核对','4  Adjustments · review sold and remaining items','4  Ajustes · confira vendidos e estoque'),H('来源/原分摊金额/重算后金额/本次差额/成本调整单/状态','Source/Previous/Recalculated/Change/Adjustment/Status','Origem/Anterior/Recalculado/Diferença/Ajuste/Status'),diff.length?diff:[[dash,dash,dash,'0,00',dash,T('无调整','No adjustment','Sem ajuste')]]);
+   const d=al.dialogs.details724;
+   d.alert=f.cancel?tr('已撤销分摊。恢复前请核对反向调整单。','Reversed. Check credit.','Estornado. Confira o ajuste.'):s.stage==='missing'?tr('缺少收货凭证，请核对来源。','Check receipt source.','Confira a origem.'):tr('整批应分 ','Total ','Total ')+fmt(s.total)+tr('　已入账 ','   Posted ','   Lançado ')+fmt(s.booked)+tr('　在途 ','   In transit ','   Em trânsito ')+fmt(s.inTransit)+tr('　待处理差额 ','   Difference ','   Diferença ')+sign(s.unposted)+tr('（含待审核 ',' (pending ',' (pendente ')+sign(s.scheduled)+tr('）巴币',') BRL',') BRL');
+   d.sections=[basic,feeSec,inSec,adj];
+ }
+ function trace724(r){
+   const d=fees.dialogs.trace724,source=feeCache.get(r[0]),rows=[];
+   for(const f of source?.lots||[]){
+     const parts=portions(f,f.cancel?0:f.total),due=portions(f,f.cancel?0:countIn(f));
+     f.lines.forEach((line,i)=>{
+       if(line.ref!==r[0])return;
+       rows.push([blue724(f.fl,PC['tl_ship_v_'+f.fl?.replace(/\D/g,'')]?'tl_ship_v_'+f.fl.replace(/\D/g,''):'tl_ship'),blue724(f.b,'tl_alloc'),f.sku,line.method,fmt(parts[i]),fmt(due[i]),fmt(parts[i]-due[i]),states[report724(f).stage]]);
+     });
+   }
+   d.title=r[0]+' · '+L(r[1])+' · '+r[4]+' '+key(r[5]);
+   d.alert=source?.msg||tr('按本次实收计入。已收应分金额包含待审核部分，点击批次号可核对实际入账和后续差额。','Click lot to check posted charges and pending corrections.','Clique no lote para consultar lançamentos e ajustes.');
+   d.sections=[section(T('费用单分摊去向（BRL）','Charge allocation (BRL)','Rateio (BRL)'),H('物流单号/批次号/商品信息/分摊方式/应分金额/已收应分/在途待计入/入库状态','Shipment/Lot/Product/Basis/Total/Received/In transit/Receipt','Remessa/Lote/Produto/Base/Total/Recebido/Em trânsito/Entrada'),rows.length?rows:[[raw(r[3]),dash,dash,r[9],dash,dash,dash,key(r[7])]])];
+ }
+ function jump724(el){
+   const no=el.dataset.a724,pg=el.getAttribute('data-go');
+   if(!no)return false;
+   dlgClose();
+   if(pg==='inv_adj_view'){window.__INV_ADJ_GO=no;go(pg);return true}
+   if(pg==='tl_fee'||pg==='tl_alloc'){
+     go(pg);Vue.nextTick(()=>{
+       if(pg==='tl_fee'){const row=list(fees).find(r=>r[0]===no);if(row){trace724(row);dlgOpenSub('trace724',null)}}
+       else if(byLot.has(no)){details724(basis(no));dlgOpenSub('details724',null)}
+     });
+   }else{
+     if(pg==='stk_tfi'){
+       const r=PC.stk_tfi.statusTabs.find(t=>t.key==='done').rows.find(x=>x[0]===no);
+       if(r){const ref=allLots().flatMap(f=>f.parts).find(x=>x.tr===no);
+         if(ref){ElementPlus.ElMessageBox.alert(ref.ow+' · '+ref.q+tr(' 件，入库金额 ',' units, total ',' un., total ')+fmt(ref.value+ref.bookedFee)+' BRL',no);return true}}
+     }
+     go(pg);
+   }
+   return true;
+ }
+
+ let serial724=0,edit724=null;
+ const nf=fees.dialogs.fee_new;
+ const optionOf=(arr,v)=>arr.find(x=>[key(x),L(x),x?.en,x?.pt].includes(key(v)));
+ function decimal724(x){
+   const v=String(x??'').trim();
+   if(!/^(?:\d{1,3}(?:\.\d{3})+,\d+|\d+(?:[,.]\d+)?)$/.test(v))return NaN;
+   return Number(v.includes(',')?v.replace(/\./g,'').replace(',','.'):v);
+ }
+ function feeLayout724(){
+   const field=nf.fields;
+   field[2].hint=T('物流、派送、清关、装箱、海外仓入库单号或批次号。例 FL20261020-001','Shipment, delivery, customs, packing, receipt or lot ID','Remessa, entrega, declaração, embalagem, entrada ou lote');
+   field[7].options.push(T('箱子体积','Carton volume','Volume da caixa'),T('按 item 直接归行','By tax item','Por item fiscal'));
+   field.push({label:T('计入部分（BRL）','Eligible part (BRL)','Parte elegível (BRL)'),hint:T('仅部分计入时填写，按税单行关联批次','For partial charges only. Specify a lot.','Só para parcela elegível. Informe lote.'),value:''},
+    {label:T('分摊依据值','Weights by lot','Pesos por lote'),value:'',hint:T('多批次缺少依据时填批次号=数值，用逗号分隔。','For missing weights, enter lot=value,lot=value.','Se faltar, informe lote=valor,lote=valor.')});
+   Vue.watch(()=>key(field[0].value),v=>{
+     const t=PC.tl_fee_type.rows.find(r=>key(r[1])===key(optionOf(field[0].options,v)||v));
+     if(t&&optionOf(field[7].options,t[5]))field[7].value=optionOf(field[7].options,t[5]);
+   },{flush:'sync'});
+   Vue.watch(()=>key(field[5].value),v=>{field[6].value=v==='BRL'?'1':v==='CNY'?'0,75':'5,4120'},{flush:'sync'});
+   const imp=fees.dialogs.fee_import;
+   imp.width='780px';delete imp.okButtons;
+   imp.okText=T('导入','Import','Importar');
+   imp.sections=[{fields:[{type:'html',card:true,value:'<div style="padding:10px;border:1px dashed #c7d1e5"><input id="fees724file" type="file" accept=".xlsx,.tsv,.csv,.txt">　<a id="fees724sample" style="color:#315deb;cursor:pointer">下载模板 TSV</a></div>'},
+     {type:'textarea',label:T('费用明细','Charges','Despesas'),span:2,value:'',rows:6,hint:T('支持 Excel 首张工作表或粘贴 11 列，以制表符分隔。费用单号、费用类型、往来对象、关联单据、费用状态、金额、币种、汇率、分摊方式、计入部分（BRL）、分摊依据值。后两列可留空，单次最多 500 行。','Paste columns from the template. Up to 500 rows.','Cole os dados do modelo. Até 500 linhas.')}]}];
+ }
+ function prepare724(values,no,origin){
+   const v=values.map(x=>String(key(x)??'').trim());
+   const ft=PC.tl_fee_type.rows.find(r=>r[0]===v[0]||optionOf([r[1]],v[0])),state=optionOf(nf.fields[3].options,v[3]);
+   const party=optionOf(nf.fields[1].options,v[1])||v[1],ref=v[2],n=decimal724(v[4]),cur=v[5],fx=cur==='BRL'?1:decimal724(v[6]);
+   if(!ft||key(ft[6])==='停用'||!state||!party||!ref||!['CNY','BRL','USD'].includes(cur))throw Error('请核对费用类型、往来对象、关联单据、费用状态和币种');
+   if(!/^[A-Za-z0-9_-]{2,60}$/.test(ref)||!/^FE[A-Za-z0-9_-]{2,48}$/.test(no)||/[<>&|]/.test(v[1]))throw Error('请核对单号及往来对象');
+   if(!(fx>0&&n>0&&Number.isSafeInteger(cents(n*fx))&&cents(n)>0&&cents(n*fx)>0&&Math.abs(n*100-cents(n))<1e-6))throw Error('请输入正数金额及有效汇率，金额最多两位小数');
+   const method=ft[0]==='FT08'?ft[5]:optionOf(nf.fields[7].options,v[7]||ft[5]);
+   if(!method&&eligible(ft[0]))throw Error('请填写分摊方式');
+   let tax=null;
+   if(key(ft[4])==='部分'){
+     tax=cents(decimal724(v[9]));
+     if(!Number.isSafeInteger(tax)||tax<0||tax>cents(n*fx)||!byLot.has(ref))throw Error('部分计入时请关联具体批次，并填写应计金额（BRL），不可超过折算金额');
+   }
+   const custom={};
+   for(const piece of (v[10]||'').split(/[，,;；]/).filter(Boolean)){
+     const [idx,num]=piece.split('=').map(v=>v.trim());
+     if(!byLot.has(idx)||!(Number(num)>0)||!Number.isFinite(+num))throw Error('请按批次号=依据值填写分摊依据');
+     custom[idx]=Number(num);
+   }
+   const r=[no,ft[1],party,ref,fmt(cents(n)),cur,fmt(cents(n*fx)),{t:state,c:key(state)==='预估'?'orange':'green',dot:true},ft[4],method||dash,T('未对账','Unreconciled','Não conciliado'),dash,dash,stamp(),origin,{__hidden:true,value:fx.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:8})}];
+   const d=planFee(r,tax,custom);
+   if(d.lots.length&&d.msg&&eligible(d.code)&&tax!==0)throw Error(d.msg);
+   if(d.lots.some(f=>f.cancel))throw Error('请先恢复已撤销的分摊');
+   d.remark=v[8];d.inputs=v;return d;
+ }
+ function apply724(records){
+   const affected=new Map(),before=docs.length;
+   for(const d of records){
+     const r=d.r,old=feeCache.get(r[0]);
+     for(const f of old?.lots||[]){
+       for(const line of f.lines)if(line.ref===r[0]){line.skip=true;affected.set(f,r[0])}
+     }
+     remember(d);
+     for(const {f} of d.entries)affected.set(f,r[0]);
+     move(fees,r,key(r[7])==='预估'?'est':key(r[7])==='实际'?'act':'void');
+   }
+   for(const [f,no] of affected){
+     f.trigger724=no;
+     if(countIn(f))adjust(f,0,tr('费用单变动','Charge change','Alteração de despesa'));
+     else{f.assigned=portions(f,0);refresh(f)}
+     delete f.trigger724;
+   }
+   const added=docs.length-before,unmatched=records.filter(d=>!d.lots.length).length;
+   return note(tr('已处理 '+records.length+' 笔。'+(unmatched?unmatched+' 笔未匹配批次，暂不分摊。':'')+(added?'生成 '+added+' 张待审核差额单。':affected.size?'分摊结果已更新，无新增入账差额。':'无新增分摊。'),'Processed '+records.length+' · adjustments '+added+' · unmatched '+unmatched,'Processado '+records.length+' · ajustes '+added+' · sem vínculo '+unmatched));
+ }
+ function feeAction724(b,r){
+   if(b.opens==='fee_new'){
+     edit724=r?feeCache.get(r[0]):null;
+     const a=nf.fields;
+     const values=r?[r[1],r[2],r[3],r[7]?.t||r[7],r[4],r[5],address(r,15),r[9],edit724?.remark||'',edit724?.inputs?.[9]||'',edit724?.inputs?.[10]||'']:[a[0].options[0],a[1].options[0],'',a[3].options[0],'','USD','5,4120',a[7].options[0],'','',''];
+     nf.title=r?T('编辑费用单','Edit charge','Editar despesa'):T('新增费用单','New charge','Nova despesa');
+     a.forEach((field,i)=>field.value=values[i]);
+     dlgOpenSub('fee_new',null);return true;
+   }
+   if(b.opens==='fee_import'){fees.dialogs.fee_import.sections[0].fields[1].value='';dlgOpenSub('fee_import',null);return true}
+   if(r&&key(b)==='作废'){
+     if(closeBlocked())return block();
+     const d=feeCache.get(r[0]);if(!d||key(r[10])!=='未对账'||key(r[7])==='已作废')return warn('只能作废未对账的有效费用','Unreconciled charges only','Somente despesas em aberto');
+     ElementPlus.ElMessageBox.confirm(tr('取消该费用的分摊，已入账部分仅提交差额。是否继续？','Void allocation and review posted differences?','Cancelar rateio e revisar diferenças?'),L(b.label)).then(()=>{
+       if(closeBlocked())return block();
+       if(feeCache.get(r[0])!==d)return;
+       const row=clone(r);row[7]={t:T('已作废','Voided','Cancelado'),c:'gray',dot:true};
+       apply724([{...d,r:row,entries:[],msg:'已作废'}]);
+     }).catch(()=>{});return true;
+   }
+   return false;
+ }
+ function save724(d){
+   if(closeBlocked())return block();
+   try{
+     const records=[];
+     if(dialogName.value==='fee_import'){
+       const lines=d.sections[0].fields[1].value.split(/\r?\n/).filter(l=>l.trim());
+       if(lines[0]?.includes('费用单号'))lines.shift();
+       if(!lines.length||lines.length>500)throw Error('请提供 1 到 500 行费用');
+       const seen=new Set();
+       lines.forEach((line,i)=>{
+         const [id,...cells]=line.split(line.includes('\t')?'\t':',').map(s=>s.trim());
+         if(!id||seen.has(id)||feeCache.has(id))throw Error('第 '+(i+1)+' 行单号缺失或重复，未导入');
+         seen.add(id);cells.splice(8,0,'');
+         records.push(prepare724(cells,id,T('导入','Imported','Importado')));
+       });
+     }else{
+       let no=edit724?.r[0];
+       if(!no)do{no='FE20261230-'+String(++serial724).padStart(3,'0')}while(feeCache.has(no));
+       if(edit724&&feeCache.get(no)!==edit724)throw Error('请重新打开已更新的费用单');
+       const next=prepare724(d.fields.map(x=>x.value),no,T('手工录入','Manual','Manual'));
+       if(edit724?.lots.length&&!next.lots.length)throw Error('未找到新的关联批次，请核对单号');
+       records.push(next);
+     }
+     apply724(records);dlgClose();edit724=null;return true;
+   }catch(e){return note(e.message,'warning')}
+ }
+
+ // Read only worksheet values; disregard formulas, macros and external links.
+ async function sheet724(file){
+   if(file.size>6000000)throw Error('导入文件超过 6 MB');
+   if(!/\.xlsx$/i.test(file.name))return (await file.text()).replace(/^\uFEFF/,'');
+   const bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer);
+   const n=p=>v.getUint16(p,true),l=p=>v.getUint32(p,true);
+   let e=bytes.length-22;
+   while(e>0&&l(e)!==0x06054b50&&e>bytes.length-65558)e--;
+   if(e<=0||l(e)!==0x06054b50)throw Error('请使用未加密的 XLSX 文件');
+   let p=l(e+16),shared=[],sheet;
+   for(let i=0;i<n(e+10)&&i<2048;i++){
+     const name=new TextDecoder().decode(bytes.subarray(p+46,p+46+n(p+28)));
+     if(['xl/sharedStrings.xml','xl/worksheets/sheet1.xml'].includes(name)){
+       const off=l(p+42),a=off+30+n(off+26)+n(off+28);
+       const data=bytes.slice(a,a+l(p+20));
+       const stream=new Blob([data]).stream();
+       const reader=(n(p+10)===0?stream:stream.pipeThrough(new DecompressionStream('deflate-raw'))).getReader();
+       const chunks=[];let size=0;
+       try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>5000000)throw Error('表格过大，请使用空白模板');chunks.push(value)}}finally{reader.cancel()}
+       const xml=new DOMParser().parseFromString(await new Blob(chunks).text(),'application/xml');
+       if(name.includes('shared'))shared=Array.from(xml.querySelectorAll('si'),a=>a.textContent);
+       else sheet=xml;
+     }
+     p+=46+n(p+28)+n(p+30)+n(p+32);
+   }
+   if(!sheet)throw Error('未找到第一个工作表，请复制并粘贴明细');
+   return Array.from(sheet.querySelectorAll('row')).slice(0,502).map(row=>{
+     const data=Array(11).fill('');
+     row.querySelectorAll('c').forEach(c=>{
+       const a=c.getAttribute('r'),type=c.getAttribute('t'),idx=a.charCodeAt(0)-65;
+       if(!/^[A-K]\d+$/.test(a))return;
+       const value=c.querySelector('v')?.textContent??c.querySelector('is')?.textContent??'';
+       data[idx]=String(type==='s'?shared[+value]||'':value).replace(/[\r\n\t]/g,' ');
+     });
+     return data.join('\t');
+   }).join('\n');
+ }
+ document.addEventListener('change',async e=>{
+   if(e.target.id!=='fees724file'||!e.target.files[0])return;
+   const input=fees.dialogs.fee_import.sections[0].fields[1];input.value='';
+   try{const text=await sheet724(e.target.files[0]);if(dialogName.value==='fee_import'&&e.target.isConnected)input.value=text}
+   catch(err){note(err.message,'warning')}
+ });
+ document.addEventListener('click',e=>{
+   if(e.target.id!=='fees724sample')return;
+   const el=document.createElement('a');
+   const sample='费用单号\t费用类型\t往来对象\t关联单据\t费用状态\t金额\t币种\t汇率\t分摊方式\t计入部分（BRL）\t分摊依据值\n';
+   el.href=URL.createObjectURL(new Blob(['\uFEFF'+sample],{type:'text/tab-separated-values'}));el.download='费用单模板.tsv';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),1500);
+ });
+
+ importHistoric();layout724();feeLayout724();
+ window.__receipt708={attach,audit,jump724};
  if(window.__INV_STATE)attach(window.__INV_DATA,window.__INV_STATE);
  if(currentPage.value==='tl_ow_in_op')open(findOW('OW20261202-002'));
- return {button,submit,bulk};
+ return {button,submit,bulk,jump724};
 }
 
-const receipts=receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose});
+const receipts=receiptSession({PC,Vue,L,go,currentPage,selRows,dialogName,dlgClose,dlgOpenSub});
 
 const statements=(function statementSession({PC,L,dialogName,currentPage,dlgRow,selRows}){
  const p=PC.tl_bill,f=PC.tl_fee,refs=p.feeRefs720;

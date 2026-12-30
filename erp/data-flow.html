@@ -162,6 +162,14 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 }
 @media(max-width:680px){#m18 #flow715 .bar715{position:static}#m18 #flow715 li{scroll-margin-top:12px}#m18 #flow715 .modes715 button{padding:6px}}
 @media print{#m18 #flow715 .bar715{display:none}#m18 #flow715 .fxRail707 li .demo715{break-inside:avoid}}
+#side-toc a.l3[href^="#sys14-"]{display:block}
+.sys716nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.sys716nav a{border:1px solid #dbe6f5;padding:6px 12px;background:#f7faff;border-radius:5px}
+.sys716nav a,.bp-i.sys716entry{color:#244fa1;text-decoration:none;font-size:13px}
+.sys716nav a:hover,.bp-i.sys716entry:hover{text-decoration:underline;background:#e9f2ff}
+#sys14-country,#sys14-warehouse,#sys14-settings{scroll-margin-top:14px}
+@media screen and (max-width:1000px){.sys716graph svg.dg{width:1000px;max-width:none}.sys716graph{max-width:100%;overflow-x:auto}}
+@media print{.sys716nav{display:none}}
 </style>
 <style id="side-toc-css">
 #side-toc{position:fixed;left:0;top:0;bottom:0;width:270px;overflow-y:auto;background:#fff;border-right:1px solid #E3E7EE;padding:16px 10px 40px 14px;box-sizing:border-box;font-size:13px;line-height:1.5;z-index:50}
@@ -326,7 +334,7 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 
 <header class="cover">
 <h1>跨境头程 ERP · 各模块数据流转说明</h1>
-<div class="meta">2026-12-29　｜　ERP 与供应商平台　｜　头程成本分析与商品成本计算全流程</div>
+<div class="meta">2026-12-30　｜　ERP 与供应商平台　｜　头程成本分析与商品成本计算全流程</div>
 </header>
 
 <nav class="toc">
@@ -341,7 +349,7 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <li><a href="#s7">七、名词解释</a></li>
 </ol>
 <div class="sub">
-<a href="#m1">1. 供应商管理</a><a href="#m2">2. 采购管理</a><a href="#m3">3. 海外仓补货（二期）</a><a href="#m4">4. 中转仓作业</a><a href="#m5">5. 物流运输</a><a href="#m6">6. 报关清关</a><a href="#m7">7. 头程费用</a><a href="#m8">8. 跟踪分析</a><a href="#m9">9. 库存</a><a href="#m10">10. 应付管理</a><a href="#m11">11. 应收管理</a><a href="#m12">12. 存货核算</a><a href="#m13">13. 系统对接</a><a href="#m14">14. 系统管理</a><a href="#m15">15. 供应商平台</a><a href="#m16">16. 利润报表</a><a href="#m17">17. 汇率管理</a><a href="#m18">18. 商品成本计算与核算全流程</a>
+<a href="#m1">1. 供应商管理</a><a href="#m2">2. 采购管理</a><a href="#m3">3. 海外仓补货（二期）</a><a href="#m4">4. 中转仓作业</a><a href="#m5">5. 物流运输</a><a href="#m6">6. 报关清关</a><a href="#m7">7. 头程费用</a><a href="#m8">8. 跟踪分析</a><a href="#m9">9. 库存</a><a href="#m10">10. 应付管理</a><a href="#m11">11. 应收管理</a><a href="#m12">12. 存货核算</a><a href="#m13">13. 系统对接</a><a href="#m14">14. 系统管理</a><a href="#sys14-warehouse">14.1 仓库管理</a><a href="#sys14-country">14.2 国家配置</a><a href="#sys14-settings">14.3 系统设置</a><a href="#m15">15. 供应商平台</a><a href="#m16">16. 利润报表</a><a href="#m17">17. 汇率管理</a><a href="#m18">18. 商品成本计算与核算全流程</a>
 </div>
 </nav>
 
@@ -416,8 +424,9 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <div class="bp-g"><div class="gt">基础设置</div><div class="bp-items"><span class="bp-i">汇率管理</span></div></div>
 </div></div>
 <div class="bp-row"><div class="bp-sys">系统管理</div><div class="bp-groups">
-<div class="bp-g"><div class="gt">仓库管理</div><div class="bp-items"><span class="bp-i">仓库管理</span></div></div>
-<div class="bp-g"><div class="gt">系统设置</div><div class="bp-items"><span class="bp-i">系统设置</span></div></div>
+<div class="bp-g"><div class="gt">仓库管理</div><div class="bp-items"><a class="bp-i sys716entry" href="#sys14-warehouse">仓库管理</a></div></div>
+<div class="bp-g"><div class="gt">国家配置</div><div class="bp-items"><a class="bp-i sys716entry" href="#sys14-country">国家配置</a></div></div>
+<div class="bp-g"><div class="gt">系统设置</div><div class="bp-items"><a class="bp-i sys716entry" href="#sys14-settings">系统设置</a></div></div>
 </div></div>
 </div>
 </section>
@@ -2653,30 +2662,60 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 <!-- ---------- 14 系统管理 ---------- -->
 <div class="mod" id="m14">
 <h3>14. 【系统管理】</h3>
-<h3 style="font-size:16px;margin:26px 0 10px;padding:6px 12px;background:#F7F9FC;border-left:4px solid #C8622F;border-radius:0 6px 6px 0">14.1 【系统管理 › 仓库管理】</h3>
+<div class="sys716nav" role="navigation" aria-label="系统管理子菜单"><a href="#sys14-warehouse">14.1 仓库管理</a><a href="#sys14-country">14.2 国家配置</a><a href="#sys14-settings">14.3 系统设置</a></div>
+<h3 style="font-size:16px;margin:26px 0 10px;padding:6px 12px;background:#F7F9FC;border-left:4px solid #C8622F;border-radius:0 6px 6px 0"><span id="sys14-warehouse">14.1 【系统管理 › 仓库管理】</span></h3>
 <h4>① 这个模块是干什么的</h4>
-<p class="one">维护仓库档案。仓库属性决定这个仓库能用在哪些业务里。</p>
+<p class="one">管理员在 ERP【系统管理 › 仓库管理】维护仓库。仓库属性决定单据可选择哪些仓库，海外仓的国家决定目的国，运营模式影响到仓费用。</p>
 <h4>② 数据流转图</h4>
-<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 282" width="1100">
-<defs><marker id="fl14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
-<text class="lb sm" x="550" y="22">① 在【仓库管理】点【新增】→ 填仓库类型、仓库属性（中转仓 / 海外仓）等 →【提交】</text>
-<g class="m" transform="translate(430,34)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【仓库管理】</text><text x="120" y="45">仓库 “已启用”</text></g>
-<path class="l" d="M672,65H846" marker-end="url(#fl14)"/><text class="lb sm" x="759" y="59">勾选后点【停用】</text><text class="lb sm" x="759" y="80">变为“已停用”</text>
-<g class="r" transform="translate(850,34)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">业务单据里</text><text x="115" y="45">不能再选这个仓库</text></g>
-<path class="l" d="M426,65H254" marker-end="url(#fl14)"/><text class="lb sm" x="340" y="59">勾选后点【删除】</text><text class="lb sm" x="340" y="80">已有库存或单据时</text>
-<g class="r" transform="translate(20,34)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">不能删除</text><text x="115" y="45">（没有库存和单据才能删）</text></g>
-<path class="l" d="M550,96V140H330V197" marker-end="url(#fl14)"/>
-<path class="l" d="M550,140H770V197" marker-end="url(#fl14)"/>
-<text class="lb sm s" x="338" y="172">② 仓库属性 = 中转仓时可选</text>
-<text class="lb sm s" x="778" y="172">③ 仓库属性 = 海外仓时可选</text>
-<g class="x" transform="translate(190,200)"><rect width="280" height="62" rx="6"/><text class="t1" x="140" y="19">【采购入库】【集货装箱】</text><text x="140" y="35">【头程物流单】发货仓库</text><text class="tg" x="140" y="51">〔库存 / 头程管理〕</text></g>
-<g class="x" transform="translate(630,200)"><rect width="280" height="62" rx="6"/><text class="t1" x="140" y="19">【头程物流单】目的仓</text><text x="140" y="35">【海外仓派送】【海外仓入库】、销售出库</text><text class="tg" x="140" y="51">〔头程管理 / 订单系统〕</text></g>
+<div class="dg-wrap sys716graph" tabindex="0" role="region" aria-label="仓库建档、仓库选择及运营模式对业务的影响，窄屏可左右滑动"><svg class="dg" role="img" aria-labelledby="title-warehouse716" viewBox="0 0 1100 504" width="1100"><title id="title-warehouse716">仓库建档、仓库选择及运营模式对业务的影响</title>
+<defs><marker id="warehouse716" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="r" transform="translate(20,20)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">仓库基础资料</text><text x="115" y="45">编号、名称、类型、属性和国家</text></g>
+<path class="l" d="M252,51H426" marker-end="url(#warehouse716)"/>
+<text class="lb sm " x="339" y="43">管理员填资料</text>
+<text class="lb sm " x="339" y="67">点【提交】</text>
+<g class="m" transform="translate(430,20)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【仓库管理】新增仓库</text><text x="120" y="45">仓库状态为“已启用”</text></g>
+<path class="l" d="M672,51H846" marker-end="url(#warehouse716)"/>
+<text class="lb sm " x="759" y="43">勾选仓库点【停用】</text>
+<text class="lb sm " x="759" y="67">点【启用】可恢复</text>
+<g class="r" transform="translate(850,20)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">仓库已停用</text><text x="115" y="45">新单据不能再选择该仓库</text></g>
+<path class="l" d="M550,83V150" marker-end="url(#warehouse716)"/>
+<text class="lb sm s" x="559" y="122">① 系统按仓库属性提供选项</text>
+<g class="m" transform="translate(430,154)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【仓库管理】仓库属性</text><text x="120" y="45">中转仓或海外仓</text></g>
+<path class="l" d="M428,185H254" marker-end="url(#warehouse716)"/>
+<text class="lb sm " x="341" y="177">选择“中转仓”</text>
+<text class="lb sm " x="341" y="201">作为国内收货仓或发货仓</text>
+<g class="x" transform="translate(20,154)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【采购入库】【集货装箱】</text><text x="115" y="35">头程物流单的发货仓库</text><text class="tg" x="115" y="51">〔库存 / 头程管理〕</text></g>
+<path class="l" d="M672,185H846" marker-end="url(#warehouse716)"/>
+<text class="lb sm " x="759" y="177">选择“海外仓”</text>
+<text class="lb sm " x="759" y="201">作为头程目的仓</text>
+<g class="x" transform="translate(850,154)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【头程物流单】目的仓</text><text x="115" y="35">用于派送、海外仓入库和销售出库</text><text class="tg" x="115" y="51">〔头程管理 / 订单系统〕</text></g>
+<path class="l" d="M965,217V284" marker-end="url(#warehouse716)"/>
+<text class="lb sm s" x="974" y="247">② 选定目的仓后</text>
+<text class="lb sm s" x="974" y="265">读取仓库国家</text>
+<g class="x" transform="translate(850,288)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【集货装箱】【头程物流单】</text><text x="115" y="35">目的国以仓库国家为准</text><text class="tg" x="115" y="51">〔头程管理〕</text></g>
+<path class="l" d="M550,217V284" marker-end="url(#warehouse716)"/>
+<text class="lb sm s" x="559" y="256">③ 海外仓还要看运营模式</text>
+<g class="m" transform="translate(430,288)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【仓库管理】运营模式</text><text x="120" y="45">区分自营仓与第三方仓</text></g>
+<path class="l" d="M428,319H254" marker-end="url(#warehouse716)"/>
+<text class="lb sm " x="341" y="311">自营仓</text>
+<text class="lb sm " x="341" y="335">例如巴西维多利亚仓</text>
+<g class="r" transform="translate(20,288)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">自营仓</text><text x="115" y="45">自用仓租单列为期间费用</text></g>
+<path class="l" d="M135,351V418" marker-end="url(#warehouse716)"/>
+<text class="lb sm s" x="144" y="390">无对外收费</text>
+<g class="x" transform="translate(20,422)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【头程成本分析】</text><text x="115" y="35">不生成 FT10、FT09 费用</text><text class="tg" x="115" y="51">〔头程管理 › 头程费用〕</text></g>
+<path class="l" d="M550,351V418" marker-end="url(#warehouse716)"/>
+<text class="lb sm s" x="559" y="381">第三方仓</text>
+<text class="lb sm s" x="559" y="399">例如巴西圣保罗仓</text>
+<g class="m" transform="translate(430,422)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">第三方仓收取费用</text><text x="120" y="45">按实际服务核对数量、体积和账单</text></g>
+<path class="l" d="M672,453H846" marker-end="url(#warehouse716)"/>
+<text class="lb sm " x="759" y="445">按费用类型登记</text>
+<text class="lb sm " x="759" y="469">区分操作费和仓储费</text>
+<g class="x" transform="translate(850,422)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【费用单】</text><text x="115" y="35">FT10 操作费、FT09 仓储费</text><text class="tg" x="115" y="51">〔头程管理 › 头程费用〕</text></g>
 </svg></div>
-<p class="howto">怎么读这张图：① 在【仓库管理】点【新增】，填仓库类型（实体仓 / 虚拟仓）、仓库属性（中转仓 / 海外仓）、联系人、国家等后【提交】，仓库为“已启用” → ② 仓库属性是中转仓的，用于采购入库、集货装箱和头程发货 → ③ 仓库属性是海外仓的，是头程目的仓，用于海外仓派送、入库和销售出库。另外：勾选仓库点【停用】后变为“已停用”，业务单据里不能再选这个仓库，点【启用】恢复；勾选仓库点【删除】时，已有库存或单据的仓库不能删除；【编辑】修改仓库信息，【导出】生成导出任务，都不改业务单据。</p>
-<p class="howto">关于“运营模式”（12-28 新增）：仓库档案多一个字段“运营模式”，可选自营仓 / 第三方仓，列表、筛选、新增、编辑、详情和字段问号说明都带这一项。它决定⑪海外仓操作费和海外仓仓储费怎么记：自营仓没有对外操作费，不生成 FT10 海外仓操作费 / FT09 海外仓仓储费（【头程成本分析】里这两列显示 --、不计入成本合计），自用仓租进期间费用；第三方仓照常按数量 / 体积摊，产生 FT10 / FT09 费用单。演示数据里巴西维多利亚海外仓是自营仓，圣保罗仓仍是第三方仓。</p>
+<p class="howto">管理员点【新增】，填写仓库编号、名称、仓库类型、仓库属性及联系方式，在【地址信息】里选国家后点【提交】。例如，深圳中转仓可用于采购入库和头程发货，圣保罗海外仓可作目的仓。选定圣保罗海外仓后，装箱单及头程物流单的目的国取巴西。<a href="#sys14-country">查看目的国取值规则</a>。</p>
+<p class="howto"><b>怎样核对仓储费？</b> 圣保罗仓为第三方仓，按账单分别核对 FT10 海外仓操作费和 FT09 海外仓仓储费。FT09 默认单列。维多利亚仓为自营仓，原型不生成这两项对外费用，仓租单列为期间费用。修改仓库资料本身不生成费用单。</p>
 <h4>③ 系统模块说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能（菜单）</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
-<tr><td>【国家配置】与默认目的国</td><td>巴西启用，墨西哥和美国为停用模板。仅启用一个目的国时自动采用该国，隐藏默认目的国设置。启用多个国家时在系统设置里选择默认目的国，选定目的仓后以仓库国家为准</td><td>管理员</td><td>仓库国家、启用国家与历史单据</td><td>单一目的国且无跨国历史时隐藏目的国列和筛选。涉及集货装箱、头程物流单、进口清关、进口税费、柜成本、头程成本分析和按柜号利润。停用国家保留历史记录，其他国家的清关和税费计算尚未实施。</td></tr>
 <tr><td>【仓库管理】</td><td>新增、编辑、查看仓库（仓库类型分实体仓 / 虚拟仓，属性分中转仓 / 海外仓，运营模式分自营仓 / 第三方仓），批量启用、停用、删除、导出</td><td>系统管理员</td><td>手工录入</td><td>决定各业务单据里能选哪些仓库：中转仓用于采购入库、集货装箱和头程发货，海外仓是头程目的仓，用于海外仓派送、入库和销售出库；运营模式决定⑪海外仓操作费 / 海外仓仓储费（自营仓不生成 FT10 / FT09，【头程成本分析】显示 --）；停用后业务单据里不能再选；有库存或单据的仓库不能删除</td></tr>
 </tbody></table></div>
 <h4>④ 功能说明表</h4>
@@ -2691,35 +2730,143 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 </tbody></table></div>
 <h4>⑤ 关键状态</h4>
 <ul class="st"><li>仓库：“已启用” ⇄ “已停用”。</li></ul>
-<h3 style="font-size:16px;margin:26px 0 10px;padding:6px 12px;background:#F7F9FC;border-left:4px solid #C8622F;border-radius:0 6px 6px 0">14.2 【系统管理 › 系统设置】</h3>
+<h3 id="sys14-country" style="font-size:16px;margin:26px 0 10px;padding:6px 12px;background:#F7F9FC;border-left:4px solid #C8622F;border-radius:0 6px 6px 0">14.2 【系统管理 › 国家配置】</h3>
 <h4>① 这个模块是干什么的</h4>
-<p class="one">放租户级的开关。现在有一个“开通供应商平台”开关，决定这个租户用不用供应商平台，默认开启。</p>
+<p class="one">管理员在 ERP【系统管理 › 国家配置】维护目的国基础资料。国家配置决定新单据可以预选哪些国家，也列出核对清关资料、证照和税费时使用的名称及计算方式。</p>
 <h4>② 数据流转图</h4>
-<div class="dg-wrap"><svg class="dg" viewBox="0 0 1100 244" width="1100">
-<defs><marker id="m14s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
-<g class="m" transform="translate(430,20)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【系统设置】</text><text x="120" y="45">“开通供应商平台”开关</text></g>
-<path class="l" d="M672,51H846" marker-end="url(#m14s)"/><text class="lb sm" x="759" y="45">开启（默认）</text><text class="lb sm" x="759" y="66">顶部显示【供应商平台】</text>
-<g class="x" transform="translate(850,20)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【供应商平台】</text><text x="115" y="35">系统显示，可以登录</text><text class="tg" x="115" y="51">〔供应商平台〕</text></g>
-<path class="l" d="M426,51H254" marker-end="url(#m14s)"/><text class="lb sm" x="340" y="45">关闭</text><text class="lb sm" x="340" y="66">（场景一）</text>
-<g class="r" transform="translate(20,20)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">平台和协同相关的都不显示</text><text x="115" y="45">采购单直接入库</text></g>
-<path class="l" d="M550,82V159" marker-end="url(#m14s)"/><text class="lb sm s" x="558" y="116">开启后，在【供应商管理】</text><text class="lb sm s" x="558" y="132">给供应商勾选“开通供应商平台”</text>
-<g class="x" transform="translate(430,162)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="19">【供应商管理】</text><text x="120" y="35">供应商勾选“开通供应商平台”</text><text class="tg" x="120" y="51">〔供应商管理〕</text></g>
-<path class="l" d="M672,193H846" marker-end="url(#m14s)"/><text class="lb sm" x="759" y="187">勾选的</text><text class="lb sm" x="759" y="208">开通平台主账号</text>
-<g class="x" transform="translate(850,162)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【账号管理】</text><text x="115" y="35">供应商主账号</text><text class="tg" x="115" y="51">〔供应商平台〕</text></g>
-<path class="l" d="M426,193H254" marker-end="url(#m14s)"/><text class="lb sm" x="340" y="187">没勾选的</text><text class="lb sm" x="340" y="208">按没开通平台处理</text>
-<g class="r" transform="translate(20,162)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">单据不发送到平台</text><text x="115" y="45">采购单直接入库</text></g>
+<div class="dg-wrap sys716graph" tabindex="0" role="region" aria-label="国家配置如何影响默认目的国、单据、进口清关和进口税费，窄屏可左右滑动"><svg class="dg" role="img" aria-labelledby="title-country716" viewBox="0 0 1100 654" width="1100"><title id="title-country716">国家配置如何影响默认目的国、单据、进口清关和进口税费</title>
+<defs><marker id="country716" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="r" transform="translate(20,20)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">国家基础资料</text><text x="115" y="45">代码、名称、默认币种、时区</text></g>
+<path class="l" d="M252,51H426" marker-end="url(#country716)"/>
+<text class="lb sm " x="339" y="43">【新增国家】后填写</text>
+<text class="lb sm " x="339" y="67">或点【编辑】修改</text>
+<g class="m" transform="translate(430,20)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【国家配置】维护国家档案</text><text x="120" y="45">补充税号、清关单、税种和证照</text></g>
+<path class="l" d="M672,51H846" marker-end="url(#country716)"/>
+<text class="lb sm " x="759" y="43">点【查看】</text>
+<text class="lb sm " x="759" y="67">核对配置和操作日志</text>
+<g class="r" transform="translate(850,20)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">巴西配置示例</text><text x="115" y="35">BRL、CNPJ、DUIMP</text><text class="tg" x="115" y="51">绿、黄、红、灰四档查验通道</text></g>
+<path class="l" d="M550,83V158" marker-end="url(#country716)"/>
+<text class="lb sm s" x="559" y="117">① 新增点【提交】，编辑点【保存】</text>
+<text class="lb sm s" x="559" y="135">也可在列表直接启用或停用</text>
+<g class="m" transform="translate(430,162)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【国家配置】国家状态</text><text x="120" y="45">已启用的国家可以预选</text></g>
+<path class="l" d="M428,193H254" marker-end="url(#country716)"/>
+<text class="lb sm " x="341" y="185">点【停用】并确认</text>
+<text class="lb sm " x="341" y="209">点【启用】可恢复</text>
+<g class="m" transform="translate(20,162)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">【国家配置】已停用</text><text x="115" y="45">新单据不再预选该国</text></g>
+<path class="l dash" d="M672,193H846" marker-end="url(#country716)"/>
+<text class="lb sm " x="759" y="185">启用或停用</text>
+<text class="lb sm " x="759" y="209">保留原单据的国家</text>
+<g class="x" transform="translate(850,162)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【历史单据与报表】</text><text x="115" y="35">有跨国历史时保留目的国筛选</text><text class="tg" x="115" y="51">〔头程管理 / 财务管理〕</text></g>
+<path class="l" d="M550,225V300" marker-end="url(#country716)"/>
+<text class="lb sm s" x="559" y="268">② 系统统计已启用的国家</text>
+<g class="m" transform="translate(430,304)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">新建单据前预选目的国</text><text x="120" y="45">由已启用的国家数量决定</text></g>
+<path class="l" d="M428,335H254" marker-end="url(#country716)"/>
+<text class="lb sm " x="341" y="327">只启用一个国家</text>
+<text class="lb sm " x="341" y="351">自动采用该国</text>
+<g class="r" transform="translate(20,304)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">仅启用巴西</text><text x="115" y="45">自动预选巴西，无需另设默认值</text></g>
+<path class="l" d="M672,335H846" marker-end="url(#country716)"/>
+<text class="lb sm " x="759" y="327">启用多个国家</text>
+<text class="lb sm " x="759" y="351">选择默认值并【保存】</text>
+<g class="x" transform="translate(850,304)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【系统设置】默认目的国</text><text x="115" y="35">仅从已启用的国家中选择</text><text class="tg" x="115" y="51">〔系统管理〕</text></g>
+<path class="l" d="M550,367V442" marker-end="url(#country716)"/>
+<text class="lb sm s" x="559" y="401">③ 新建单据先带出预选值</text>
+<text class="lb sm s" x="559" y="419">选仓后按仓库国家更新</text>
+<g class="m" transform="translate(430,446)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【集货装箱】【头程物流单】</text><text x="120" y="45">选定目的仓，确定单据目的国</text></g>
+<g class="x" transform="translate(20,446)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【仓库管理】</text><text x="115" y="35">目的仓所属国家</text><text class="tg" x="115" y="51">〔系统管理〕</text></g>
+<path class="l" d="M252,477H426" marker-end="url(#country716)"/>
+<text class="lb sm " x="339" y="469">读取仓库档案</text>
+<text class="lb sm " x="339" y="493">优先于默认目的国</text>
+<path class="l" d="M672,477H846" marker-end="url(#country716)"/>
+<text class="lb sm " x="759" y="469">按目的国核对</text>
+<text class="lb sm " x="759" y="493">单名、税号和证照</text>
+<g class="x" transform="translate(850,446)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【进口清关】巴西</text><text x="115" y="35">DUIMP、CNPJ、证照和通道</text><text class="tg" x="115" y="51">〔头程管理 › 报关清关〕</text></g>
+<path class="l" d="M550,509V568" marker-end="url(#country716)"/>
+<text class="lb sm s" x="559" y="544">④ 以巴西为例，核对税费计算方式</text>
+<g class="m" transform="translate(430,572)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【国家配置】税费计算方式</text><text x="120" y="45">按税率表计算或只填金额</text></g>
+<path class="l" d="M672,603H846" marker-end="url(#country716)"/>
+<text class="lb sm " x="759" y="595">巴西取税种和税率表</text>
+<text class="lb sm " x="759" y="619">结合实际申报数据</text>
+<g class="x" transform="translate(850,572)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【进口税费】税费计算</text><text x="115" y="35">查税费明细及计入成本的项目</text><text class="tg" x="115" y="51">〔头程管理 › 报关清关〕</text></g>
+<g class="r" transform="translate(20,572)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">墨西哥、美国模板</text><text x="115" y="45">默认停用，税费只填金额</text></g>
+<path class="l dash" d="M428,603H254" marker-end="url(#country716)"/>
+<text class="lb sm " x="341" y="595">其他模板</text>
+<text class="lb sm " x="341" y="619">未配置自动计税</text>
 </svg></div>
-<p class="howto">怎么读这张图：① 在【系统设置】打开“开通供应商平台”开关（默认开启）后，顶部显示【供应商平台】系统，供应商可以登录 → ② 在【供应商管理】新增 / 编辑供应商时勾选“开通供应商平台”，勾选后才出现登录账号和密码，提交后开通平台主账号 → ③ 没勾选的供应商按没开通平台处理：单据不发送到平台，采购单审核后直接入库。另外：关掉这个开关就是场景一：顶部的【供应商平台】系统不显示；【采购管理 › 采购设置】里三个协同开关和“供应商确认提醒”隐藏；采购单、采购退货单、合同的“协同状态”列，采购单的“到货状态”列，【采购管理 › 采购到货单】菜单，【供应商管理】新增 / 编辑页的“开通供应商平台”勾选，都不显示；采购单【审核】通过后直接在【库存 › 采购入库】出现“待入库”，直接入库。</p>
+<p class="howto">管理员点【新增国家】填写资料并【提交】，已有国家点【编辑】后【保存】。列表点【启用】或【停用】后，系统更新可选国家。只启用巴西时直接预选巴西。启用多个国家时，管理员在<a href="#sys14-settings">【系统设置 › 默认目的国】</a>里选择并保存。新建装箱单或头程物流单时先带出预选值，选定目的仓后取<a href="#sys14-warehouse">【仓库管理】</a>中的仓库国家。</p>
+<p class="howto"><b>例子</b>　假设同时启用墨西哥和巴西，默认目的国选墨西哥。物流人员新建头程物流单，选定巴西圣保罗海外仓后，目的国变为巴西。关务按巴西配置核对 CNPJ、DUIMP、查验通道和证照。国家配置本身不产生费用，也不改历史单据。</p>
 <h4>③ 系统模块说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能（菜单）</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
-<tr><td>【系统设置】</td><td>租户级开关：“开通供应商平台”；“参考价”。多国启用时可选默认目的国</td><td>系统管理员</td><td>手工设置，默认开启</td><td>开启：显示【供应商平台】和供应商协同相关的设置、列和菜单；关闭：顶部的【供应商平台】系统不显示；【采购管理 › 采购设置】里三个协同开关和“供应商确认提醒”隐藏；采购单、采购退货单、合同的“协同状态”列，采购单的“到货状态”列，【采购管理 › 采购到货单】菜单，【供应商管理】新增 / 编辑页的“开通供应商平台”勾选，都不显示；采购单【审核】通过后直接在【库存 › 采购入库】出现“待入库”，直接入库；“参考价”（默认关闭，预留比例默认 20%）：开启后【头程管理 › 头程费用 › 柜成本报表】详情商品明细显示参考价 = 单件到岸成本 ÷ (1 − 预留比例)。只启用巴西时自动取巴西，选定目的仓后采用仓库国家。节点展示在【全程进度 › 显示设置】调整。</td></tr>
+<tr><td>【国家配置】</td><td>配置可用国家、清关名称、税种和证照</td><td>系统管理员</td><td>国家档案、启用状态和历史单据</td><td>影响装箱单、头程物流单的目的国预选，以及清关、进口税费和相关报表的显示。</td></tr>
+</tbody></table></div>
+<h4>④ 功能说明表</h4>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>功能</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
+<tr><td>【查询】【重置】</td><td>按国家名称或状态筛选</td><td>系统管理员、关务</td><td>国家名称、状态</td><td>查询显示匹配的档案，重置恢复筛选条件。</td></tr>
+<tr><td>【新增国家】→【提交】</td><td>建立国家档案</td><td>系统管理员</td><td>填写国家代码、名称、默认币种、时区、税号名称、进口清关单名称、税种列表、证照项、税费计算方式和启用状态</td><td>启用的国家参与预选。国家默认币种是配置项，具体费用按单据原币和汇率核算。</td></tr>
+<tr><td>【编辑】→【保存】</td><td>维护档案</td><td>系统管理员</td><td>已有国家配置</td><td>国家代码只读。修改名称或税费配置不重算历史单据。</td></tr>
+<tr><td>【启用】或【停用】</td><td>调整目的国可选范围</td><td>系统管理员</td><td>国家当前状态</td><td>停用后不供新单预选，已有单据保留。有多国业务或跨国历史时，相关列表显示目的国列和筛选。</td></tr>
+<tr><td>【查看】</td><td>核对档案和操作日志</td><td>系统管理员、关务</td><td>国家资料及查验通道档位</td><td>可查看巴西的绿、黄、红、灰四档通道。未配置档位的国家不显示相应登记项。</td></tr>
+<tr><td>【删除】</td><td>移除可删除的档案</td><td>系统管理员</td><td>所选国家档案</td><td>预置国家不能删除，可停用。</td></tr>
+</tbody></table></div>
+<h4>⑤ 关键状态</h4>
+<ul class="st"><li>已启用 ⇄ 已停用。默认仅启用巴西。启用多个国家或存在跨国历史时，集货装箱、头程物流单、进口清关、进口税费、柜成本报表、头程成本分析和按柜号利润可显示目的国。</li><li>巴西预置税率表。墨西哥和美国是原型模板，仅展示配置与金额录入方式，未实现当地自动计税和完整清关流程。</li></ul>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>国家与初始状态</th><th>默认币种</th><th>税号 / 清关单</th><th>查验通道与证照</th><th>税种与计算方式</th></tr></thead><tbody>
+<tr><td>BR 巴西 · 已启用</td><td>BRL 雷亚尔</td><td>CNPJ / DUIMP</td><td>绿、黄、红、灰。LPCO、ANVISA、INMETRO、NCM、目录产品号</td><td>II、IPI、PIS、COFINS、ICMS、Siscomex 费、AFRMM。按税率表逐税种计算。</td></tr>
+<tr><td>MX 墨西哥 · 已停用</td><td>MXN 比索</td><td>RFC / Pedimento</td><td>无通道。NOM 可空。</td><td>IVA、IEPS、DTA。只填金额。</td></tr>
+<tr><td>US 美国 · 已停用</td><td>USD 美元</td><td>EIN / Entry</td><td>无通道。FDA、FCC 可空。</td><td>Duty、MPF。只填金额。</td></tr>
+</tbody></table></div>
+<div class="back"><a href="#s5">↑ 回到模块列表</a>　<a href="#top">↑ 回到顶部</a></div>
+<h3 style="font-size:16px;margin:26px 0 10px;padding:6px 12px;background:#F7F9FC;border-left:4px solid #C8622F;border-radius:0 6px 6px 0"><span id="sys14-settings">14.3 【系统管理 › 系统设置】</span></h3>
+<h4>① 这个模块是干什么的</h4>
+<p class="one">管理员在 ERP【系统管理 › 系统设置】分别维护供应商平台、财务系统对接和参考价。启用多个国家时，页面还会显示默认目的国。每一项单独保存。</p>
+<h4>② 数据流转图</h4>
+<div class="dg-wrap sys716graph" tabindex="0" role="region" aria-label="系统设置四项配置及对应业务菜单，窄屏可左右滑动"><svg class="dg" role="img" aria-labelledby="title-settings716" viewBox="0 0 1100 526" width="1100"><title id="title-settings716">系统设置四项配置及对应业务菜单</title>
+<defs><marker id="settings716" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6B7785"/></marker></defs>
+<g class="m" transform="translate(430,20)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">【系统设置】</text><text x="120" y="45">管理员分别修改各项并点【保存】</text></g>
+<path class="l" d="M550,83V117H135V170" marker-end="url(#settings716)"/>
+<path class="l" d="M550,117H965V170" marker-end="url(#settings716)"/>
+<path class="l" d="M550,117V170" marker-end="url(#settings716)"/>
+<text class="lb sm s" x="145" y="150">① 供应商协同</text>
+<text class="lb sm s" x="560" y="150">② 外部财务对接</text>
+<text class="lb sm s" x="975" y="150">③ 报表显示</text>
+<g class="m" transform="translate(20,174)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">开通供应商平台</text><text x="115" y="45">默认开启</text></g>
+<g class="m" transform="translate(430,174)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">对接财务系统</text><text x="120" y="45">默认关闭</text></g>
+<g class="m" transform="translate(850,174)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="27">显示参考价</text><text x="115" y="45">默认关闭，预留比例默认 20%</text></g>
+<path class="l" d="M135,237V314" marker-end="url(#settings716)"/>
+<text class="lb sm s" x="144" y="272">开启后按供应商</text>
+<text class="lb sm s" x="144" y="290">单独授权</text>
+<path class="l" d="M550,237V314" marker-end="url(#settings716)"/>
+<text class="lb sm s" x="559" y="272">开启后显示对接菜单</text>
+<text class="lb sm s" x="559" y="290">和相关单据的推送状态</text>
+<path class="l" d="M965,237V314" marker-end="url(#settings716)"/>
+<text class="lb sm s" x="974" y="272">开启后显示</text>
+<text class="lb sm s" x="974" y="290">参考价列</text>
+<g class="x" transform="translate(20,318)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【供应商管理】</text><text x="115" y="35">勾选开通后维护平台账号</text><text class="tg" x="115" y="51">〔ERP › 供应商管理〕</text></g>
+<g class="x" transform="translate(430,318)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="19">【系统对接】</text><text x="120" y="35">资料配对、推送设置、推送任务</text><text class="tg" x="120" y="51">〔财务管理〕</text></g>
+<g class="x" transform="translate(850,318)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【柜成本报表】详情</text><text x="115" y="35">商品明细按预留比例计算参考价</text><text class="tg" x="115" y="51">〔头程管理 › 头程费用〕</text></g>
+<g class="x" transform="translate(20,444)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【国家配置】</text><text x="115" y="35">启用多个目的国</text><text class="tg" x="115" y="51">〔系统管理〕</text></g>
+<path class="l" d="M252,475H426" marker-end="url(#settings716)"/>
+<text class="lb sm " x="339" y="467">④ 多国时显示</text>
+<text class="lb sm " x="339" y="491">选一个国家点【保存】</text>
+<g class="m" transform="translate(430,444)"><rect width="240" height="62" rx="6"/><text class="t1" x="120" y="27">默认目的国</text><text x="120" y="45">新建时先带出，选仓后随仓库更新</text></g>
+<path class="l" d="M672,475H846" marker-end="url(#settings716)"/>
+<text class="lb sm " x="759" y="467">预选国家</text>
+<text class="lb sm " x="759" y="491">不改历史单据</text>
+<g class="x" transform="translate(850,444)"><rect width="230" height="62" rx="6"/><text class="t1" x="115" y="19">【集货装箱】【头程物流单】</text><text x="115" y="35">选定目的仓后以仓库国家为准</text><text class="tg" x="115" y="51">〔头程管理〕</text></g>
+</svg></div>
+<p class="howto">前三个开关独立生效。开启供应商平台后，还要在【供应商管理】给具体供应商勾选开通并设置登录账号。对接财务系统后，财务人员可维护资料配对和推送设置。参考价只影响报表显示。默认目的国的可选范围由<a href="#sys14-country">【国家配置】</a>决定。</p>
+<h4>③ 系统模块说明表</h4>
+<div class="tbl-wrap"><table class="ft"><thead><tr><th>功能（菜单）</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
+<tr><td>【系统设置】</td><td>维护租户共用的开关和默认值</td><td>系统管理员</td><td>管理员设置及已启用的国家</td><td>影响供应商协同、外部财务对接、柜成本报表和新单据预选。全程进度的节点显示另在【全程进度 › 显示设置】调整。</td></tr>
 </tbody></table></div>
 <h4>④ 功能说明表</h4>
 <div class="tbl-wrap"><table class="ft"><thead><tr><th>功能</th><th>干什么用</th><th>谁用</th><th>数据从哪来</th><th>做完产生什么 / 影响哪里</th></tr></thead><tbody>
 <tr><td>“开通供应商平台”开关（保存）</td><td>开启或关闭供应商平台</td><td>系统管理员</td><td>手工设置</td><td>开启后可以在【供应商管理】给供应商勾选“开通供应商平台”；关闭后：顶部的【供应商平台】系统不显示；【采购管理 › 采购设置】里三个协同开关和“供应商确认提醒”隐藏；采购单、采购退货单、合同的“协同状态”列，采购单的“到货状态”列，【采购管理 › 采购到货单】菜单，【供应商管理】新增 / 编辑页的“开通供应商平台”勾选，都不显示；采购单【审核】通过后直接在【库存 › 采购入库】出现“待入库”，直接入库</td></tr>
+<tr><td>【对接财务系统】→【保存】</td><td>控制外部财务对接</td><td>系统管理员</td><td>默认关闭</td><td>开启后显示【财务管理 › 系统对接】下的资料配对、推送设置、推送任务，以及相关应收应付和收付款单据的推送状态。</td></tr>
+<tr><td>【显示参考价】→【保存】</td><td>在柜成本报表中展示参考价</td><td>系统管理员</td><td>默认关闭，预留比例默认 20%</td><td>开启后在【柜成本报表 › 查看】的商品明细显示参考价。参考价 = 单件到岸成本 ÷（1 − 预留比例）。例如成本 80 巴币，预留 20%，参考价为 100 巴币。库存成本不变。</td></tr>
+<tr><td>【默认目的国】→【保存】</td><td>设置新单据的初始目的国</td><td>系统管理员</td><td>来自已启用国家</td><td>仅多国启用时显示。选定目的仓后以仓库国家为准。停用国家不改历史单据。</td></tr>
 </tbody></table></div>
 <h4>⑤ 关键状态</h4>
-<ul class="st"><li>“开通供应商平台”开关：开启（默认） ⇄ 关闭。</li></ul>
+<ul class="st"><li>供应商平台默认开启，财务系统对接和参考价默认关闭。</li><li>默认仅启用巴西，【默认目的国】设置隐藏。启用多个国家后可选默认值。</li></ul>
 <div class="back"><a href="#s5">↑ 回到模块列表</a>　<a href="#top">↑ 回到顶部</a></div>
 </div>
 
@@ -3423,13 +3570,13 @@ footer{text-align:center;color:#8A94A3;font-size:12px;margin-top:10px}
 </tbody></table></div>
 </section>
 
-<footer>跨境头程 ERP · 各模块数据流转说明　｜　2026-12-29　｜　头程成本分析与商品成本计算全流程</footer>
+<footer>跨境头程 ERP · 各模块数据流转说明　｜　2026-12-30　｜　头程成本分析与商品成本计算全流程</footer>
 </div>
 <script id="side-toc-js">
 (function(){var page=document.querySelector('.page');if(!page)return;var nav=document.createElement('nav');nav.id='side-toc';nav.innerHTML='<div class="t">目录</div>';
 var hs=[].slice.call(page.querySelectorAll('h2,h3')),items=[],n=0,mod=null;
 hs.forEach(function(h){if(h.closest('nav'))return;var lv=h.tagName==='H2'?1:(h.getAttribute('style')?3:2);var sec=lv===1?h.closest('section[id]'):null;var tgt=sec||h;if(!tgt.id)tgt.id='toc-'+(++n);
-var a=document.createElement('a');a.href='#'+tgt.id;a.className='l'+lv;a.textContent=h.textContent.trim();if(lv===2)mod=a;a._mod=lv===3?mod:(lv===2?a:null);a._h=h;nav.appendChild(a);items.push(a);});
+var a=document.createElement('a');a.href='#'+tgt.id;a.className='l'+lv;a.textContent=h.textContent.trim();if(lv===3&&h.closest('#m14')){a.href='#'+(h.querySelector('span[id]')||h).id;a.textContent=a.textContent.replace('【系统管理 › ','').replace('】','')}if(lv===2)mod=a;a._mod=lv===3?mod:(lv===2?a:null);a._h=h;nav.appendChild(a);items.push(a);});
 document.body.appendChild(nav);document.body.classList.add('has-side-toc');
 function upd(){var y=window.scrollY+90,cur=null;items.forEach(function(a){if(a._h.getBoundingClientRect().top+window.scrollY<=y)cur=a;});
 items.forEach(function(a){a.classList.remove('on');if(a.classList.contains('l3'))a.classList.toggle('show',!!(cur&&cur._mod&&a._mod===cur._mod));});

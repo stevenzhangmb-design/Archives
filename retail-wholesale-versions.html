@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>零售批发产品线版本划分：2026-12-31</title>
+<style>
+:root{--ink:#14283f;--ink2:#354c66;--muted:#61748b;--line:#dfe6ef;--blue:#145bce;--pale:#edf4ff;--bg:#f4f7fb;--bar:0px}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--bg);font:14px/1.6 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:#fff;border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #88b4ff;outline-offset:2px}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+.shell{max-width:1480px;margin:auto;width:92%}
+header{background:#102843;color:#f7fbff}
+.top,.flex,.tools,.scope, .legend{display:flex;align-items:center}
+.top{min-height:58px;justify-content:space-between;gap:12px}
+.brand{gap:11px;font-size:16px;font-weight:650;letter-spacing:.15px}
+.brand small{font-size:13px;color:#c3d3e6;border-left:1px solid #49627d;padding-left:13px;margin-left:3px;font-weight:400}
+.top time{font-size:13px;color:#d4e0ef;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.intro{justify-content:space-between;margin:26px 0 21px;gap:18px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:.02em;line-height:1.4}
+.subtitle{color:var(--muted);margin-top:6px}
+.print{border-radius:8px;padding:8px 14px;gap:7px;white-space:nowrap;color:var(--ink2);font-weight:500}
+.print:hover,#reset:hover{background:var(--pale);color:var(--blue)}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 12px #163a6104}
+.scope{padding:18px 22px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{font-size:19px;font-weight:700}
+#result{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tools{padding:14px 18px;gap:10px;flex-wrap:wrap}
+.switch{display:inline-flex;background:#f0f3f8;padding:3px;border-radius:8px;gap:2px}
+.switch button{border:0;border-radius:6px;padding:5px 14px;font-size:13px;color:var(--muted);background:none}
+.switch button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px #233a6420}
+select,.search{border:1px solid #d5dfeb;border-radius:8px;background:white;height:37px;font-size:13px;color:var(--ink2)}
+select{padding:0 10px;max-width:210px}
+.search{padding:0 11px;gap:8px;min-width:210px;margin-left:auto;width:clamp(240px,24vw,330px);color:#71849c}
+input{border:0;background:transparent;padding:0;width:100%;min-width:0;color:var(--ink)}
+input::placeholder{color:#73869c}
+.search:focus-within{outline:2px solid #8cb6fa}
+input:focus-visible{outline:none}
+#reset{padding:6px 9px;color:var(--blue);font-size:13px;border:0;border-radius:6px}
+
+.panel{margin:18px 0}
+.tools{background:#fff;border-radius:12px;border:1px solid var(--line)}
+#count{color:var(--muted);font-size:13px}
+.scope{border-radius:14px 14px 0 0}
+.scope h2{display:flex;gap:12px;align-items:center}
+.scope h2::before{content:"";display:block;background:#2665d8;border-radius:4px;width:4px;height:19px}
+#store .scope h2::before{background:#128974}
+.legend,.total{color:var(--muted);font-size:13px;gap:6px;font-weight:400}
+.total{letter-spacing:0;margin-left:3px}
+.check{font:normal 20px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table{width:100%;table-layout:fixed;border-spacing:0;color:#263e58;text-align:left}
+th,td{padding:10px 18px;vertical-align:middle;overflow-wrap:anywhere}
+th{position:sticky;top:0;z-index:2;font-size:14px;font-weight:650;background:#f0f4fa;color:#38516b;border-top:1px solid var(--line);border-bottom:1px solid #d9e2ed}
+tbody td{border-bottom:1px solid #e7edf4}
+tr>*+*{border-left:1px solid #e7edf4}
+tr>*:nth-child(n+4){text-align:center}
+tr>*:nth-child(4){border-left:1px solid #d7e1f0}
+tr>th:nth-child(n+4){background:#e9f1fe;color:#234e91}
+tr>td:nth-child(1){font-weight:550;color:#1a3656}
+tr>td:nth-child(2){color:#425e7e}
+tr>td:nth-child(3){font-weight:500;color:#172d49}
+tr:nth-child(even){background:#fafcfe}
+tr.product{background:#f1f8ff}
+tr.start td{border-top:1px solid #c8d6e8}
+tbody tr:hover{background:#e6f1ff}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:last-child td:first-child{border-radius:0 0 0 14px}
+tbody tr:last-child td:last-child{border-radius:0 0 14px 0}
+.empty{color:#96a7ba}
+#none{padding:50px;text-align:center;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);margin:16px 0 38px}
+.back{position:fixed;bottom:30px;right:1.1%;border-radius:50%;width:38px;height:38px;box-shadow:0 4px 14px #1328401f;color:var(--blue);display:grid;place-items:center;z-index:4}
+@media(max-width:1100px){.shell{width:95%}th,td{padding:10px}.tools{padding:12px}.search{flex:1;max-width:300px}.switch button{padding-inline:10px}}
+@media(max-width:800px){.intro{margin-top:18px;gap:12px}.subtitle{font-size:13px}.tablebox{overflow:auto;max-height:74vh}table{min-width:778px}.brand small,.print span{display:none}.print{padding:9px}.brand{font-size:15px}.tools{padding:10px;gap:8px}.search{margin:0;max-width:none;min-width:145px}.scope{padding:14px}.scope h2{gap:7px;font-size:17px}.back{right:12px}.legend,.total{font-size:12px}select{max-width:130px}}
+@page{size:A4 landscape;margin:12mm}
+@media print{body,header,.panel{background:white;color:#172e42}.shell{width:100%;max-width:none}.tools,.print,.back,.brand small{display:none!important}.top{min-height:0}.top time,.brand{color:#384f68}.panel{border:0;box-shadow:none;margin:0}.intro{margin:10px 0}.scope{padding:10px 0;break-after:avoid}h1{font-size:17pt}h2{font-size:14pt}th,td{padding:4px 8px;font-size:10pt;border:1px solid #ccd5df!important}th{position:static}.check{color:#172e42;font-size:13pt}.tablebox{max-height:none;overflow:visible}table{min-width:0;border-collapse:collapse}thead{display:table-header-group}tr{break-inside:avoid}section+section{break-before:page}footer{margin-bottom:0}}
+
+#tf-editions{
+  --paper:#fff;--surface:#f4f7fb;
+  --navy:#102842;--ink:#142942;
+  --copy:#354e69;--subtle:#526b86;
+  --line:#dee6f0;--blue:#1557cc;
+  --tint:#e9f2ff;--frame:#e77775;
+  --veil:#edf5ff;--white:#fff;
+  font:14px/1.55 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);margin-top:clamp(16px,2vw,28px);
+  container:tf-layout / inline-size;text-align:left
+}
+#tf-editions *{box-sizing:border-box}
+#tf-editions :is(h1,h2,h3,p,dl,dd,dt){margin:0;padding:0;letter-spacing:normal}
+#tf-editions button,#tf-editions input,#tf-editions select{font:inherit;color:inherit}
+#tf-editions button{cursor:pointer;appearance:none;background:transparent;border:0;padding:0;margin:0}
+#tf-editions button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+#tf-editions [hidden]{display:none!important}
+#tf-editions .tf-titlebar{display:flex;align-items:center}
+#tf-editions .tf-titlebar{justify-content:space-between;gap:10px;margin-bottom:15px}
+#tf-editions h1{font-size:clamp(20px,2.45cqw,30px);line-height:1.35;color:var(--ink);font-weight:700}
+#tf-editions .tf-pager{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#tf-editions .tf-pager button{background:var(--paper);border:1px solid var(--line);height:32px;width:32px;border-radius:8px;display:grid;place-items:center;color:var(--copy)}
+#tf-editions .tf-pager button:hover{background:var(--tint);color:var(--blue)}
+#tf-editions .tf-pager svg{width:16px;height:16px}
+#tf-editions .tf-index{font-size:13px;min-width:40px;text-align:center;font-variant-numeric:tabular-nums;color:var(--subtle)}
+#tf-editions .tf-index b{color:var(--blue);font-size:15px}
+#tf-editions .tf-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:11px}
+#tf-editions .tf-choices button{position:relative;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:51px;padding:8px 6px;color:var(--copy);background:var(--paper);border:1px solid var(--line);line-height:1.45;font-size:15px;font-weight:600}
+#tf-editions .tf-choices button:hover{border-color:var(--blue)}
+#tf-editions .tf-choices button[aria-pressed=true]{color:var(--blue);background:var(--tint);border-color:var(--blue);box-shadow:inset 0 0 0 .5px var(--blue)}
+#tf-editions .tf-choices button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;width:34px;background:var(--blue);height:3px;border-radius:5px 5px 0 0}
+#tf-editions .tf-choices svg{width:21px;height:21px;flex:none}
+#tf-editions .tf-notes{grid-column:1/-1;border-top:1px solid var(--line);padding:14px clamp(14px,2vw,24px) 16px;color:#c51d24;font-size:14px;line-height:1.8}
+#tf-editions .tf-notes strong{display:block;font-size:16px;margin-bottom:3px}
+#tf-editions .tf-notes p{margin:2px 0;padding-left:1.5em;text-indent:-1.5em;color:inherit}
+#tf-editions .tf-frame{border:1.5px solid var(--frame);background:var(--paper);border-radius:12px;overflow:hidden;touch-action:pan-y pinch-zoom}
+#tf-editions .tf-page{display:grid;grid-template-columns:26.5% 1fr;min-height:310px}
+#tf-editions .tf-aside{padding:23px 20px 16px;background:linear-gradient(145deg,var(--veil),var(--tint));position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#tf-editions .tf-lead{padding:0 2px}
+#tf-editions .tf-kicker{font-size:12px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+#tf-editions .tf-kicker::before{content:"";height:2px;width:18px;background:var(--blue)}
+#tf-editions h2{font-size:clamp(18px,2.1cqw,22px);font-weight:700;line-height:1.43;color:var(--ink);text-wrap:balance}
+#tf-editions .tf-illustration{display:block;width:calc(100% + 20px);max-width:272px;height:auto;align-self:center;margin:14px -10px 0}
+#tf-editions .tf-points{padding:10px 23px;align-self:center}
+#tf-editions .tf-point{display:grid;grid-template-columns:106px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0}
+#tf-editions .tf-points.tf-single .tf-point{grid-template-columns:128px minmax(0,1fr)}
+#tf-editions .tf-point+.tf-point{border-top:1px solid var(--line)}
+#tf-editions .tf-point dt{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--ink);font-size:14px;line-height:1.7;font-weight:650}
+#tf-editions .tf-point dt span{font-size:12px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+#tf-editions .tf-point dd{font-size:13.5px;line-height:1.76;color:var(--copy)}
+#tf-editions .tf-route{margin-top:7px;padding:7px 10px;border-radius:7px;background:var(--surface);font-size:12.5px;color:var(--copy);display:grid;grid-template-columns:max-content 1fr;gap:3px 9px;line-height:1.7}
+#tf-editions .tf-route b{color:var(--blue);font-weight:600}
+#tf-editions .tf-route em{font-style:normal;white-space:nowrap}
+#tf-editions .tf-route i{font-style:normal;color:var(--subtle);padding:0 4px}
+@container tf-layout (max-width:850px){
+ #tf-editions .tf-point{grid-template-columns:95px 1fr;gap:9px;padding:9px 0}
+ #tf-editions .tf-points{padding:8px 14px}
+ #tf-editions .tf-point dt{gap:6px;font-size:13px}
+ #tf-editions .tf-aside{padding:15px}
+}
+@container tf-layout (max-width:690px){
+ #tf-editions .tf-page{display:block}
+ #tf-editions .tf-aside{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px}
+ #tf-editions .tf-illustration{width:23%;margin:0}
+ #tf-editions .tf-kicker{margin-bottom:4px}
+ #tf-editions .tf-choices button{flex-direction:column;gap:3px;font-size:13px}
+ #tf-editions .tf-choices{gap:6px}
+ #tf-editions .tf-index{display:none}
+ #tf-editions .tf-point{grid-template-columns:87px 1fr}
+}
+@container tf-layout (max-width:480px){
+ #tf-editions .tf-titlebar{margin-bottom:12px}
+ #tf-editions h1{font-size:17px}
+ #tf-editions .tf-pager{gap:4px}
+ #tf-editions .tf-choices button{font-size:12px;padding-inline:1px}
+ #tf-editions .tf-choices button span{white-space:nowrap}
+ #tf-editions .tf-choices button:first-child span,#tf-editions .tf-choices button:nth-child(2) span{display:block}
+ #tf-editions .tf-point{display:block}
+ #tf-editions .tf-point dt{margin-bottom:3px;font-size:14px}
+ #tf-editions .tf-illustration{display:none}
+ #tf-editions .tf-route{padding:6px 8px;display:block}
+ #tf-editions .tf-route b{display:block}
+ #tf-editions .tf-route div+b{margin-top:5px}
+}
+
+@media(pointer:coarse){#tf-editions .tf-pager button{width:44px;height:44px}}
+@container tf-layout (min-width:1100px){#tf-editions .tf-point dd{font-size:14px}#tf-editions .tf-point dt{font-size:15px}#tf-editions .tf-point{grid-template-columns:116px minmax(0,1fr)}#tf-editions .tf-aside{padding:22px 25px}#tf-editions .tf-route{font-size:13.5px}#tf-editions .tf-choices button{font-size:16px}}
+.intro h2{font-size:clamp(19px,1.75vw,24px);line-height:1.4}.intro .print-heading{display:none}
+@media print{#tf-editions,.intro h2{display:none!important}.intro .print-heading{display:block;font-size:17pt;font-weight:700}}
+#supply .scope .flex{flex-wrap:wrap;gap:3px 6px}
+#supply .scope h2::before{flex:none}
+#supply .total{white-space:nowrap}
+#supply caption{text-align:left;background:#f7faff;color:#204778;font-size:15px;font-weight:650;border-top:1px solid var(--line);padding:11px 18px;break-after:avoid}
+#supply .tablebox:not(:last-child) tr:last-child td{border-radius:0}
+
+#supply td[data-phase]::after{content:attr(data-phase);margin-left:6px;display:inline-block;padding:0 4px;border:1px solid #dce4ef;background:#f2f5fa;border-radius:4px;color:#586983;font-size:11px;font-weight:400;white-space:nowrap}
+@media screen and (max-width:800px){#supply .tablebox{max-height:none;overflow:auto}#supply caption{padding:9px 12px}#supply th,#supply td{padding:9px 7px;font-size:13px}#supply .scope h2{font-size:16px}}
+@media print{#supply caption{font-size:11pt;padding:6px 8px}#supply .scope{break-after:avoid}#supply .tablebox{break-inside:auto}#supply .tablebox+ .tablebox{break-before:auto}}
+</style>
+</head>
+<body>
+<header><div class="shell top"><div class="brand flex"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="3" width="12" height="12" rx="3" fill="#fff"/><rect x="17" y="3" width="12" height="12" rx="3" fill="#73dbca"/><rect x="2" y="18" width="12" height="12" rx="3" fill="#85b5ff"/><path d="M17 21a3 3 0 0 1 3-3h9v9a3 3 0 0 1-3 3h-9z" fill="#fff"/></svg>TF Commerce <small>产品规划</small></div><time datetime="2026-12-31">2026-12-31</time></div></header>
+<main class="shell">
+<div id="tf-editions">
+    <div role="region" aria-roledescription="轮播" aria-label="零售批发产品线版本" class="tf-switcher">
+      <div class="tf-titlebar">
+        <h1>零售批发产品线版本</h1>
+        <div class="tf-pager">
+          <button type="button" aria-label="上一个版本" data-move="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button>
+          <span class="tf-index"><b>1</b> / 3</span>
+          <button type="button" aria-label="下一个版本" data-move="1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="tf-choices" role="group" aria-label="选择版本">
+        <button type="button" aria-pressed="true" aria-controls="tf-product-story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M3 21V9h5m0 12V3h9v18m0-11h4v11M6 13v1m0 3v1m5-11h3m-3 4h3m-3 4h3m-2 6v-3"/></svg><span>零售批发<span>连锁版</span></span></button>
+        <button type="button" aria-pressed="false" aria-controls="tf-product-story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v10h16V11M4 3h16l2 6a3.4 3.4 0 0 1-6.6 1 3.6 3.6 0 0 1-6.8 0A3.4 3.4 0 0 1 2 9zM9 21v-6h6v6"/></svg><span>零售批发<span>单店版</span></span></button>
+        <button type="button" aria-pressed="false" aria-controls="tf-product-story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7 12 2l9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4"/></svg><span>批发版</span></button>
+      </div>
+      <div id="tf-product-story" class="tf-frame" aria-live="polite" aria-atomic="true">
+        <div class="tf-page">
+          <div class="tf-aside">
+            <div class="tf-lead"><div class="tf-kicker">适用企业</div><h2></h2></div>
+            <svg class="tf-illustration" viewBox="0 0 258 185" aria-hidden="true">
+              <defs>
+                <linearGradient id="tf-face" x1="0" x2="0.7" y1="0" y2="1"><stop stop-color="#aacdff"/><stop offset="1" stop-color="#5d99f4"/></linearGradient>
+                <linearGradient id="tf-wall" x1="0" x2="1" y2=".5"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#d6eaff"/></linearGradient>
+                <linearGradient id="tf-side" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#457de7"/><stop offset="1" stop-color="#2255bf"/></linearGradient>
+                <g id="tfshop">
+                  <path d="m-40 1 43-21 39 19L0 22z" fill="#306cca" opacity=".14"/>
+                  <path d="m-32-35 34 16V15l-34-16z" fill="url(#tf-wall)"/>
+                  <path d="m2-19 29-14V1L2 15z" fill="url(#tf-face)"/>
+                  <path d="m-32-35 29-14 34 16L2-19z" fill="#fff" stroke="#b5d5f5" stroke-width="1"/>
+                  <path d="m-28-34 25-12 29 13L2-22z" fill="#c8e1ff"/>
+                  <path d="m-28-21 14 6v13l-14-6zm17 8 9 4V11l-9-4z" fill="#3265c6"/>
+                  <path d="m-27-20 12 6v9l-12-6zm17 9 7 3v14l-7-3z" fill="#84c9ff"/>
+                  <path d="m8-13 17-8v12L8-1z" fill="#4886db"/>
+                  <path d="m-32-32 34 16-6 5-34-16Z" fill="currentColor"/>
+                  <path d="m-38-27 34 16v4l-34-16z" fill="currentColor"/>
+                  <path d="m-27-30-6 5v4l5 2v-4l6-5zm10 5-6 5v4l5 2v-4l6-5zm10 5-6 5v4l5 2v-4l6-5z" fill="#fff"/>
+                  <path d="M-4-11 2-16v5L-4-7z" fill="#3164c8"/>
+                </g>
+                <g id="tf-box">
+                  <path d="m0 0 14-7 14 7-14 7z" fill="#ffe2a7"/><path d="m0 0 14 7v15L0 15z" fill="#edb45f"/><path d="m14 7 14-7v15l-14 7z" fill="#cf8741"/><path d="m6-3 14 7v6l3-1V3L9-4.5z" fill="#fff3d0"/>
+                </g>
+                <g id="tfroad"><path d="M7 112 123 56l125 58-116 59z" fill="#558ee5" opacity=".12"/><path d="m30 110 97-48 100 48-96 48z" fill="none" stroke="#679bef" stroke-dasharray="4 4" stroke-width="1.8"/></g>
+              </defs>
+              <use href="#tfroad"/>
+              <g data-scene="0">
+                <path d="M33 109 129 63l95 47-95-12z" fill="#3980de" opacity=".06"/>
+                <path d="m92 32 37-18 39 18-37 18z" fill="#f8fcff"/>
+                <path d="m92 32 39 18v64L92 95z" fill="url(#tf-face)"/>
+                <path d="m131 50 37-18v64l-37 18z" fill="url(#tf-side)"/>
+                <path d="m99 32 30-14 31 14-29 14z" fill="#cee4ff"/>
+                <path d="m112 30 14-7 15 7-14 7z" fill="#fff"/><path d="m112 30 15 7v6l-15-7z" fill="#9ebfed"/><path d="m127 37 14-7v6l-14 7z" fill="#78a0e2"/>
+                <path d="m98 46 27 13m-27-2 27 13m-27-2 27 13m-27-2 27 13m-27-2 27 13" stroke="#edf8ff" stroke-width="5"/>
+                <path d="m138 59 23-11m-23 22 23-11m-23 22 23-11m-23 22 23-11m-23 22 23-11" stroke="#8dbefc" stroke-width="4"/>
+                <path d="m56 115 73 28 73-28m-73 27v-29" stroke="#5493ec" stroke-dasharray="3 3" stroke-width="2" fill="none"/>
+                <use href="#tfshop" transform="translate(54 114) scale(.94)" color="#05af9a"/>
+                <use href="#tfshop" transform="translate(202 114) scale(.94)" color="#06ae99"/>
+                <use href="#tfshop" transform="translate(129 151) scale(1.05)" color="#2c6cdc"/>
+              </g>
+              <g data-scene="1" style="display:none">
+                <use href="#tfshop" transform="translate(133 118) scale(1.97)" color="#2670de"/>
+                <use href="#tf-box" transform="translate(43 120) scale(1.1)"/>
+                <use href="#tf-box" transform="translate(69 135) scale(1.1)"/>
+                <path d="M185 28a15 15 0 1 1 30 0c0 10-15 24-15 24s-15-14-15-24" fill="#0aa991"/><circle cx="200" cy="28" r="6" fill="#fff"/>
+              </g>
+              <g data-scene="2" style="display:none">
+                <path d="m53 108 79 37 76-38v-5l-72-35z" fill="#99bfe9"/>
+                <path d="M53 101V55l40-35 42 38v82z" fill="url(#tf-wall)"/>
+                <path d="m135 58 73-36v80l-73 38" fill="url(#tf-face)"/>
+                <path d="m93 20 67-14 53 18-78 39z" fill="#4286eb"/>
+                <path d="m48 56 45-36 42 38v7L93 29 48 63z" fill="#1c55b8"/>
+                <path d="m65 70 54 26v35l-54-24z" fill="#315da8"/>
+                <path d="m65 70 54 26v19L65 90z" fill="#86b7f9"/>
+                <path d="m147 72 48-23m-48 39 48-23m-48 39 48-23" stroke="#dceeff" stroke-width="6"/>
+                <use href="#tf-box" transform="translate(28 108) scale(1.5)"/><use href="#tf-box" transform="translate(72 132) scale(1.5)"/>
+                <use href="#tf-box" transform="translate(155 134) scale(1.3)"/><use href="#tf-box" transform="translate(155 114) scale(1.3)"/>
+              </g>
+            </svg>
+          </div>
+          <dl class="tf-points"></dl><div class="tf-notes"></div>
+        </div>
+      </div>
+    </div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('tf-editions');
+ const one=selector=>root.querySelector(selector);
+ const all=selector=>Array.from(root.querySelectorAll(selector));
+ const channels='支持企业从零售、批发、线上电商平台、线上及时零售平台、线下门店的全渠道销售的场景。';
+ const supply=['采购与头程','支持巴西零售批发企业，支持从国内和巴西本土管理采购供应链体系，从采购补货、采购计划、采购单下发供应商以及供应平台系统协同管理、工厂生产以及头程国内中转仓入库、装箱、出口报关、出运、认证、到港、进口清关、缴税放行、提柜、派送、海外仓入库的全链条管理。','route'];
+ const finance='系统提供符合巴西税法的本土发票、财务应收账款、应付账款、存货核算管理，提升企业从业、财、票、税一体化的角度全方位管理';
+ const integrated=['业财票税',finance+'，同时支持与金蝶、用友、SAP、OracleERP以及巴西本地财务系统进行API对接，满足业务业务账、财务账自动化、智能化。'];
+ const ai=['AI赋能','全方位的开放MCP，通过系统内置的AI智能体助手，帮助企业拥抱AI，通过AI提升企业经营效率。'];
+ const editions=[
+  {title:'集团型、多组织、多门店',points:[
+   ['集团管控','支持集团型、多组织、多门店的业务、财务管控。'],['全渠道销售',channels+'。'],supply,integrated,ai]},
+  {title:'单门店、单组织',points:[
+   ['单店管控','支持单门店、单组织的业务、财务管控。'],['全渠道销售',channels],['业财票税一体化',finance+'。'],ai]},
+  {title:'巴西零售批发企业',points:[supply,['全渠道销售','支持企业从批发、线上电商平台的全渠道销售的场景。'],integrated,ai]}
+ ];
+ const routes=[['中转与出运',['国内中转仓入库','装箱','出口报关','出运','认证']],['到港与入库',['到港','进口清关','缴税放行','提柜','派送','海外仓入库']]];
+ const tabs=all('.tf-choices button'),arrows=all('.tf-pager button'),frame=one('.tf-frame'),slide=one('.tf-page');
+
+ const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el};
+ const editionNotes=[
+  [
+   '① 把现有ERP的平台订单、刊登、商品管理的功能板块搬到零售批发连锁版。',
+   '② 把采购补货、采购计划、采购建议、供应商协同平台系统、头程管理以及完整的财务板块搬到零售批发连锁版。'],
+  [
+   '① 把现有ERP的平台订单、刊登、商品管理的功能板块搬到零售批发单店版。',
+   '② 商品板块，使用总部的商品管理，通过商品库创建后发布到门店商品、外卖商品、电商渠道的商品管理。',
+   '③ 有完整的发票管理、财务应收账款、应付账款、存货核算的业财票税一体化财务管理体系。'],
+  [
+   '① 批发版要加收银台，这个功能我建议要深度讨论一下。',
+   '② 批发版的商品管理统一使用ERP的商品管理功能。',
+   '③ 把现有ERP的平台订单、刊登、商品管理的功能板块搬到批发版。',
+   '④ 把采购补货、采购计划、采购建议、供应商协同平台系统、头程管理以及完整的财务板块搬到批发版。']
+ ];
+ let edition=0;
+
+ function diagram(){
+  const div=make('div',null,'tf-route');
+  routes.forEach(([title,stages])=>{
+   const line=make('div');
+   stages.forEach((stage,i)=>{if(i)line.append(make('i','→'));line.append(make('em',stage))});
+   div.append(make('b',title),line);
+  });
+  return div;
+ }
+ function showEdition(next,direction=0){
+  edition=(next+editions.length)%editions.length;
+  const data=editions[edition];
+  tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===edition)));
+  one('.tf-index b').textContent=String(edition+1);
+  one('.tf-lead h2').textContent=data.title;
+  all('[data-scene]').forEach((el,i)=>el.style.display=edition===i?'inline':'none');
+  const points=one('.tf-points');
+  const lines=editionNotes[edition];
+  one('.tf-notes').replaceChildren(make('strong','重点注意事项：'),...lines.map(line=>make('p',line)));
+  points.classList.toggle('tf-single',edition===1);
+  points.replaceChildren();
+  data.points.forEach(([label,copy,extra],i)=>{
+   const item=make('div',null,'tf-point'),dt=make('dt'),dd=make('dd',copy);
+   dt.append(make('span',String(i+1).padStart(2,'0')),label);
+   if(extra==='route'){const route=diagram();route.setAttribute('aria-hidden','true');dd.append(route)}
+
+   item.append(dt,dd);
+   points.append(item);
+  });
+  if(direction&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&slide.animate){
+   slide.animate([{opacity:.5,transform:'translateX('+(direction*24)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:190,easing:'ease-out'});
+  }
+ }
+ const move=step=>{showEdition(edition+step,step)};
+ tabs.forEach((button,i)=>button.addEventListener('click',()=>{showEdition(i,Math.sign(i-edition))}));
+ arrows.forEach(button=>button.addEventListener('click',()=>move(Number(button.dataset.move))));
+ one('.tf-switcher').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();
+  move(e.key==='ArrowRight'?1:-1);
+  if(tabs.includes(e.target))tabs[edition].focus();
+ });
+ let start=null;
+ frame.addEventListener('touchstart',e=>{start=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+ frame.addEventListener('touchcancel',()=>{start=null},{passive:true});
+ frame.addEventListener('touchend',e=>{
+  if(!start||!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];start=null;
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)move(dx<0?1:-1);
+ },{passive:true});
+
+ showEdition(0);
+})();
+</script>
+<div class="intro flex">
+<div><h2>版本功能对照</h2><div class="print-heading">零售批发产品线版本划分</div><p class="subtitle" id="caption">单店版沿用总部的 7 项商品管理功能，其余功能沿用门店端。批发版包含 ERP 的全部 38 项功能。</p></div>
+<button class="print flex" onclick="window.print()" aria-label="打印当前清单" title="打印当前清单"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg><span>打印当前清单</span></button>
+</div>
+<div class="tools">
+<div id="switch" class="switch" role="group" aria-label="系统视图"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">零售总部端</button><button type="button" aria-pressed="false">门店端</button><button type="button" aria-pressed="false">ERP</button></div>
+<select aria-label="一级菜单" id="primary" autocomplete="off"></select>
+<label class="search flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id="q" type="search" aria-label="搜索菜单" placeholder="搜索各级菜单名称" autocomplete="off" maxlength="90"></label>
+<button type="button" id="reset">重置</button>
+</div>
+<section class="panel" id="hq" aria-labelledby="hqtitle">
+<div class="scope"><div class="flex"><h2 id="hqtitle">一、零售总部端</h2><span class="total"></span></div><span class="legend"><span class="check">✅</span> 包含该功能</span></div>
+<div class="tablebox"><table aria-labelledby="hqtitle">
+<colgroup><col style="width:13%"><col style="width:18%"><col style="width:23%"><col style="width:17%"><col style="width:17%"><col style="width:12%"></colgroup>
+<thead><tr><th scope="col">一级菜单</th><th scope="col">二级菜单</th><th scope="col">三级菜单</th><th scope="col">零售批发连锁版</th><th scope="col">零售批发单店版</th><th scope="col">批发版</th></tr></thead>
+<tbody>
+<tr class=""><td>首页</td><td class="empty">—</td><td class="empty">—</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>客户</td><td>客户管理</td><td>客户管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>客户</td><td>客户管理</td><td>企业客户</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>客户</td><td>客户管理</td><td>积分管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>客户</td><td>客户管理</td><td>积分记录</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>客户</td><td>客户管理</td><td>会员体系</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>营销</td><td>营销管理</td><td>优惠券</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>营销</td><td>营销管理</td><td>营销活动</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>营销</td><td>营销管理</td><td>自定义优惠</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>营销</td><td>营销管理</td><td>优惠券统计</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>营销</td><td>营销管理</td><td>营销活动统计</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>营销</td><td>营销管理</td><td>自定义优惠统计</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>订单</td><td>订单管理</td><td>收银订单</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>订单</td><td>订单管理</td><td>批发订单</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>订单</td><td>售后管理</td><td>退货订单</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>订单</td><td>售后管理</td><td>换货订单</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="product start"><td>商品</td><td>商品管理</td><td>商品库</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>门店商品</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>门店自建商品</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>商品分类</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>商品属性</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>商品单位</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>品牌</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>规格管理</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="start"><td>采购</td><td>采购管理</td><td>采购单</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>采购</td><td>采购管理</td><td>采购退货单</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>采购</td><td>供应商管理</td><td>供应商管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>库存</td><td>库存管理</td><td>库存初始化</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>库存统计</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>库存批次查询</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>保质期预警</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>库存流水</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>采购入库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>调拨入库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>退货入库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>其他入库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>销售出库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>调拨出库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>采购退货出库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>其他出库</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>库内管理</td><td>盘点管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>库内管理</td><td>库存调整</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>调拨管理</td><td>调拨管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>调拨管理</td><td>调拨差异单</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>调拨管理</td><td>要货管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>库存</td><td>调拨管理</td><td>配货管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>财务</td><td>应收账款</td><td>门店日结对账</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>应收账款</td><td>门店交班对账</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>应收账款</td><td>现金存取记录</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>应收账款</td><td>挂账记录</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>应付账款</td><td>采购对账<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>存货核算</td><td>收发存汇总表<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>存货核算</td><td>收发存明细表<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>存货核算</td><td>成本调整单<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>存货核算</td><td>期末结账<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票主体</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>税种管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 草稿中</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 开票中</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 开票失败</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 已开票 › 近期发票</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 已开票 › 历史发票</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 异常发票</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票号管理</td><td>检查发票号</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票号管理</td><td>作废发票号</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>邀请会计师</td><td>—</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>平台仓发票</td><td>近期发票</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>平台仓发票</td><td>历史发票</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>平台仓发票</td><td>作废发票号</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>巴西DC-e</td><td>开票中</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>巴西DC-e</td><td>开票失败</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>巴西DC-e</td><td>已开票</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>采购发票</td><td>待导入</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>采购发票</td><td>已导入</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>销售发票报表 › 公司汇总</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>销售发票报表 › 店铺／门店汇总</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>NCM 报表 › 销售报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>NCM 报表 › 进项报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>NCM 报表 › 库存统计报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>会计师</td><td>首页</td><td>—</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>会计师</td><td>客户</td><td>—</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>报表</td><td>数据大屏</td><td>数据大屏</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>门店业绩报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>销售汇总报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>销售订单明细报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>门店收款汇总报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>员工绩效报表</td><td>收银绩效报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>员工绩效报表</td><td>交班详情报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>员工绩效报表</td><td>交班记录报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>库存报表</td><td>库存报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>库存报表</td><td>调拨汇总报表</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>采购报表</td><td>采购汇总报表（商品）</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>报表</td><td>采购报表</td><td>采购汇总表（供应商）</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>设置</td><td>业务设置</td><td>商品设置</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>业务设置</td><td>库存设置</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>业务设置</td><td>要货设置</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>业务设置</td><td>采购设置</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>业务设置</td><td>财务设置</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>业务设置</td><td>订单设置</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>收银管理</td><td>门店支付管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>收银管理</td><td>支付方式</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>收银管理</td><td>PIN授权</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>标签管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>小票管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>价签管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>条形码管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>对账模板管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>门店管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>角色管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>员工管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>仓库管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>部门管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>门店等级管理</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class=""><td>设置</td><td>日志</td><td>操作日志</td><td class="check">✅</td><td></td><td></td></tr>
+</tbody></table></div>
+</section>
+<section class="panel" id="store" aria-labelledby="storetitle">
+<div class="scope"><div class="flex"><h2 id="storetitle">二、门店端</h2><span class="total"></span></div><span class="legend"><span class="check">✅</span> 包含该功能</span></div>
+<div class="tablebox"><table aria-labelledby="storetitle">
+<colgroup><col style="width:13%"><col style="width:18%"><col style="width:23%"><col style="width:17%"><col style="width:17%"><col style="width:12%"></colgroup>
+<thead><tr><th scope="col">一级菜单</th><th scope="col">二级菜单</th><th scope="col">三级菜单</th><th scope="col">零售批发连锁版</th><th scope="col">零售批发单店版</th><th scope="col">批发版</th></tr></thead>
+<tbody>
+<tr class=""><td>首页</td><td class="empty">—</td><td class="empty">—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>收银台</td><td class="empty">—</td><td class="empty">—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>客户</td><td>客户管理</td><td>客户管理</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class=""><td>客户</td><td>客户管理</td><td>企业客户</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>订单</td><td>订单管理</td><td>收银订单</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class=""><td>订单</td><td>订单管理</td><td>批发订单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>售后管理</td><td>退货订单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>售后管理</td><td>换货订单</td><td class="check">✅</td><td class="check">✅</td><td></td></tr>
+<tr class="product start"><td>商品</td><td>商品管理</td><td>门店商品</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>门店自建商品</td><td class="check">✅</td><td></td><td></td></tr>
+<tr class="start"><td>采购</td><td>采购管理</td><td>采购单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>采购</td><td>采购管理</td><td>采购退货单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>采购</td><td>供应商管理</td><td>供应商管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>库存</td><td>库存管理</td><td>库存初始化</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>库存统计</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>库存批次查询</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>保质期预警</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>库存管理</td><td>库存流水</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>采购入库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>调拨入库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>退货入库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>入库管理</td><td>其他入库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>销售出库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>调拨出库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>采购退货出库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>出库管理</td><td>其他出库</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>库内管理</td><td>盘点管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>库内管理</td><td>库存调整</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>调拨管理</td><td>调拨管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>调拨管理</td><td>调拨差异单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>库存</td><td>调拨管理</td><td>要货管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>财务</td><td>应收账款</td><td>门店日结对账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>应收账款</td><td>门店交班对账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>应收账款</td><td>现金存取记录</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>应收账款</td><td>挂账记录</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>应付账款</td><td>采购对账<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>存货核算</td><td>收发存汇总表<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>存货核算</td><td>收发存明细表<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>存货核算</td><td>成本调整单<small style="color:var(--muted);white-space:normal">（请参考四、采购与供应商协同及头程管理的财务管理完整财务板块功能）</small></td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票主体</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>税种管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 草稿中</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 开票中</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 开票失败</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 已开票 › 近期发票</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 已开票 › 历史发票</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票管理</td><td>发票管理 › 异常发票</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票号管理</td><td>检查发票号</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票号管理</td><td>作废发票号</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>邀请会计师</td><td>—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>平台仓发票</td><td>近期发票</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>平台仓发票</td><td>历史发票</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>平台仓发票</td><td>作废发票号</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>巴西DC-e</td><td>开票中</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>巴西DC-e</td><td>开票失败</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>巴西DC-e</td><td>已开票</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>采购发票</td><td>待导入</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>采购发票</td><td>已导入</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>销售发票报表 › 公司汇总</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>销售发票报表 › 店铺／门店汇总</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>NCM 报表 › 销售报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>NCM 报表 › 进项报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>财务</td><td>发票报表</td><td>NCM 报表 › 库存统计报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>会计师</td><td>首页</td><td>—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>会计师</td><td>客户</td><td>—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>报表</td><td>数据大屏</td><td>数据大屏</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>门店业绩报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>销售汇总报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>销售订单明细报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>经营报表</td><td>门店收款汇总报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>员工绩效报表</td><td>收银绩效报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>员工绩效报表</td><td>交班详情报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>员工绩效报表</td><td>交班记录报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>库存报表</td><td>库存报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>库存报表</td><td>调拨汇总报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>采购报表</td><td>采购汇总报表（商品）</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>报表</td><td>采购报表</td><td>采购汇总表（供应商）</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>设置</td><td>收银管理</td><td>收银台管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>收银管理</td><td>基础设置</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>收银管理</td><td>开单设置</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>收银管理</td><td>优惠设置</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>收银管理</td><td>支付方式</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>标签管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>小票管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>价签管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>条形码管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>模板管理</td><td>对账模板管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>角色管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>组织机构</td><td>员工管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class=""><td>设置</td><td>日志</td><td>操作日志</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+</tbody></table></div>
+</section>
+<section class="panel" id="erp" aria-labelledby="erptitle">
+<div class="scope"><div class="flex"><h2 id="erptitle">三、ERP</h2><span class="total"></span></div><span class="legend"><span class="check">✅</span> 包含该功能</span></div>
+<div class="tablebox"><table aria-labelledby="erptitle">
+<colgroup><col style="width:13%"><col style="width:18%"><col style="width:23%"><col style="width:17%"><col style="width:17%"><col style="width:12%"></colgroup>
+<thead><tr><th scope="col">一级菜单</th><th scope="col">二级菜单</th><th scope="col">三级菜单</th><th scope="col">零售批发连锁版</th><th scope="col">零售批发单店版</th><th scope="col">批发版</th></tr></thead>
+<tbody>
+<tr class=""><td>刊登</td><td>采集</td><td>链接采集</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>采集</td><td>整店采集</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>采集</td><td>插件采集</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>采集</td><td>TFSHOP采集</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>采集</td><td>采集中心</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>产品</td><td>Shopee</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>产品</td><td>Mercado Libre</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>产品</td><td>Shein</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>产品</td><td>TikTok</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>产品</td><td>Temu 本土店</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>产品</td><td>Magalu</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>产品</td><td>TFShop</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>视频</td><td>视频创作</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>视频</td><td>作品素材</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>视频</td><td>视频发布</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>营销</td><td>Shopee</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>营销</td><td>Mercado Libre</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>营销</td><td>Shein</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>营销</td><td>TikTok</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>营销</td><td>Temu 本土店</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>营销</td><td>Magalu</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>设置</td><td>参数配置</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>设置</td><td>自动同步</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>刊登</td><td>设置</td><td>任务中心</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="product start"><td>商品</td><td>商品管理</td><td>商品管理</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>商品分类</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="product"><td>商品</td><td>商品管理</td><td>产品配对</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>订单</td><td>订单管理</td><td>订单管理</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>订单管理</td><td>手工订单</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>波次管理</td><td>波次下发</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>波次管理</td><td>波次管理</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>扫描作业</td><td>二次分拣</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>扫描作业</td><td>扫描包装</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>扫描作业</td><td>扫描发货</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>出库统计</td><td>扫描包装视频记录</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>出库统计</td><td>签单记录</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>售后管理</td><td>售后管理</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class=""><td>订单</td><td>售后管理</td><td>创建售后单</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+</tbody></table></div>
+</section>
+<section class="panel" id="supply" aria-labelledby="supplytitle">
+<div class="scope"><div class="flex"><h2 id="supplytitle">四、采购与供应商协同及头程管理</h2><span class="total"></span></div></div>
+<div class="tablebox"><table>
+<caption>跨境头程 ERP</caption>
+<colgroup><col style="width:13%"><col style="width:18%"><col style="width:23%"><col style="width:17%"><col style="width:17%"><col style="width:12%"></colgroup>
+<thead><tr><th scope="col">一级菜单</th><th scope="col">二级菜单</th><th scope="col">三级菜单</th><th scope="col">零售批发连锁版</th><th scope="col">零售批发单店版</th><th scope="col">批发版</th></tr></thead>
+<tbody>
+<tr><td>供应商管理</td><td>供应商管理</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>采购管理</td><td>采购建议</td><td>采购建议</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购建议</td><td>补货策略设置</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购计划</td><td>草稿箱</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购计划</td><td>待采购</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购计划</td><td>已完成</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购计划</td><td>已取消</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购计划</td><td>全部采购计划</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购单</td><td>—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购到货单</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购退货单</td><td>—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>合同管理</td><td>合同管理</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购设置</td><td>—</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>头程管理</td><td data-phase="二期">海外仓补货</td><td data-phase="二期">海外仓补货策略</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td data-phase="二期">海外仓补货</td><td data-phase="二期">海外仓补货建议</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>中转仓作业</td><td>集货装箱</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>物流运输</td><td>头程物流单</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>物流运输</td><td>到港提柜</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>物流运输</td><td>海外仓派送</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>物流运输</td><td>海外仓入库</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>报关清关</td><td>出口报关</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>报关清关</td><td>进口清关</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>报关清关</td><td>进口税费</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>头程费用</td><td>费用单</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>头程费用</td><td>费用类型</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>头程费用</td><td>固定头程费</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>头程费用</td><td>头程分摊</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>头程费用</td><td>柜成本报表</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>头程费用</td><td>头程成本分析</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>跟踪分析</td><td>物流追踪</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>跟踪分析</td><td>全程进度</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>跟踪分析</td><td>异常中心</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>跟踪分析</td><td>理赔单</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>跟踪分析</td><td>物流商绩效</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>基础设置</td><td>物流商</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>基础设置</td><td>物流渠道</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>基础设置</td><td>港口 / 机场</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>头程管理</td><td>基础设置</td><td>码头 / 堆场</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>库存</td><td>采购入库</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>库存</td><td data-phase="二期">库存查询</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>库存</td><td>调拨管理</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>库存</td><td>调拨出库</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>库存</td><td>调拨入库</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>库存</td><td>调拨差异单</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>财务管理</td><td>应付管理</td><td>采购对账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>头程物流对账</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>报关清关对账</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>海外仓费用对账</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>其他应付对账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>应付单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>预付款</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>付款申请</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>付款单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应付管理</td><td>应付账龄</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>平台账单导入</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>平台结算对账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>平台费用明细</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>平台应收报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>平台对账模板</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>销售对账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>内部交易对账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>应收单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>预收款</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>收款单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>应收管理</td><td>应收账龄</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>存货核算</td><td>收发存汇总表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>存货核算</td><td>收发存明细表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>存货核算</td><td>成本调整单</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>存货核算</td><td>期末结账</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>财务报表</td><td>利润报表</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>系统对接</td><td>汇率接口</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>基础设置</td><td>汇率管理</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr class="start"><td>系统管理</td><td>仓库管理</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>系统管理</td><td>国家配置</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>系统管理</td><td>系统设置</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+</tbody></table></div>
+<div class="tablebox"><table>
+<caption>供应商平台</caption>
+<colgroup><col style="width:13%"><col style="width:18%"><col style="width:23%"><col style="width:17%"><col style="width:17%"><col style="width:12%"></colgroup>
+<thead><tr><th scope="col">一级菜单</th><th scope="col">二级菜单</th><th scope="col">三级菜单</th><th scope="col">零售批发连锁版</th><th scope="col">零售批发单店版</th><th scope="col">批发版</th></tr></thead>
+<tbody>
+<tr><td>首页</td><td>—</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>采购管理</td><td>采购订单</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>送货单</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>采购管理</td><td>采购退货单</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>合同管理</td><td>合同管理</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>财务管理</td><td>对账单</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>财务管理</td><td>付款查询</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>消息中心</td><td>消息中心</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr class="start"><td>系统管理</td><td>账号管理</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+<tr><td>系统管理</td><td>角色管理</td><td>—</td><td class="check">✅</td><td></td><td class="check">✅</td></tr>
+</tbody></table></div>
+</section>
+<div class="panel" id="none" role="status" hidden>没有匹配的菜单，请调整筛选条件。</div>
+<footer>零售总部端与门店端菜单采集自 TF Commerce 开发环境的连锁总部和深圳门店（2026-12-31）。两端的发票菜单采集自 TF 发票原型的【财务（电商）】和【会计师】视图。ERP 菜单采集自 TF ERP 的【刊登】【商品】【订单】（2027-01-01）。采购与供应商协同及头程管理菜单采集自跨境头程 ERP 原型的【ERP】【供应商平台】两个视图。每个末级入口计为一条路径，未设置下级菜单时显示“—”。</footer>
+</main>
+<button id="back" class="back" title="回到顶部" aria-label="回到顶部" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-7 7 7-7 7 7"/></svg></button>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),panels=Array.from(document.querySelectorAll('section')),buttons=Array.from($('switch').children);
+const list=panels.map(p=>Array.from(p.querySelectorAll('tbody tr'),el=>({el,key:el.cells[0].textContent,path:Array.from(el.cells).slice(0,3).map(td=>td.textContent.toLowerCase()).join(' ')})));
+let view=0;
+function update(){
+ const query=$('q').value.trim().toLowerCase(),main=$('primary').value;
+ let hits=0;
+ panels.forEach((p,i)=>{
+  let visible=0;
+  list[i].forEach(({el,key,path})=>{
+    el.hidden=!!((view!==0&&view!==i+1)||(main&&main!==key)||!path.includes(query));
+    if(!el.hidden)visible++;
+  });
+  p.hidden=visible===0;
+  p.querySelector('.total').textContent='（'+visible+' 条）';
+  p.querySelectorAll('.tablebox').forEach(box=>{
+    if(p.id==='supply')box.hidden=!box.querySelector('tbody tr:not([hidden])');
+    box.scrollTop=0;
+  });
+  hits+=visible;
+ });
+ $('none').hidden=hits!==0;
+}
+function selectView(v){
+ view=v;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===v)));
+ const sel=$('primary'),topics=new Set((v===0?list.flat():list[v-1]).map(item=>item.key));
+ sel.replaceChildren(new Option('全部','',true,true));
+ for(const name of topics)sel.add(new Option(name,name));
+ sel.value='';
+ update();
+}
+buttons.forEach((b,i)=>b.onclick=()=>selectView(i));
+$('primary').onchange=update;
+$('q').oninput=update;
+$('reset').onclick=()=>{ $('q').value='';selectView(0) };
+$('back').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+window.addEventListener('scroll',()=>{$('back').hidden=window.scrollY<650},{passive:true});
+selectView(0);
+</script>
+</body>
+</html>

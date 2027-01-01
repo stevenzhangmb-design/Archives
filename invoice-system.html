@@ -3439,10 +3439,10 @@ function print() { __p += __j.call(arguments, '') }
              顶上就这么一行告诉你现在在谁的空间里，点它回上一级）。 -->
         <section v-if="currentPage==='cpa-home' && invList.length" data-annotation="会计师首页">
 <el-row :gutter="16"><el-col v-for="(card,i) in invCards" :span="6"><el-card shadow="hover" :body-style="{padding:'12px 18px',background:'var(--el-fill-color-light)'}" style="cursor:pointer" @click="invFind(i===3?null:card.s)"><el-statistic :title="card.label" :value="card.n"></el-statistic></el-card></el-col></el-row>
-<el-alert v-if="invCards[1].n" type="warning" :closable="false"><el-button link type="primary" @click="go('cpa-bind')">{{it('确认邀请','Accept invitation','Aceitar convite')}} · {{invList[5]?.[1]}}</el-button></el-alert>
+<el-alert v-if="invCards[1].n" type="warning" :closable="false"><el-button link type="primary" @click="go('cpa-bind')">{{it('确认邀请','Accept invitation','Aceitar convite')}} · {{invList[invList.length-1]?.[1]}}</el-button></el-alert>
 <el-card shadow="never" style="margin-top:16px"><template #header><b>{{it('最近访问客户','Recent clients','Clientes recentes')}}</b><el-button link type="primary" style="float:right" @click="invFind('')">{{it('全部客户','All clients','Todos os clientes')}} →</el-button></template>
 <el-table :empty-text="it('暂无访问记录','No recent visits','Nenhuma visita recente')" :data="invRecent.map(i=>({i,r:invList[i]}))" stripe><el-table-column :label="it('客户名称','Client','Cliente')" min-width="150"><template #default="{row}">{{row.r[0]}}</template></el-table-column><el-table-column :label="it('授权范围','Permissions','Permissões')" min-width="270"><template #default="{row}"><el-tag v-for="v in cpOptions(row.i)" size="small" style="margin:2px">{{v}}</el-tag></template></el-table-column><el-table-column :label="it('状态','Status','Status')"><template #default="{row}"><span v-html="L(row.r[4])"></span></template></el-table-column><el-table-column :label="it('最近访问时间','Last visit','Última visita')" min-width="166"><template #default="{row}">{{cp.visits[row.i]?new Date(cp.visits[row.i]).toLocaleString('pt-BR'):'--'}}</template></el-table-column><el-table-column :label="it('操作','Action','Ação')" width="125"><template #default="{row}"><el-button link type="primary" v-if="invAllowed(row.i)" @click="invOpen(row.i)">{{it('访问','Open','Abrir')}}</el-button><el-button link type="primary" v-else @click="invFind(invText(row.r[4]))">{{it('查看客户','View client','Ver cliente')}}</el-button></template></el-table-column></el-table></el-card>
-<el-card shadow="never" style="margin-top:16px"><template #header><b>{{it('最近导出','Recent exports','Exportações recentes')}}</b><el-button link type="primary" style="float:right" @click="cp.todayOnly=false;invState.history=true">{{it('查看全部','View all','Ver tudo')}} →</el-button></template><el-table :data="invState.jobs.slice(0,5)" stripe :empty-text="it('暂无导出记录','No exports','Nenhuma exportação')">
+<el-card shadow="never" style="margin-top:16px"><template #header><b>{{it('最近导出','Recent exports','Exportações recentes')}}</b><el-button link type="primary" style="float:right" @click="cp.todayOnly=false;invState.history=true">{{it('查看全部','View all','Ver tudo')}} →</el-button></template><el-table :data="invState.jobs.slice(0,10)" stripe :empty-text="it('暂无导出记录','No exports','Nenhuma exportação')">
 <el-table-column prop="name" :label="cpTitle()[0]"></el-table-column><el-table-column prop="period" :label="it('导出期间','Period','Período')" min-width="180"></el-table-column><el-table-column prop="kind" :label="it('文件格式','Format','Formato')"></el-table-column><el-table-column prop="time" :label="it('提交时间','Submitted','Envio')" min-width="165"></el-table-column><el-table-column :label="it('状态','Status','Status')"><template #default>{{it('已提交（模拟）','Submitted (demo)','Enviado (demo)')}}</template></el-table-column></el-table></el-card><el-dialog v-model="invState.history" width="74%" :title="it('导出记录','Exports','Exportações')"><el-table :data="cp.todayOnly?cpToday:invState.jobs" stripe :empty-text="it('暂无导出记录','No exports','Nenhuma exportação')">
 <el-table-column prop="name" :label="cpTitle()[0]"></el-table-column><el-table-column prop="period" :label="it('导出期间','Period','Período')" min-width="180"></el-table-column><el-table-column prop="kind" :label="it('文件格式','Format','Formato')"></el-table-column><el-table-column prop="time" :label="it('提交时间','Submitted','Envio')" min-width="165"></el-table-column><el-table-column :label="it('状态','Status','Status')"><template #default>{{it('已提交（模拟）','Submitted (demo)','Enviado (demo)')}}</template></el-table-column></el-table></el-dialog>
 </section>
@@ -11983,7 +11983,7 @@ function invInvite(view){
    for(const act of state.actions||p.actions)if(act.setFlag?.accountClient==='account5')act.showIfCol[0].eq=mail
   }
  }
- for(const k of ['invited','bound','expired'])clients.phases[k].rows[5][1]=mail
+ for(const k of ['invited','bound','expired'])clients.phases[k].rows[cpInviteIdx][1]=mail
  const tax=permissions[1],cfgRow=permissions[2]
  invGrant.tax=!!tax[1].items[0].value&&!!tax[2].items[0].value;invGrant.subjects=invGrant.tax?txScoped.ids.slice():[];invGrant.remove=invGrant.tax&&!!tax[2].items[3].value
  invGrant.add=invGrant.tax&&!!tax[2].items[1].value
@@ -11996,11 +11996,19 @@ function invInvite(view){
 
 const it=(zh,en,pt)=>L({zh,en,pt}),clients=PC['cpa-clients'],invState=Vue.reactive({query:'',status:'',scope:'',detail:null,note:'',editing:false,jobs:[],recent:[],history:false})
 const invList=Vue.computed(()=>(clients.phases[FLAGS.acctBind]||clients.phases.none).rows)
-const invIdx=()=>Number((FLAGS.accountClient||'account0').slice(7))
-const invAccount=i=>['LD TRADING CO LTDA','APAUL COM LTDA','7 SEVEN COMERCIAL LTDA'][i]||'--'
+const cpSeed=[0,3,4,5,6,7,8].map(k=>invText(PC['check-no'].rows[k][2]))
+const cpInviteIdx=5+cpSeed.length
+for(const phase of Object.values(clients.phases)){
+ phase.rows.splice(5,0,...cpSeed.map((name,n)=>[name.replace(/ (COMERCIO VIRTUAL|COMERCIAL) LTDA$/,''),'cliente'+(n+4)+'@example.com','--','--',phase.rows[0][4],'0'+(n+1)+'/06/2026 09:00:00','--']))
+}
+const invIdx=()=>{
+ const id=Number((FLAGS.accountClient||'account0').slice(7))
+ return id===5?cpInviteIdx:id>5?id-1:id
+}
+const invAccount=i=>['LD TRADING CO LTDA','APAUL COM LTDA','7 SEVEN COMERCIAL LTDA'][i]||cpSeed[i-5]||'--'
 const invTaxId=i=>PC['check-no'].rows.find(r=>invText(r[2])===invAccount(i))?.[1]||'--'
 const invAllowed=i=>invText(invList.value[i]?.[4])==='已授权'
-const invRights=i=>i===5?invGrant:{months:i<3?3:0,config:i===0,tax:i===0,add:i===0,edit:i===0,view:i===0}
+const invRights=i=>i===cpInviteIdx?invGrant:{months:(i<3||cpSeed[i-5])?3:0,config:i===0,tax:i===0,add:i===0,edit:i===0,view:i===0}
 const invMonths=()=>invAllowed(invIdx())?invRights(invIdx()).months:0
 const invRangeTxt=i=>{const n=invRights(i).months;return n?invMonth(invEpoch-n+1)+' – '+invMonth(invEpoch):'--'}
 function invScope(i){
@@ -12044,6 +12052,14 @@ async function cpCopy(mail){
 }
 const cpDay=ts=>new Date(ts).toLocaleDateString('pt-BR')
 const cpTime=ts=>new Date(ts).toLocaleString('pt-BR')
+const cpAnchor=new Date(cp.now)
+cpAnchor.setMinutes(0,0,0)
+for(const [n,i] of [0,1,2,...cpSeed.map((_,k)=>k+5)].entries()){
+ const ts=cpAnchor.getTime()-n*37*60000
+ cp.visits[i]=ts
+ invState.recent.push(i)
+ invState.jobs.push({name:clients.phases.none.rows[i][0],period:invMonth(invEpoch-n%3),kind:n%2?'Excel':'XML',ts,time:cpTime(ts)})
+}
 const cpToday=Vue.computed(()=>invState.jobs.filter(j=>cpDay(j.ts)===cpDay(cp.now)))
 const fmt=invCard.fields[0],model=invCard.fields[2],doc=invCard.fields[3]
 function invoiceTypes(){
@@ -12068,11 +12084,11 @@ function cpSubmit(period,kind,extra=''){
  ElementPlus.ElMessage.success([name,period,kind,it('已提交（模拟）','Submitted (demo)','Enviado (demo)')].join(' · '));return true
 }
 const invCards=Vue.computed(()=>['已授权','待确认','已过期',''].map((s,i)=>({s,label:[it('已授权客户','Authorized clients','Clientes autorizados'),it('待确认邀请','Pending invitations','Convites pendentes'),it('授权已过期','Expired access','Acessos expirados'),it('今日导出任务','Exports today','Exportações de hoje')][i],n:i===3?cpToday.value.length:invList.value.filter(r=>invText(r[4])===s).length})))
-const invRecent=Vue.computed(()=>invState.recent.filter(invAllowed).slice(0,5))
+const invRecent=Vue.computed(()=>invState.recent.filter(invAllowed).slice(0,10))
 function invOpen(i){
  if(!invAllowed(i))return
  cp.visits[i]=Date.now();invState.recent=[i,...invState.recent.filter(k=>k!==i)]
- FLAGS.accountClient='account'+i
+ FLAGS.accountClient='account'+(i===cpInviteIdx?5:i>=5?i+1:i)
  if(currentPage.value!=='cpa-ws')go('cpa-ws')
  activeStatus.value='';activePanel.value=invMonths()?'export':'company'
 }
@@ -12281,7 +12297,7 @@ function txBuild(){
 txBuild()
 function txAllowed(i){
  if(!invAllowed(i)||!invRights(i).tax)return []
- return txSubjects.filter(s=>i===5?invGrant.subjects?.includes(s.id):s.id===txDigits(invTaxId(i)))
+ return txSubjects.filter(s=>i===cpInviteIdx?invGrant.subjects?.includes(s.id):s.id===txDigits(invTaxId(i)))
 }
 function txLinks(r){
  const s=txAccount(r.id),tables=[PC.acct.detailView,PC.acct.detailPages?.acctStores].map(v=>v?.sections?.[7]?.table).filter(t=>t?.rows?.some(row=>row[0]===r.code&&row[2]?.links?.[0]?.opensFP?.preset?.['公司名称']===s.name))

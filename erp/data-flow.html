@@ -452,6 +452,17 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 @media print{#quick723 .lane723{break-inside:avoid}#quick723 .lane723>a{display:none}}
 /* 第18.1节 · 本次应分头程费说明，按已确认的浮层样式。 */
 #quick723 .fee734-term{white-space:nowrap}
+#value736-trigger{display:inline-grid;place-items:center;vertical-align:middle;width:19px;height:19px;padding:0;margin:-2px 0 0 5px;border:1.4px solid currentColor;border-radius:50%;background:transparent;color:#e2fffb;cursor:help;font:700 13px/1 Arial,sans-serif;touch-action:manipulation}
+#value736-trigger:is(:hover,:focus-visible,[aria-expanded="true"]){background:white;color:#17454a;border-color:white}
+#value736-trigger:focus-visible{outline:2px solid #a5eee2;outline-offset:3px}
+#value736-panel[hidden]{display:none}
+#value736-panel{position:fixed;z-index:10050;box-sizing:border-box;width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;text-align:left;background:white;border:1px solid #d9dfe7;border-radius:9px;box-shadow:0 6px 22px rgba(16,39,60,.14);padding:0 18px 15px;color:#34465a;line-height:1.65;font-size:14px;overflow-wrap:anywhere;scrollbar-width:thin}
+#value736-panel .value736-title{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px;border-bottom:1px solid #e4e9ef;color:#103c41;font-weight:700;font-size:16px}
+#value736-close{cursor:pointer;display:grid;place-items:center;color:#52657b;border:0;border-radius:4px;padding:0;width:28px;height:28px;font:20px/1 Arial;background:transparent}
+#value736-close:hover{background:#eef3f6}
+#value736-panel{width:min(386px,calc(100vw - 24px))}
+#value736-panel p{margin:10px 0 0;text-indent:0;line-height:1.75;font-size:14px;color:inherit}
+@media print{#value736-trigger,#value736-panel{display:none!important}}
 #fee734-trigger{display:inline-grid;place-items:center;vertical-align:middle;width:19px;height:19px;padding:0;margin:-2px 0 0 5px;border:1.4px solid currentColor;border-radius:50%;background:transparent;color:#e2fffb;cursor:help;font:700 13px/1 Arial,sans-serif;touch-action:manipulation}
 #fee734-trigger:is(:hover,:focus-visible,[aria-expanded="true"]){background:white;color:#17454a;border-color:white}
 #fee734-trigger:focus-visible{outline:2px solid #a5eee2;outline-offset:3px}
@@ -473,6 +484,39 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 #fee734-panel .fee734-path{color:#154c75;font-weight:600;margin:3px 0}
 @media(max-width:600px){#fee734-panel{padding:0 12px 13px}#fee734-panel td,#fee734-panel th{padding:6px}#fee734-trigger{width:22px;height:22px;cursor:pointer}}
 @media print{#fee734-trigger,#fee734-panel{display:none!important}}
+#late735-trigger{display:inline-grid;place-items:center;vertical-align:middle;width:19px;height:19px;padding:0;margin:-2px 0 0 5px;border:1.4px solid currentColor;border-radius:50%;background:transparent;color:#e2fffb;cursor:help;font:700 13px/1 Arial,sans-serif;touch-action:manipulation}
+#late735-trigger:is(:hover,:focus-visible,[aria-expanded="true"]){background:white;color:#17454a;border-color:white}
+#late735-trigger:focus-visible{outline:2px solid #a5eee2;outline-offset:3px}
+#late735-panel[hidden]{display:none}
+#late735-panel{position:fixed;z-index:10050;box-sizing:border-box;width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;text-align:left;background:white;border:1px solid #d9dfe7;border-radius:9px;box-shadow:0 6px 22px rgba(16,39,60,.14);padding:0 18px 15px;color:#34465a;line-height:1.65;font-size:14px;overflow-wrap:anywhere;scrollbar-width:thin}
+#late735-panel .late735-title{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px;border-bottom:1px solid #e4e9ef;color:#103c41;font-weight:700;font-size:16px}
+#late735-close{cursor:pointer;display:grid;place-items:center;color:#52657b;border:0;border-radius:4px;padding:0;width:28px;height:28px;font:20px/1 Arial;background:transparent}
+#late735-close:hover{background:#eef3f6}
+#late735-panel p{margin:8px 0 0;text-indent:0;font-size:inherit;line-height:inherit;color:inherit}
+#late735-panel .late735-sub{font-weight:700;margin:12px 0 5px;color:#152f43}
+#late735-panel table{width:100%;min-width:0;table-layout:fixed;font-size:13px;border-collapse:collapse;margin:0}
+#late735-panel th,#late735-panel td{padding:6px 9px;white-space:normal;line-height:1.55;text-align:left;vertical-align:top;border:1px solid #e0e5ec}
+#late735-panel th{background:#f3f5f8;color:#22384e;font-weight:700}
+#late735-panel th:first-child{width:49%}
+#late735-panel td:first-child{color:#204b76}
+#late735-panel ul{list-style:disc;padding:0 0 0 1.4em;margin:0}
+#late735-panel li{margin:3px 0;line-height:inherit}
+#late735-panel li::marker{color:#387b78}
+#late735-panel .late735-path{color:#154c75;font-weight:600;margin:3px 0}
+@media(max-width:600px){#late735-panel{padding:0 12px 13px}#late735-panel td,#late735-panel th{padding:6px}#late735-trigger{width:22px;height:22px;cursor:pointer}}
+@media print{#late735-trigger,#late735-panel{display:none!important}}
+/* 出处：第 18.1 节 #quick723 的入口卡、步骤箭头和中栏费用说明，仅应用到入库后补费。 */
+#quick723 #late735 .entry735{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;border:0;background:none}
+#quick723 #late735 .entry735>div{margin:0;border:1px solid #c5d9f7;border-radius:6px;padding:7px 3px;line-height:1.65;font-size:12px}
+#quick723 #late735 .entry735 span{display:block;font-size:12px;color:#426183}
+#quick723 #late735 .entry735 strong{margin-bottom:3px;font-size:14px}
+#quick723 #late735 .calc735:before{content:"↘";left:calc(25% - 8px)}
+#quick723 #late735 .calc735:after{position:absolute;content:"↙";top:-22px;left:calc(75% - 8px);width:16px;color:#567689;font:18px/21px Arial}
+#quick723 #late735 .doc735{display:inline;width:auto;font-size:inherit;color:#104f46;background:none}
+#quick723 #late735 .end:before{content:"有差额 ↓";font:12px/21px sans-serif;width:88px;left:calc(50% - 44px)}
+#late735-panel th:first-child{width:26%}
+@container (min-width:866px) and (max-width:985px){#quick723 #late735 .entry735{gap:5px}#quick723 #late735 .entry735 strong{font-size:13px}}
+@media print{#quick723 #late735 .entry735>div{break-inside:avoid}}
 </style>
 </head>
 <body id="top">
@@ -3435,7 +3479,17 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 <div class="links18"><a href="#cost-1">完整成本核算流程</a><a href="#fees722">各节点费用与公式</a><a href="#flow715">详细流程图</a><a href="#fx707">币种与汇率</a><a href="#cn705">国内仓加权</a><a href="#transfer705">调拨出库</a><a href="#cost-13">费用类型</a><a href="#cost-14">费用分摊</a><a href="#cost-15">混装与差异</a><a href="#calc705">两仓联动试算</a><a href="#cost-18">后补费用</a><a href="#cost-20">利润与对账</a></div>
 <h4 id="cost-1">18.1　完整成本核算流程</h4>
 <div class="steps723"><a href="#fees722">一　各节点费用</a><a href="#adjust-when">二　何时调账</a><a href="#receipt-average">三　入库加权</a><a href="#late-options">四　补费方式</a><a href="#late-examples">五　补费举例</a><a href="#flow715">查看详细流程图 ↓</a></div>
-<div id="quick723"><h5>成本核算简图</h5><div class="lanes723"><section class="lane723" aria-label="海外仓入库前"><header><span>1</span><div><strong>海外仓入库前</strong><small>先确定哪些费用由商品承担</small></div></header><ol><li class=""><strong>② 装箱 → ③ 出口报关 → ④ 出运</strong><div>⑤ 认证 → ⑥ 到港 → ⑦ 进口清关<br>⑧ 缴税放行 → ⑨ 提柜 → ⑩ 派送</div></li><li class="manual"><strong>【头程费用 › 费用单】</strong><div>手动录入、导入或通过接口获取费用，关联相应的业务单据。</div></li><li class="split"><strong>读取【计入货物成本】</strong><div><div><b>否</b><span>单独记录，流程到此结束。</span></div><div><b>部分</b><span>只取应计入的金额。</span></div><div><b>是</b><span>取整笔费用。</span></div></div></li><li class=""><strong>系统自动预分摊至商品</strong><div>可直接归属的费用给对应商品。共用费用按计费重、体积等比例分摊。</div></li><li class="end"><strong>【头程分摊】查看预计金额</strong><div>等待海外仓实际收货。预览不改变库存数量或金额。</div></li></ol><a href="#fees722">查各节点的费用和分摊公式 →</a></section><section class="lane723" aria-label="海外仓正常入库"><header><span>2</span><div><strong>海外仓正常入库</strong><small>收多少，计入多少</small></div></header><ol><li class="manual"><strong>⑪【海外仓入库 › 确认入库】</strong><div>仓库填写本次实收数量并确认。</div></li><li class=""><strong>系统生成调拨入库单</strong><div>按本次实收数量读取国内仓调拨出库时已结转的货值。</div></li><li class=""><strong>系统自动分摊头程费用</strong><div>只取本次实收商品应承担的金额。在途部分等下次收货再计。</div></li><li class="highlight"><strong>本次商品入库总成本</strong><div>= 本次调拨货值 + <span class="fee734-term">本次应分头程费<button id="fee734-trigger" type="button" aria-haspopup="dialog" aria-controls="fee734-panel" aria-expanded="false" aria-label="查看本次应分头程费说明">?</button></span></div><div><strong>本次调拨货值</strong>= 当前入库数量×头程物流单点【确认出运】时生成的调拨出库单的结存成本</div></li><li class=""><strong>系统更新移动加权均价</strong><div>（原结存金额 + 本次入库总成本）<br>÷（原结存数量 + 本次实收数量）</div></li><li class="end"><strong>【收发存明细表】查入账结果</strong><div>正常入库无需财务再审。后续销售按出库时的结存均价结转成本。</div></li></ol><a href="#receipt-average">看 900 件充电器入库怎么算 →</a></section><section class="lane723" aria-label="海外仓入库后补费"><header><span>3</span><div><strong>海外仓入库后补费</strong><small>只处理已入账部分的差额</small></div></header><ol><li class="manual"><strong>补录费用或回填实际账单</strong><div>经办人核对原物流单和账单金额。</div></li><li class=""><strong>系统重新计算应分费用</strong><div>按原商品及收货记录重算。未收货的部分留到后续收货。</div></li><li class="highlight"><strong>计算本次应调差额</strong><div>= 已收商品重算后的应分费用<br>− 已入账费用 − 待审核净额</div></li><li class="split"><strong>是否有差额？</strong><div><div><b>没有</b><span>结束，不生成调整单。</span></div><div><b>有</b><span>核对在库、已售各承担多少。</span></div></div></li><li class=""><strong>系统生成待审核的成本调整单</strong><div>沿用【按金额调整】。财务分开核对已售和在库差额，已售部分另核销售成本。</div></li><li class="end"><strong>财务审核通过</strong><div>只调整在库金额，数量不变。按调整后的余额更新结存均价。</div></li></ol><a href="#late-examples">看补费 500 巴币的四种情况 →</a></section></div>
+<div id="quick723"><h5>成本核算简图</h5><div class="lanes723"><section class="lane723" aria-label="海外仓入库前"><header><span>1</span><div><strong>海外仓入库前</strong><small>先确定哪些费用由商品承担</small></div></header><ol><li class=""><strong>② 装箱 → ③ 出口报关 → ④ 出运</strong><div>⑤ 认证 → ⑥ 到港 → ⑦ 进口清关<br>⑧ 缴税放行 → ⑨ 提柜 → ⑩ 派送</div></li><li class="manual"><strong>【头程费用 › 费用单】</strong><div>手动录入、导入或通过接口获取费用，关联相应的业务单据。</div></li><li class="split"><strong>读取【计入货物成本】</strong><div><div><b>否</b><span>单独记录，流程到此结束。</span></div><div><b>部分</b><span>只取应计入的金额。</span></div><div><b>是</b><span>取整笔费用。</span></div></div></li><li class=""><strong>系统自动预分摊至商品</strong><div>可直接归属的费用给对应商品。共用费用按计费重、体积等比例分摊。</div></li><li class="end"><strong>【头程分摊】查看预计金额</strong><div>等待海外仓实际收货。预览不改变库存数量或金额。</div></li></ol><a href="#fees722">查各节点的费用和分摊公式 →</a></section><section class="lane723" aria-label="海外仓正常入库"><header><span>2</span><div><strong>海外仓正常入库</strong><small>收多少，计入多少</small></div></header><ol><li class="manual"><strong>⑪【海外仓入库 › 确认入库】</strong><div>仓库填写本次实收数量并确认。</div></li><li class=""><strong>系统生成调拨入库单</strong><div>按本次实收数量读取国内仓调拨出库时已结转的货值。</div></li><li class=""><strong>系统自动分摊头程费用</strong><div>只取本次实收商品应承担的金额。在途部分等下次收货再计。</div></li><li class="highlight"><strong>本次商品入库总成本</strong><div>= <span class="fee734-term">本次调拨货值<button id="value736-trigger" type="button" aria-haspopup="dialog" aria-controls="value736-panel" aria-expanded="false" aria-label="查看本次调拨货值公式">?</button></span> + <span class="fee734-term">本次应分头程费<button id="fee734-trigger" type="button" aria-haspopup="dialog" aria-controls="fee734-panel" aria-expanded="false" aria-label="查看本次应分头程费说明">?</button></span></div></li><li class=""><strong>系统更新移动加权均价</strong><div>（原结存金额 + 本次入库总成本）<br>÷（原结存数量 + 本次实收数量）</div></li><li class="end"><strong>【收发存明细表】查入账结果</strong><div>正常入库无需财务再审。后续销售按出库时的结存均价结转成本。</div></li></ol><a href="#receipt-average">看 900 件充电器入库怎么算 →</a></section><section class="lane723" id="late735" aria-label="海外仓入库后补费"><header><span>3</span><div><strong>海外仓入库后补费</strong><small>同一笔费用只选一个入口<button type="button" id="late735-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="late735-panel" aria-label="哪些费用可以补录，在哪里操作？">?</button></small></div></header>
+<ol>
+<li class="entry735">
+<div class="manual"><span>经办人</span><strong>费用单</strong>新增或编辑预估单<br>点【保存】<br>批量用【导入】</div>
+<div class="manual"><span>财务</span><strong>头程物流对账</strong>海运费或空运费<br>点【回填账单】<br>填金额点【确定】</div>
+</li>
+<li class="calc735"><strong>系统按原批次重算费用</strong><div>只对已收商品补差。<br>在途部分等收货时计入。</div></li>
+<li class="highlight"><strong>本次应调差额</strong><div>＝ 已收商品重算后的应分费用<br>－ 已入账费用 － 待审核净额</div></li>
+<li class="split"><strong>还有差额吗？</strong><div><div><b>没有</b><span>结束，不生成调整单。</span></div><div><b>有</b><span>系统自动生成<b class="doc735">待审核的成本调整单</b>。按金额调整，正数调增，负数调减。</span></div></div></li>
+<li class="end"><strong>财务审核成本调整单</strong><div>【存货核算 › 成本调整单 › 待审核】<br>审核通过后，调整在库金额和结存均价，数量不变。已售部分另核销售成本。</div></li>
+</ol><a href="#late-examples">看补费 500 巴币的四种情况 →</a></section></div>
 <div class="note723"><b>什么时候改变库存成本？</b>　在【头程费用 › 费用单】保存或导入已关联的有效费用后，系统预分摊。点【查看分摊】可查每种商品应分金额。仓库在【海外仓入库】点【确认入库】时，系统才把本次实收应分金额计入库存。入库后费用变化只处理差额，已售和在库的部分由财务分别核对。</div></div>
 <div id="fees722">
 <div class="top722"><h5 id="feeTitle722">18.1.1 各业务节点的费用与分摊公式</h5><a href="#flow715">直接看流程图 ↓</a></div>
@@ -3896,6 +3950,108 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
   });
   window.addEventListener('resize',position);
   window.addEventListener('scroll',position,{passive:true});
+})();
+</script>
+<aside id="late735-panel" aria-labelledby="late735-title" role="dialog" tabindex="-1" hidden>
+  <div class="late735-title"><span id="late735-title">入库后补费，在哪里操作？</span><button type="button" id="late735-close" aria-label="关闭补费说明">×</button></div>
+  <p>按原单据核对费用。<strong>同一笔费用只录一次。</strong>已在物流对账回填的运费差额，不要再新增费用单。</p>
+  <div class="late735-sub">1. 经办人补录或修改费用</div>
+  <p class="late735-path">ERP › 头程管理 › 头程费用 › 费用单</p>
+  <ul>
+    <li>漏记费用时点【新增费用单】，选择费用类型、往来对象，关联原单据或批次，填写金额、币种，核对汇率和分摊方式后点【保存】。</li>
+    <li>已有预估时，在【预估】找到原费用单，点【编辑】，按实际账单修改金额和费用状态，点【保存】。</li>
+    <li>批量补录新费用时，在【全部】点【导入】，核对明细后点【导入】。</li>
+  </ul>
+  <div class="late735-sub">哪些费用参与补差？</div>
+  <table aria-label="按当前费用类型默认设置划分的补费范围"><thead><tr><th>费用类别</th><th>费用项目和计入范围</th></tr></thead><tbody>
+    <tr><td>物流运输</td><td>海运费、空运费、内陆拖车短驳费、货运保险费。</td></tr>
+    <tr><td>报关与到港</td><td>出口报关代理费、目的港清关代理费、目的港杂费、滞港 / 滞箱费。</td></tr>
+    <tr><td>其他服务</td><td>检验检测费、认证办理费、翻译费、海外仓操作费。</td></tr>
+    <tr><td>进口税费</td><td>关联具体批次，按税单填写【计入部分（BRL）】。只分摊这一部分。</td></tr>
+    <tr><td>普通仓储费</td><td>中转仓、海外仓仓储费默认单独记录，不计入货物成本。</td></tr>
+  </tbody></table>
+  <p>实际范围以【费用类型】的【计入货物成本】设置为准。未匹配批次时，先核对关联单据。</p>
+  <div class="late735-sub">2. 财务回填海运或空运账单</div>
+  <p class="late735-path">ERP › 财务管理 › 应付管理 › 头程物流对账 › 待对账</p>
+  <p>按物流单号找到原记录，点【回填账单】，填写【服务商账单号】和【账单金额（USD）】，点<strong>【确定】</strong>。填实际账单总额，系统计算与原金额的差额。</p>
+  <p>单点【对账】或【对账通过】不会生成成本调整单。报关行、仓库等服务商费用有变化时，按上方【费用单】的步骤处理。</p>
+  <div class="late735-sub">3. 系统什么时候生成成本调整单？</div>
+  <p>系统按每笔费用的分摊方式重算各批次应分金额。已收商品应分金额扣除已入账费用和待审核净额后，仍有差额才生成待审核的成本调整单。待审核净额是已提交但尚未审核的调增金额减去调减金额。</p>
+  <p><strong>例如</strong>，一批发运 1,000 件，已收 600 件。补录检验检测费 100 巴币，按数量分摊。已收部分应补 60 巴币，在途部分的 40 巴币随以后收货计入。如果这 60 巴币已在待审核单上，重算时不会再生成一张。</p>
+  <div class="late735-sub">4. 在哪里核对结果？</div>
+  <p>经办人在【头程管理 › 头程费用 › 头程分摊】按批次点【查看分摊明细】，查看来源费用单和后续差额记录。</p>
+  <p>财务在【财务管理 › 存货核算 › 成本调整单 › 待审核】核对原单、金额和库存去向。在库与已售部分分开核对，库存不足时先处理已售部分，再审核在库差额。</p>
+</aside>
+<aside id="value736-panel" aria-labelledby="value736-title" role="dialog" tabindex="-1" hidden>
+  <div class="value736-title"><span id="value736-title">本次调拨货值</span><button type="button" id="value736-close" aria-label="关闭调拨货值说明">×</button></div>
+  <p>= 当前入库数量×头程物流单点【确认出运】时生成的调拨出库单的结存成本</p>
+</aside>
+<script>
+(function(){
+  const dismiss=[];
+  for(const id of ['late735','value736']){
+  const btn=document.getElementById(id+'-trigger'), panel=document.getElementById(id+'-panel'), close=document.getElementById(id+'-close');
+  dismiss.push(hide);
+  const feeBtn=document.getElementById('fee734-trigger');
+  feeBtn.addEventListener('mouseenter',()=>hide());
+  btn.addEventListener('mouseenter',()=>{
+    if(feeBtn.getAttribute('aria-expanded')==='true')document.getElementById('fee734-close').click();
+  });
+  let timer, pinned=false;
+  function hide(restore=false){
+    clearTimeout(timer);
+    if(restore) btn.focus({preventScroll:true});
+    pinned=false;
+    panel.hidden=true;
+    btn.setAttribute('aria-expanded','false');
+  }
+  function position(){
+    if(panel.hidden)return;
+    const r=btn.getBoundingClientRect(), w=document.documentElement.clientWidth, h=window.innerHeight, margin=12, gap=6;
+    if(r.bottom<0||r.top>h){hide();return}
+    const above=r.top-gap-margin, below=h-r.bottom-gap-margin, topSide=above>below;
+    const space=Math.max(above,below), center=space<240||w<620;
+    panel.style.maxHeight=Math.min(700,center?h-margin*2:space)+'px';
+    const x=Math.max(margin,Math.min(w-panel.offsetWidth-margin,r.left+r.width/2-panel.offsetWidth/2));
+    const y=center?(h-panel.offsetHeight)/2:topSide?r.top-gap-panel.offsetHeight:r.bottom+gap;
+    panel.style.left=Math.round(x)+'px';
+    panel.style.top=Math.max(margin,Math.round(y))+'px';
+  }
+  function show(){
+    clearTimeout(timer);
+    if(!panel.hidden)return; for(const dismissOther of dismiss)if(dismissOther!==hide)dismissOther();
+    panel.hidden=false;
+    btn.setAttribute('aria-expanded','true');
+    position();
+    panel.scrollTop=0;
+  }
+  function leave(){
+    clearTimeout(timer);
+    if(!pinned)timer=setTimeout(()=>{if(!panel.contains(document.activeElement))hide()},260);
+  }
+  btn.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)show()});
+  btn.addEventListener('mouseleave',leave);
+  panel.addEventListener('mouseenter',()=>clearTimeout(timer));
+  panel.addEventListener('mouseleave',leave);
+  btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))show()});
+  btn.addEventListener('click',e=>{
+    if(pinned){hide();return}
+    pinned=true;show();
+    if(e.detail===0)panel.focus({preventScroll:true});
+  });
+  close.addEventListener('click',()=>hide(true));
+  const outside=e=>{if(!panel.hidden&&!btn.contains(e.target)&&!panel.contains(e.target))hide()};
+  document.addEventListener('pointerdown',outside);
+  document.addEventListener('focusin',outside);
+  document.addEventListener('keydown',e=>{
+    if(panel.hidden)return;
+    if(e.key==='Escape'){hide(panel.contains(document.activeElement));return}
+    if(e.key==='Tab'&&!e.shiftKey&&e.target===btn){e.preventDefault();pinned=true;panel.focus({preventScroll:true})}
+    else if(e.key==='Tab'&&e.shiftKey&&e.target===panel){e.preventDefault();hide(true)}
+  });
+  window.addEventListener('resize',position);
+  window.addEventListener('scroll',position,{passive:true});
+  }
 })();
 </script>
 </main>

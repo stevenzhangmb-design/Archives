@@ -509,7 +509,13 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 #quick723 :is(#before737-trigger,#basis737-trigger){color:#165688}
 #quick723 :is(#before737-trigger,#basis737-trigger):is(:hover,:focus-visible,[aria-expanded="true"]){color:#fff;background:#165688;border-color:#165688;outline-color:#165688}
 #quick723 .basis737>div>div:first-child b{color:#12645c;background:#e4f2f0}
-#quick723 .basis737>div>div+div b{color:#874a09;background:#fff0d6}
+#quick723 .basis737>div>div:nth-child(2) b{color:#874a09;background:#fff0d6}
+#quick723 .basis737>div>div:last-child b{color:#874a09;background:#fff0d6}
+#basis737-panel .cases740{margin-top:10px}
+#basis737-panel .cases740 th:first-child{width:27%}
+#basis737-panel .cases740 th:nth-child(2){width:34%}
+#quick723 .split.basis737 b{width:98px}
+#quick723 .split.basis737>div:last-child{margin-top:7px;color:#165688;font-size:12px}
 #late735-panel .cases737 th:first-child{width:55%}
 #basis737-panel th:first-child{width:50%}
 #late735-panel .cases737 td strong{color:#114e50}
@@ -3522,14 +3528,22 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 <h4 id="cost-1">18.1　完整成本核算流程</h4>
 <div class="steps723"><a href="#fees722">一　各节点费用</a><a href="#adjust-when">二　何时调账</a><a href="#receipt-average">三　入库加权</a><a href="#late-options">四　补费方式</a><a href="#late-examples">五　补费举例</a><a href="#flow715">查看详细流程图 ↓</a></div>
 <div id="quick723"><h5>成本核算简图</h5><div class="lanes723"><section class="lane723" aria-label="海外仓入库前"><header><span>1</span><div><strong>海外仓入库前</strong><small>先确定哪些费用由商品承担</small></div></header><ol><li class=""><strong>② 装箱 → ③ 出口报关 → ④ 出运</strong><div>⑤ 认证 → ⑥ 到港 → ⑦ 进口清关<br>⑧ 缴税放行 → ⑨ 提柜 → ⑩ 派送</div></li><li class="manual"><strong>【头程费用 › 费用单】</strong><div>手动录入、导入或通过接口获取费用，关联相应的业务单据。</div></li><li class="split"><strong>读取【计入货物成本】</strong><div><div><b>否</b><span>单独记录，流程到此结束。</span></div><div><b>部分</b><span>只取应计入的金额。</span></div><div><b>是</b><span>取整笔费用。</span></div></div></li><li class=""><strong>系统自动预分摊至商品</strong><div>可直接归属的费用给对应商品。共用费用按计费重、体积等比例分摊。</div></li><li class="manual"><strong>入库前可先做物流对账<button id="before737-trigger" type="button" aria-label="查看入库前如何对账及回填运费" aria-haspopup="dialog" aria-controls="before737-panel" aria-expanded="false">?</button></strong><div>有账单，回填实际运费后点【确定】。<br>账单未到，也可以先收货。</div></li>
-<li class="end"><strong>【头程分摊】查看预计金额</strong><div>回填后更新已关联批次的预计分摊金额。收货前不计入海外仓库存。</div></li></ol><a href="#fees722">查各节点的费用和分摊公式 →</a></section><section class="lane723" aria-label="海外仓正常入库"><header><span>2</span><div><strong>海外仓正常入库</strong><small>收多少，计入多少</small></div></header><ol><li class="manual"><strong>⑪【海外仓入库 › 确认入库】</strong><div>仓库填写本次实收数量并确认。</div></li><li class=""><strong>系统生成调拨入库单</strong><div>按本次实收数量读取国内仓调拨出库时已结转的货值。</div></li><li class="split basis737"><strong>系统确定本次头程费用取值<button id="basis737-trigger" type="button" aria-label="查看已对账、未对账和未录费用的取值规则" aria-haspopup="dialog" aria-controls="basis737-panel" aria-expanded="false">?</button></strong><div><div><b>实际</b><span>实际金额已生效，按实际金额。</span></div><div><b>预估</b><span>只有预估金额，先按预估金额。</span></div></div></li>
-<li class=""><strong>系统自动分摊头程费用</strong><div>只取本次实收商品应承担的金额。在途部分等下次收货再计。</div></li><li class="highlight"><strong>本次商品入库总成本</strong><div>= <span class="fee734-term">本次调拨货值<button id="value736-trigger" type="button" aria-haspopup="dialog" aria-controls="value736-panel" aria-expanded="false" aria-label="查看本次调拨货值公式">?</button></span> + <span class="fee734-term">本次应分头程费<button id="fee734-trigger" type="button" aria-haspopup="dialog" aria-controls="fee734-panel" aria-expanded="false" aria-label="查看本次应分头程费说明">?</button></span></div></li><li class=""><strong>系统更新移动加权均价</strong><div>（原结存金额 + 本次入库总成本）<br>÷（原结存数量 + 本次实收数量）</div></li><li class="end"><strong>【收发存明细表】查入账结果</strong><div>正常入库无需财务再审。后续销售按出库时的结存均价结转成本。</div></li></ol><a href="#receipt-average">看 900 件充电器入库怎么算 →</a></section><section class="lane723" id="late735" aria-label="海外仓入库后补费及调差"><header><span>3</span><div><strong>海外仓入库后补费及调差</strong><small>只处理已入库商品尚未入账的差额<button type="button" id="late735-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="late735-panel" aria-label="提前对账后什么时候出调整单，在哪里补费？">?</button></small></div></header>
+<li class="end"><strong>【头程分摊】查看预计金额</strong><div>回填后更新已关联批次的预计分摊金额。收货前不计入海外仓库存。</div></li></ol><a href="#fees722">查各节点的费用和分摊公式 →</a></section><section class="lane723" aria-label="海外仓正常入库"><header><span>2</span><div><strong>海外仓正常入库</strong><small>收多少，计入多少</small></div></header><ol><li class="manual"><strong>⑪【海外仓入库 › 确认入库】</strong><div>仓库填写本次实收数量并确认。</div></li><li class=""><strong>系统生成调拨入库单</strong><div>按本次实收数量读取国内仓调拨出库时已结转的货值。</div></li><li class="split basis737"><strong>海外仓入库时，头程费怎么算？</strong><div>
+<div><b>① 已录，已对账</b><span>按已回填的实际运费算。</span></div>
+<div><b>② 已录，未对账</b><span>按费用单算。只有预估金额，就先按预估算。</span></div>
+<div><b>③ 未录，未对账</b><span>可以先入库，暂不计这笔费用。</span></div>
+</div><div>查看三种情况的例子<button id="basis737-trigger" type="button" aria-label="查看三种入库情况及补费示例" aria-haspopup="dialog" aria-controls="basis737-panel" aria-expanded="false">?</button></div></li>
+<li class=""><strong>系统自动分摊头程费用</strong><div>只取本次实收商品应承担的金额。在途部分等下次收货再计。</div></li><li class="highlight"><strong>本次商品入库总成本</strong><div>= <span class="fee734-term">本次调拨货值<button id="value736-trigger" type="button" aria-haspopup="dialog" aria-controls="value736-panel" aria-expanded="false" aria-label="查看本次调拨货值公式">?</button></span> + <span class="fee734-term">本次应分头程费<button id="fee734-trigger" type="button" aria-haspopup="dialog" aria-controls="fee734-panel" aria-expanded="false" aria-label="查看本次应分头程费说明">?</button></span></div></li><li class=""><strong>系统更新移动加权均价</strong><div>（原结存金额 + 本次入库总成本）<br>÷（原结存数量 + 本次实收数量）</div></li><li class="end"><strong>【收发存明细表】查入账结果</strong><div>正常入库无需财务再审。后续销售按出库时的结存均价结转成本。</div></li></ol><a href="#receipt-average">看 900 件充电器入库怎么算 →</a></section><section class="lane723" id="late735" aria-label="海外仓入库后补费及调差"><header><span>3</span><div><strong>海外仓入库后补费及调差</strong><small>只调整已收部分，查看补费示例<button type="button" id="late735-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="late735-panel" aria-label="提前对账后什么时候出调整单，在哪里补费？">?</button></small></div></header>
 <ol>
 <li class="entry735">
 <div class="manual"><span>经办人</span><strong>费用单</strong>新增或编辑预估单<br>点【保存】<br>批量用【导入】</div>
 <div class="manual"><span>财务</span><strong>头程物流对账</strong>在【待对账】中<br>点【回填账单】<br>填实际总额点【确定】</div>
 </li>
-<li class="calc735"><strong>系统按原批次重算费用</strong><div>原运费已按实入账且未变，不再调整。<br>补录费用只调整已收部分，在途部分随收货计入。</div></li>
+<li class="calc735 split"><strong>入库后，哪些费用要补？</strong><div>
+<div><b>①</b><span>已按实际运费入账，金额没变，不出调整单。</span></div>
+<div><b>②</b><span>先按预估入账，账单到后只调差额。已经按实际入账，金额没变就不调。</span></div>
+<div><b>③</b><span>入库时没计这笔费用，补录后补足已收商品应承担的金额。</span></div>
+</div></li>
 <li class="highlight"><strong>本次应调差额</strong><div>＝ 已收商品重算后的应分费用<br>－ 已入账费用 － 待审核净额</div></li>
 <li class="split"><strong>还有差额吗？</strong><div><div><b>没有</b><span>结束，不生成调整单。</span></div><div><b>有</b><span>系统自动生成<b class="doc735">待审核的成本调整单</b>。按金额调整，正数调增，负数调减。</span></div></div></li>
 <li class="end"><strong>财务审核成本调整单</strong><div>【存货核算 › 成本调整单 › 待审核】<br>审核通过后，调整在库金额和结存均价，数量不变。已售部分另核销售成本。</div></li>
@@ -3698,7 +3712,7 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 <article id="cost-12"><h4>18.12　⑪ 海外仓入库<a href="#flow715">回到流程图 ↑</a></h4><p class="meta18"><b>数据来源</b>　海外仓入库单 OW20261020-011、OW20261020-001、调拨入库及仓库账单　·　估算</p><p class="formula18">本例直接按巴币估算。第三方仓操作费 1,200 件 × 3.50 BRL/件 = 4,200.00 BRL。FT09 仓储费 12.30 m³ × 95 BRL/m³ = 1,168.50 BRL，单列。</p><div class="table18"><table class="split18"><thead><tr><th>费用项目</th><th>计算公式</th><th>整柜金额</th><th>充电器</th><th>充电宝</th><th>计入货物成本</th></tr></thead><tbody><tr><td>FT10 海外仓操作费</td><td>1,200 件 × 3.50</td><td>4,200.00</td><td>3,150.00</td><td>1,050.00</td><td>是</td></tr><tr><td>FT09 海外仓仓储费</td><td>12.30 m³ × 95.00</td><td>1,168.50</td><td>935.75</td><td>232.75</td><td>否</td></tr><tr class="sum18"><td colspan="2">⑪ 海外仓入库计入成本合计</td><td>4,200.00</td><td>3,150.00</td><td>1,050.00</td><td>BRL</td></tr></tbody></table></div><p><b>分摊规则</b>　操作费按发运量估算，充电器分到 900 × 3.50 = 3,150.00。仓储费仅为经营分析按体积拆看，9.85 × 95 = 935.75。若操作费按实收 1,202 件计费，则为 4,207.00，相差 7.00，需核实合同。</p><p><b>后续业务影响</b>　本例只计入操作费。两项都要核对仓库账单和应付。验收后按确认入库量与成本更新库存，销售时再按移动加权平均法结转。</p><p class="meta18"><b>核对单据</b>　充电器实收 900 件，充电宝预报 300 件、实收 302 件。多收 2 件待核，需核对入库处理和结算依据。自营仓未发生的外部服务费显示为不适用。</p><p class="example705">【海外仓入库】按验收数量生成调拨入库记录。将本次应分费用与调拨货值一同入账，立即更新海外仓均价。异常费用和后续差额另外审核。<a href="#cost-16">查看正常收货和后续补差 ↓</a></p></article>
 </div>
 <h4 id="cost-13">18.13　费用类型如何决定计入金额</h4>
-<div class="note717"><b>头程费用何时计入库存？</b>　在【头程费用 › 费用类型】设置默认规则，在【费用单】核对每笔的【计入货物成本】和【分摊方式】。两页都可点【成本计入说明】。费用单显示“是”表示参与分摊，费用金额和分摊依据已明确时，海外仓【确认入库】即计入商品成本并更新均价。<p>“否”表示费用单列，仍核对应付，例如普通中转仓仓储费 FT17。“部分”表示只取符合条件的金额，例如按进口税单逐行核对。采购单中已计入【采购成本】的费用不重复分摊。</p></div>
+<div class="note717"><b>头程费用何时计入库存？</b>　在【头程费用 › 费用类型】设置默认规则，在【费用单】核对每笔的【计入货物成本】和【分摊方式】。在【费用单】将鼠标移到工具栏【说明】，查看“成本计入说明”和示例。在【费用类型】点【成本计入说明】。费用单显示“是”表示参与分摊，费用金额和分摊依据已明确时，海外仓【确认入库】即计入商品成本并更新均价。<p>“否”表示费用单列，仍核对应付，例如普通中转仓仓储费 FT17。“部分”表示只取符合条件的金额，例如按进口税单逐行核对。采购单中已计入【采购成本】的费用不重复分摊。</p></div>
 <div class="table18"><table><thead><tr><th>谁在什么地方操作</th><th>系统怎样计算</th><th>独立算例（巴币，全数在库）</th></tr></thead><tbody>
 <tr><td>物流人员在【费用单】登记海运费</td><td>核对币种和汇率。海运费按计费重分摊，<a href="#recon720">财务对账</a>确认应付金额。</td><td>海运费折合 500。登记费用和对账时均不改变商品均价。</td></tr>
 <tr><td>仓库在【海外仓入库】点【确认入库】</td><td>系统生成调拨入库单，读取国内仓调拨出库货值。系统按本次新增实收分摊可计入的费用。可以在【头程分摊】查明细。</td><td>假设本次收齐，商品计费重 40 千克，总计费重 100 千克。该商品分到 500 × 40 ÷ 100 = <b>200</b>。</td></tr>
@@ -4007,31 +4021,27 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
   <p>有预估运费就先按预估金额分摊。海外仓可以正常入库。账单到达后再回填，已收部分只调差额，在途部分随收货计入。</p>
 </aside>
 <aside id="basis737-panel" aria-labelledby="basis737-title" role="dialog" tabindex="-1" hidden>
-  <div class="late735-title"><span id="basis737-title">海外仓入库时，头程费用如何取值？</span><button type="button" id="basis737-close" aria-label="关闭入库取值说明">×</button></div>
-  <p>仓库点【确认入库】时，系统逐笔读取已关联本批次、应计入商品成本的费用，按本次实收数量计算应分金额。</p>
-  <div class="late735-sub">以海运费为例，预估 4,200 美元，实际 4,500 美元。</div>
-  <table aria-label="物流对账进度与入库分摊依据"><thead><tr><th scope="col">确认入库时</th><th scope="col">这笔运费的分摊依据</th></tr></thead><tbody>
-    <tr><td>已回填实际账单，已对账</td><td>实际运费 4,500 美元</td></tr>
-    <tr><td>已回填并重算，尚未点【对账】</td><td>同样取实际运费 4,500 美元</td></tr>
-    <tr><td>未回填，已有预估运费</td><td>先按 4,200 美元分摊，回填后再算差额</td></tr>
-    <tr><td>既没有实际金额，也没有预估金额</td><td>本次暂不计入这笔费用，补录后重算</td></tr>
+  <div class="late735-title"><span id="basis737-title">海外仓入库时，头程费怎么算？</span><button type="button" id="basis737-close" aria-label="关闭入库费用说明">×</button></div>
+  <p>“已录”指在【头程费用 › 费用单】手动录入或导入了这笔费用，并关联到这批货。“已对账”指财务已完成【头程物流对账】。</p>
+  <p><strong>以同一笔海运费为例</strong>　整批一次入库，预估 4,200 美元，实际 4,500 美元。</p>
+  <table class="cases740" aria-label="费用录入和物流对账的三种情况"><thead><tr><th scope="col">海外仓入库前</th><th scope="col">点【确认入库】时</th><th scope="col">入库后要补多少</th></tr></thead><tbody>
+    <tr><td>① 已录费用，已完成物流对账</td><td>已回填实际运费，按 <strong>4,500 美元</strong>分摊。</td><td>运费没变，<strong>不出调整单</strong>。</td></tr>
+    <tr><td>② 已录费用，未做物流对账</td><td>只有预估金额，先按 <strong>4,200 美元</strong>分摊。已录实际金额就按实际算。</td><td>先按预估入账，后回填 4,500 美元，<strong>只补 300 美元</strong>。已按实际入账且金额没变，就不用补。</td></tr>
+    <tr><td>③ 没录费用，也没做物流对账</td><td><strong>可以先入库</strong>。这笔海运费暂不计入，其他已登记的费用照常算。</td><td>首次补录实际运费时，之前没计过这笔钱，需<strong>补足 4,500 美元</strong>。</td></tr>
   </tbody></table>
-  <p>财务在【头程物流对账 › 待对账 › 回填账单】填实际总额，点<strong>【确定】</strong>触发重算。仓库无需等待财务点【对账】。</p>
-  <p>表中美元金额为整票运费。分批收货时，只将本次实收商品的份额折合巴币计入库存。</p>
+  <p><strong>哪一步会重算？</strong>　在【费用单】点【保存】或成功【导入】，或者在【头程物流对账 › 回填账单】填实际总额并点【确定】。同一笔费用只录一次。单点【对账】只确认应付金额。</p>
+  <p>上例假设整笔运费都计入成本，且没有在审调整单。分批收货时，只算本次实收部分，折合巴币入账。在途部分等收货再算。</p>
 </aside>
 <aside id="late735-panel" aria-labelledby="late735-title" role="dialog" tabindex="-1" hidden>
   <div class="late735-title"><span id="late735-title">入库后补费及调差，什么时候出单？</span><button type="button" id="late735-close" aria-label="关闭补费说明">×</button></div>
-  <div class="late735-sub">入库前已完成物流对账，还会生成成本调整单吗？</div>
-  <p><strong>原运费已按实际金额入账且没有变化，就不调这笔运费。</strong>如果入库后又补录了应计入成本的其他费用，系统会单独计算这笔费用的差额。</p>
-  <table class="cases737" aria-label="入库后六种情况与成本调整单"><thead><tr><th scope="col">入库后发生的业务</th><th scope="col">是否生成新的成本调整单</th></tr></thead><tbody>
-    <tr><td>入库前已对账，费用没变</td><td>不生成。</td></tr>
-    <tr><td>入库前已按回填金额分摊，入库后才点【对账】</td><td>不生成。只确认应付金额。</td></tr>
-    <tr><td>入库时按预估运费分摊，入库后回填实际总额并点【确定】</td><td>已收部分还有差额时生成。多计调减，少计调增。</td></tr>
-    <tr><td>运费已提前对账，入库后补录检验费、认证费等</td><td>新费用计入商品成本且已收部分有差额时生成。</td></tr>
-    <tr><td>补录的费用不计入货物成本</td><td>不生成，费用单独记录。</td></tr>
-    <tr><td>同一差额已有待审核的调整单</td><td>不重复生成。扣除待审核净额后，只处理剩余差额。</td></tr>
+  <div class="late735-sub">入库后，哪些情况会生成成本调整单？</div>
+  <p>仍以整批一次入库为例。预估海运费 4,200 美元，实际 4,500 美元。假设运费全额计入成本，且没有待审核差额。</p>
+  <table class="cases737" aria-label="三种入库情形对应的补费处理"><thead><tr><th scope="col">入库前的情况</th><th scope="col">入库后怎么处理</th></tr></thead><tbody>
+    <tr><td>① 已录费用，已完成物流对账</td><td>已按 4,500 美元入账，原运费没变，不出调整单。若另补检验费等，只算新增费用。</td></tr>
+    <tr><td>② 已录费用，未做物流对账</td><td>预估入账 4,200 美元，回填 4,500 美元后只补 300 美元。已按实际金额入账且金额没变，后来点【对账】不出单。</td></tr>
+    <tr><td>③ 没录费用，也没做物流对账</td><td>这笔运费入库时没计入。首次补录 4,500 美元后，需补足 4,500 美元。</td></tr>
   </tbody></table>
-  <p>分批收货时，只调整已收部分。在途部分按更新后的金额随收货计入。</p>
+  <p>只处理已收商品应承担的费用，按适用汇率折合巴币。在途部分等收货时计入。不计入商品成本的费用单独记录。</p>
   <div class="late735-sub">入库后补费，在哪里操作？</div>
   <p>按原单据核对费用。<strong>同一笔费用只录一次。</strong>已在物流对账回填的运费差额，不要再新增费用单。</p>
   <div class="late735-sub">1. 经办人补录或修改费用</div>

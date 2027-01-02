@@ -273,14 +273,14 @@ footer{font-size:13px;color:var(--muted);margin:16px 0 38px}
  const root=document.getElementById('tf-editions');
  const one=selector=>root.querySelector(selector);
  const all=selector=>Array.from(root.querySelectorAll(selector));
- const channels='支持企业从零售、批发、线上电商平台、线上及时零售平台、线下门店的全渠道销售的场景。';
+ const channels='支持企业零售、批发、线上电商平台、线上及时零售平台、线下门店的全渠道销售的场景。';
  const supply=['采购与头程','支持巴西零售批发企业，从国内和巴西本土管理采购供应链体系，从采购补货、采购计划、采购单下发供应商以及供应平台系统协同管理、工厂生产以及头程国内中转仓入库、装箱、出口报关、出运、认证、到港、进口清关、缴税放行、提柜、派送、海外仓入库的全链条管理。','route'];
  const finance='系统提供符合巴西税法的本土发票、财务应收账款、应付账款、存货核算管理，提升企业从业、财、票、税一体化的角度全方位管理';
  const integrated=['业财票税一体化',finance+'，同时支持与金蝶、用友、SAP、OracleERP以及巴西本土财务系统进行API对接，满足企业业务账、财务账自动化、智能化。'];
  const ai=['AI赋能','全方位的开放MCP，通过系统内置的AI智能体助手，帮助企业拥抱AI，通过AI提升企业经营效率。'];
  const editions=[
   {title:'集团型、多组织、多门店',points:[
-   ['集团管控','支持集团型、多组织、多门店的业务、财务管控。'],['全渠道销售',channels+'。'],supply,integrated,ai]},
+   ['集团管控','支持集团型、多组织、多门店的业务、财务管控。'],['全渠道销售',channels],supply,integrated,ai]},
   {title:'单门店、单组织',points:[
    ['单店管控','支持单门店、单组织的业务、财务管控。'],['全渠道销售',channels],['业财票税一体化',finance+'。'],ai]},
   {title:'巴西批发业务型企业',points:[supply,['支持批发和线上平台销售','支持企业批发、线上电商平台的全渠道销售的场景。'],integrated,ai]}

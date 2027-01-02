@@ -450,10 +450,33 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 #quick723 .note723{font-size:13px;background:#f1f6fc;margin-top:12px;border-left:3px solid #5884c2;padding:9px 12px;line-height:1.65}
 @container (max-width:865px){#quick723 .lanes723{grid-template-columns:minmax(0,1fr)}}
 @media print{#quick723 .lane723{break-inside:avoid}#quick723 .lane723>a{display:none}}
+/* 第18.1节 · 本次应分头程费说明，按已确认的浮层样式。 */
+#quick723 .fee734-term{white-space:nowrap}
+#fee734-trigger{display:inline-grid;place-items:center;vertical-align:middle;width:19px;height:19px;padding:0;margin:-2px 0 0 5px;border:1.4px solid currentColor;border-radius:50%;background:transparent;color:#e2fffb;cursor:help;font:700 13px/1 Arial,sans-serif;touch-action:manipulation}
+#fee734-trigger:is(:hover,:focus-visible,[aria-expanded="true"]){background:white;color:#17454a;border-color:white}
+#fee734-trigger:focus-visible{outline:2px solid #a5eee2;outline-offset:3px}
+#fee734-panel[hidden]{display:none}
+#fee734-panel{position:fixed;z-index:10050;box-sizing:border-box;width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;text-align:left;background:white;border:1px solid #d9dfe7;border-radius:9px;box-shadow:0 6px 22px rgba(16,39,60,.14);padding:0 18px 15px;color:#34465a;line-height:1.65;font-size:14px;overflow-wrap:anywhere;scrollbar-width:thin}
+#fee734-panel .fee734-title{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 8px;border-bottom:1px solid #e4e9ef;color:#103c41;font-weight:700;font-size:16px}
+#fee734-close{cursor:pointer;display:grid;place-items:center;color:#52657b;border:0;border-radius:4px;padding:0;width:28px;height:28px;font:20px/1 Arial;background:transparent}
+#fee734-close:hover{background:#eef3f6}
+#fee734-panel p{margin:8px 0 0;text-indent:0;font-size:inherit;line-height:inherit;color:inherit}
+#fee734-panel .fee734-sub{font-weight:700;margin:12px 0 5px;color:#152f43}
+#fee734-panel table{width:100%;min-width:0;table-layout:fixed;font-size:13px;border-collapse:collapse;margin:0}
+#fee734-panel th,#fee734-panel td{padding:6px 9px;white-space:normal;line-height:1.55;text-align:left;vertical-align:top;border:1px solid #e0e5ec}
+#fee734-panel th{background:#f3f5f8;color:#22384e;font-weight:700}
+#fee734-panel th:first-child{width:49%}
+#fee734-panel td:first-child{color:#204b76}
+#fee734-panel ul{list-style:disc;padding:0 0 0 1.4em;margin:0}
+#fee734-panel li{margin:3px 0;line-height:inherit}
+#fee734-panel li::marker{color:#387b78}
+#fee734-panel .fee734-path{color:#154c75;font-weight:600;margin:3px 0}
+@media(max-width:600px){#fee734-panel{padding:0 12px 13px}#fee734-panel td,#fee734-panel th{padding:6px}#fee734-trigger{width:22px;height:22px;cursor:pointer}}
+@media print{#fee734-trigger,#fee734-panel{display:none!important}}
 </style>
 </head>
 <body id="top">
-<div class="page">
+<main class="page">
 
 <header class="cover">
 <h1>跨境头程 ERP · 各模块数据流转说明</h1>
@@ -3412,7 +3435,7 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 <div class="links18"><a href="#cost-1">完整成本核算流程</a><a href="#fees722">各节点费用与公式</a><a href="#flow715">详细流程图</a><a href="#fx707">币种与汇率</a><a href="#cn705">国内仓加权</a><a href="#transfer705">调拨出库</a><a href="#cost-13">费用类型</a><a href="#cost-14">费用分摊</a><a href="#cost-15">混装与差异</a><a href="#calc705">两仓联动试算</a><a href="#cost-18">后补费用</a><a href="#cost-20">利润与对账</a></div>
 <h4 id="cost-1">18.1　完整成本核算流程</h4>
 <div class="steps723"><a href="#fees722">一　各节点费用</a><a href="#adjust-when">二　何时调账</a><a href="#receipt-average">三　入库加权</a><a href="#late-options">四　补费方式</a><a href="#late-examples">五　补费举例</a><a href="#flow715">查看详细流程图 ↓</a></div>
-<div id="quick723"><h5>成本核算简图</h5><div class="lanes723"><section class="lane723" aria-label="海外仓入库前"><header><span>1</span><div><strong>海外仓入库前</strong><small>先确定哪些费用由商品承担</small></div></header><ol><li class=""><strong>② 装箱 → ③ 出口报关 → ④ 出运</strong><div>⑤ 认证 → ⑥ 到港 → ⑦ 进口清关<br>⑧ 缴税放行 → ⑨ 提柜 → ⑩ 派送</div></li><li class="manual"><strong>【头程费用 › 费用单】</strong><div>手动录入、导入或通过接口获取费用，关联相应的业务单据。</div></li><li class="split"><strong>读取【计入货物成本】</strong><div><div><b>否</b><span>单独记录，流程到此结束。</span></div><div><b>部分</b><span>只取应计入的金额。</span></div><div><b>是</b><span>取整笔费用。</span></div></div></li><li class=""><strong>系统自动预分摊至商品</strong><div>可直接归属的费用给对应商品。共用费用按计费重、体积等比例分摊。</div></li><li class="end"><strong>【头程分摊】查看预计金额</strong><div>等待海外仓实际收货。预览不改变库存数量或金额。</div></li></ol><a href="#fees722">查各节点的费用和分摊公式 →</a></section><section class="lane723" aria-label="海外仓正常入库"><header><span>2</span><div><strong>海外仓正常入库</strong><small>收多少，计入多少</small></div></header><ol><li class="manual"><strong>⑪【海外仓入库 › 确认入库】</strong><div>仓库填写本次实收数量并确认。</div></li><li class=""><strong>系统生成调拨入库单</strong><div>按本次实收数量读取国内仓调拨出库时已结转的货值。</div></li><li class=""><strong>系统自动分摊头程费用</strong><div>只取本次实收商品应承担的金额。在途部分等下次收货再计。</div></li><li class="highlight"><strong>本次商品入库总成本</strong><div>= 本次调拨货值 + 本次应分头程费</div><div><strong>本次调拨货值</strong>= 当前入库数量×头程物流单点【确认出运】时生成的调拨出库单的结存成本</div></li><li class=""><strong>系统更新移动加权均价</strong><div>（原结存金额 + 本次入库总成本）<br>÷（原结存数量 + 本次实收数量）</div></li><li class="end"><strong>【收发存明细表】查入账结果</strong><div>正常入库无需财务再审。后续销售按出库时的结存均价结转成本。</div></li></ol><a href="#receipt-average">看 900 件充电器入库怎么算 →</a></section><section class="lane723" aria-label="海外仓入库后补费"><header><span>3</span><div><strong>海外仓入库后补费</strong><small>只处理已入账部分的差额</small></div></header><ol><li class="manual"><strong>补录费用或回填实际账单</strong><div>经办人核对原物流单和账单金额。</div></li><li class=""><strong>系统重新计算应分费用</strong><div>按原商品及收货记录重算。未收货的部分留到后续收货。</div></li><li class="highlight"><strong>计算本次应调差额</strong><div>= 已收商品重算后的应分费用<br>− 已入账费用 − 待审核净额</div></li><li class="split"><strong>是否有差额？</strong><div><div><b>没有</b><span>结束，不生成调整单。</span></div><div><b>有</b><span>核对在库、已售各承担多少。</span></div></div></li><li class=""><strong>系统生成待审核的成本调整单</strong><div>沿用【按金额调整】。财务分开核对已售和在库差额，已售部分另核销售成本。</div></li><li class="end"><strong>财务审核通过</strong><div>只调整在库金额，数量不变。按调整后的余额更新结存均价。</div></li></ol><a href="#late-examples">看补费 500 巴币的四种情况 →</a></section></div>
+<div id="quick723"><h5>成本核算简图</h5><div class="lanes723"><section class="lane723" aria-label="海外仓入库前"><header><span>1</span><div><strong>海外仓入库前</strong><small>先确定哪些费用由商品承担</small></div></header><ol><li class=""><strong>② 装箱 → ③ 出口报关 → ④ 出运</strong><div>⑤ 认证 → ⑥ 到港 → ⑦ 进口清关<br>⑧ 缴税放行 → ⑨ 提柜 → ⑩ 派送</div></li><li class="manual"><strong>【头程费用 › 费用单】</strong><div>手动录入、导入或通过接口获取费用，关联相应的业务单据。</div></li><li class="split"><strong>读取【计入货物成本】</strong><div><div><b>否</b><span>单独记录，流程到此结束。</span></div><div><b>部分</b><span>只取应计入的金额。</span></div><div><b>是</b><span>取整笔费用。</span></div></div></li><li class=""><strong>系统自动预分摊至商品</strong><div>可直接归属的费用给对应商品。共用费用按计费重、体积等比例分摊。</div></li><li class="end"><strong>【头程分摊】查看预计金额</strong><div>等待海外仓实际收货。预览不改变库存数量或金额。</div></li></ol><a href="#fees722">查各节点的费用和分摊公式 →</a></section><section class="lane723" aria-label="海外仓正常入库"><header><span>2</span><div><strong>海外仓正常入库</strong><small>收多少，计入多少</small></div></header><ol><li class="manual"><strong>⑪【海外仓入库 › 确认入库】</strong><div>仓库填写本次实收数量并确认。</div></li><li class=""><strong>系统生成调拨入库单</strong><div>按本次实收数量读取国内仓调拨出库时已结转的货值。</div></li><li class=""><strong>系统自动分摊头程费用</strong><div>只取本次实收商品应承担的金额。在途部分等下次收货再计。</div></li><li class="highlight"><strong>本次商品入库总成本</strong><div>= 本次调拨货值 + <span class="fee734-term">本次应分头程费<button id="fee734-trigger" type="button" aria-haspopup="dialog" aria-controls="fee734-panel" aria-expanded="false" aria-label="查看本次应分头程费说明">?</button></span></div><div><strong>本次调拨货值</strong>= 当前入库数量×头程物流单点【确认出运】时生成的调拨出库单的结存成本</div></li><li class=""><strong>系统更新移动加权均价</strong><div>（原结存金额 + 本次入库总成本）<br>÷（原结存数量 + 本次实收数量）</div></li><li class="end"><strong>【收发存明细表】查入账结果</strong><div>正常入库无需财务再审。后续销售按出库时的结存均价结转成本。</div></li></ol><a href="#receipt-average">看 900 件充电器入库怎么算 →</a></section><section class="lane723" aria-label="海外仓入库后补费"><header><span>3</span><div><strong>海外仓入库后补费</strong><small>只处理已入账部分的差额</small></div></header><ol><li class="manual"><strong>补录费用或回填实际账单</strong><div>经办人核对原物流单和账单金额。</div></li><li class=""><strong>系统重新计算应分费用</strong><div>按原商品及收货记录重算。未收货的部分留到后续收货。</div></li><li class="highlight"><strong>计算本次应调差额</strong><div>= 已收商品重算后的应分费用<br>− 已入账费用 − 待审核净额</div></li><li class="split"><strong>是否有差额？</strong><div><div><b>没有</b><span>结束，不生成调整单。</span></div><div><b>有</b><span>核对在库、已售各承担多少。</span></div></div></li><li class=""><strong>系统生成待审核的成本调整单</strong><div>沿用【按金额调整】。财务分开核对已售和在库差额，已售部分另核销售成本。</div></li><li class="end"><strong>财务审核通过</strong><div>只调整在库金额，数量不变。按调整后的余额更新结存均价。</div></li></ol><a href="#late-examples">看补费 500 巴币的四种情况 →</a></section></div>
 <div class="note723"><b>什么时候改变库存成本？</b>　在【头程费用 › 费用单】保存或导入已关联的有效费用后，系统预分摊。点【查看分摊】可查每种商品应分金额。仓库在【海外仓入库】点【确认入库】时，系统才把本次实收应分金额计入库存。入库后费用变化只处理差额，已售和在库的部分由财务分别核对。</div></div>
 <div id="fees722">
 <div class="top722"><h5 id="feeTitle722">18.1.1 各业务节点的费用与分摊公式</h5><a href="#flow715">直接看流程图 ↓</a></div>
@@ -3791,7 +3814,91 @@ mark.cost717{font-weight:700;color:#703908;background:#fff0be;border-radius:3px;
 </section>
 
 <footer>跨境头程 ERP · 各模块数据流转说明　｜　2026-12-30　｜　头程成本分析与商品成本计算全流程</footer>
-</div>
+<aside id="fee734-panel" aria-labelledby="fee734-title" role="dialog" tabindex="-1" hidden>
+  <div class="fee734-title"><span id="fee734-title">本次应分头程费</span><button type="button" id="fee734-close" aria-label="关闭费用说明">×</button></div>
+  <p>海外仓仓管员点【确认入库】时，系统把<strong>本次实收商品应承担的各笔费用加起来</strong>，合计金额就是【本次应分头程费】。每笔费用的分摊明细分别保留。</p>
+  <div class="fee734-sub">1. 费用从哪里来？</div>
+  <table aria-label="ERP 头程管理中的费用来源及录入位置">
+    <thead><tr><th scope="col">在哪里录入或核对</th><th scope="col">涉及哪些费用</th></tr></thead>
+    <tbody>
+      <tr><td>头程费用 › 费用单 › 【新增费用单】或【全部】下的【导入】</td><td>国内拖车费、出口报关代理费、认证费、目的港杂费、清关代理费、检测费、翻译费、第三方仓收卸费</td></tr>
+      <tr><td>物流运输 › 头程物流单 › 【录入费用】</td><td>海运费或空运费、货运保险费</td></tr>
+      <tr><td>报关清关 › 进口税费 › 【税费计算】</td><td>按商品核对进口税费，只取应计入成本的部分</td></tr>
+      <tr><td>物流运输 › 到港提柜 › 【滞港 / 滞箱费】</td><td>经核对应由商品承担的滞港费、滞箱费</td></tr>
+      <tr><td>物流运输 › 海外仓派送 › 【派送】</td><td>目的港至海外仓的拖车派送费</td></tr>
+    </tbody>
+  </table>
+  <p>以上入口都在 ERP【头程管理】下。请在【费用单】核对费用是否已登记并关联到这批货。</p>
+  <div class="fee734-sub">2. 系统怎么分摊？</div>
+  <ul>
+    <li>先分给商品。系统按【头程费用 › 费用类型】和费用单上选定的方式，逐笔算出每种商品应承担的金额。</li>
+    <li>再按本次实收数量计入成本。分批收货时，剩余在途商品的费用等下次收货再计入。</li>
+    <li>已计入采购成本的费用、可抵扣税额和不计入货物成本的费用，本次都不再加。</li>
+  </ul>
+  <div class="fee734-sub">3. 在哪里看明细？</div>
+  <p class="fee734-path">头程管理 › 头程费用 › 头程分摊 › 【查看分摊明细】</p>
+  <p>按批次查看每笔费用的来源、分摊依据、计算公式和金额。在【入库成本明细】中按入库单查看本次计入的合计金额。</p>
+</aside>
+<script>
+(function(){
+  const btn=document.getElementById('fee734-trigger'), panel=document.getElementById('fee734-panel'), close=document.getElementById('fee734-close');
+  let timer, pinned=false;
+  function hide(restore=false){
+    clearTimeout(timer);
+    if(restore) btn.focus({preventScroll:true});
+    pinned=false;
+    panel.hidden=true;
+    btn.setAttribute('aria-expanded','false');
+  }
+  function position(){
+    if(panel.hidden)return;
+    const r=btn.getBoundingClientRect(), w=document.documentElement.clientWidth, h=window.innerHeight, margin=12, gap=6;
+    if(r.bottom<0||r.top>h){hide();return}
+    const above=r.top-gap-margin, below=h-r.bottom-gap-margin, topSide=above>below;
+    const space=Math.max(above,below), center=space<240||w<620;
+    panel.style.maxHeight=Math.min(700,center?h-margin*2:space)+'px';
+    const x=Math.max(margin,Math.min(w-panel.offsetWidth-margin,r.left+r.width/2-panel.offsetWidth/2));
+    const y=center?(h-panel.offsetHeight)/2:topSide?r.top-gap-panel.offsetHeight:r.bottom+gap;
+    panel.style.left=Math.round(x)+'px';
+    panel.style.top=Math.max(margin,Math.round(y))+'px';
+  }
+  function show(){
+    clearTimeout(timer);
+    if(!panel.hidden)return;
+    panel.hidden=false;
+    btn.setAttribute('aria-expanded','true');
+    position();
+    panel.scrollTop=0;
+  }
+  function leave(){
+    clearTimeout(timer);
+    if(!pinned)timer=setTimeout(()=>{if(!panel.contains(document.activeElement))hide()},260);
+  }
+  btn.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)show()});
+  btn.addEventListener('mouseleave',leave);
+  panel.addEventListener('mouseenter',()=>clearTimeout(timer));
+  panel.addEventListener('mouseleave',leave);
+  btn.addEventListener('focus',()=>{if(btn.matches(':focus-visible'))show()});
+  btn.addEventListener('click',e=>{
+    if(pinned){hide();return}
+    pinned=true;show();
+    if(e.detail===0)panel.focus({preventScroll:true});
+  });
+  close.addEventListener('click',()=>hide(true));
+  const outside=e=>{if(!panel.hidden&&!btn.contains(e.target)&&!panel.contains(e.target))hide()};
+  document.addEventListener('pointerdown',outside);
+  document.addEventListener('focusin',outside);
+  document.addEventListener('keydown',e=>{
+    if(panel.hidden)return;
+    if(e.key==='Escape'){hide(panel.contains(document.activeElement));return}
+    if(e.key==='Tab'&&!e.shiftKey&&e.target===btn){e.preventDefault();pinned=true;panel.focus({preventScroll:true})}
+    else if(e.key==='Tab'&&e.shiftKey&&e.target===panel){e.preventDefault();hide(true)}
+  });
+  window.addEventListener('resize',position);
+  window.addEventListener('scroll',position,{passive:true});
+})();
+</script>
+</main>
 <script id="side-toc-js">
 (function contents717(){
  const page=document.querySelector('.page');
